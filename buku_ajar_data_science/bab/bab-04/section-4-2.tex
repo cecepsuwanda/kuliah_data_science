@@ -1,0 +1,15 @@
+\section{Indexing dan Broadcasting}
+
+\textbf{Indexing}: Elemen array diakses dengan indeks (dimulai 0). \textbf{Slicing} \texttt{arr[start:stop:step]} menghasilkan sub-array. Untuk array 2D: \texttt{mat[i,j]} atau \texttt{mat[i][j]}.
+
+\textbf{Broadcasting}: NumPy memperluas array dengan bentuk lebih kecil agar kompatibel dalam operasi element-wise, tanpa menyalin data. Contoh: mengurangkan vektor (mean per kolom) dari matriks.
+
+\begin{lstlisting}[caption={Indexing dan broadcasting}, style=pythonstyle]
+import numpy as np
+
+x = np.array([[1, 2], [3, 4], [5, 6]])
+col_mean = x.mean(axis=0)   # [3., 4.]
+x_centered = x - col_mean   # broadcasting
+\end{lstlisting}
+
+Pandas dibangun di atas NumPy; banyak operasi pada \texttt{DataFrame} mengembalikan array NumPy. Dokumentasi: \cite{numpy-doc}.

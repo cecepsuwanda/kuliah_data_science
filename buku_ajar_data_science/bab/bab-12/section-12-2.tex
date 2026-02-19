@@ -1,0 +1,5 @@
+\section{Evaluasi Clustering: Skor Siluet}
+
+Tanpa label benar, evaluasi clustering bersifat intrinsik. \textbf{Skor siluet} (silhouette score): Mengukur seberapa rapat suatu titik dengan clusternya dibanding dengan cluster lain. Nilai antara -1 dan 1; semakin mendekati 1 semakin baik pemisahan cluster. Scikit-learn: \texttt{silhouette\_score(X, labels)}. Dapat diplot per sampel: \texttt{silhouette\_samples}.
+
+Metrik lain: inertia (K-Means), Davies-Bouldin index. Dalam praktik, interpretasi domain dan visualisasi tetap penting untuk memilih K dan menilai kualitas cluster. Dokumentasi: \cite{sklearn-eval}.

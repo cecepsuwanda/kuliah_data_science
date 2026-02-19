@@ -1,0 +1,17 @@
+\section{Logistic Regression dan Decision Tree}
+
+\textbf{Logistic Regression}: Model linier untuk klasifikasi biner (atau multikelas one-vs-rest); output probabilitas, threshold menentukan kelas. Scikit-learn: \texttt{LogisticRegression()}, \texttt{fit()}, \texttt{predict()}, \texttt{predict\_proba()}.
+
+\textbf{Decision Tree}: Model berbasis pohon keputusan; memecah data berdasarkan nilai fitur. Mudah diinterpretasi dan divisualisasi; risiko overfitting. \texttt{DecisionTreeClassifier()}; parameter \texttt{max\_depth} untuk regularisasi.
+
+\begin{lstlisting}[caption={Contoh klasifikasi dengan scikit-learn}, style=pythonstyle]
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print(accuracy_score(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+\end{lstlisting}

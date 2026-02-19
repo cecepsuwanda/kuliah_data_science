@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{10}}{}
+\begin{document}
+
+\chapter{Regresi}
+
+\begin{subcpmk}
+  \item Sub-CPMK 4.1, 4.2: Menerapkan regresi linier dan mengevaluasi dengan MSE, RMSE, R²
+\end{subcpmk}
+
+\input{bab-11/section-11-1}
+\input{bab-11/section-11-2}
+
+\begin{aktivitas}
+  \item Latih LinearRegression pada dataset regresi (misalnya harga rumah, penjualan).
+  \item Hitung MSE, RMSE, dan R² pada data uji; interpretasikan.
+  \item Visualisasi: scatter data aktual vs prediksi; residual plot.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Apa perbedaan MSE dan RMSE? Mengapa R² berguna?
+  \item Apa yang ditunjukkan oleh residual plot yang acak vs yang berpola?
+  \item \textbf{Refleksi}: Kapan regresi linier tidak tepat?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Latih regresi linier, evaluasi dengan MSE/RMSE/R², visualisasi prediksi vs aktual. Essay: Interpretasi R² dan keterbatasan regresi linier.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat melatih model regresi linier dengan scikit-learn
+  \item Saya dapat menghitung dan menginterpretasikan MSE, RMSE, R²
+  \item Saya dapat memvisualisasi hasil regresi
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas regresi linier dan evaluasi (MSE, RMSE, R²) dengan scikit-learn. Sumber: \cite{sklearn-doc,sklearn-eval}.
+\textbf{Kata Kunci}: \ds{Regresi}, \py{LinearRegression}, MSE, RMSE, R²
+\end{rangkuman}
+
+\end{document}

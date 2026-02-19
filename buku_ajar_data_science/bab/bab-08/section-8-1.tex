@@ -1,0 +1,18 @@
+\section{Plot Dasar dengan Matplotlib}
+
+Matplotlib menyediakan \texttt{plt.plot()}, \texttt{plt.bar()}, \texttt{plt.scatter()}, \texttt{plt.hist()} untuk line, bar, scatter, dan histogram. Konvensi: \texttt{import matplotlib.pyplot as plt}; gunakan \texttt{plt.xlabel()}, \texttt{plt.ylabel()}, \texttt{plt.title()}, \texttt{plt.legend()}, \texttt{plt.show()}.
+
+\begin{lstlisting}[caption={Contoh plot dengan Matplotlib}, style=pythonstyle]
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv('data.csv')
+plt.figure(figsize=(6, 4))
+plt.hist(df['usia'], bins=20, edgecolor='black')
+plt.xlabel('Usia')
+plt.ylabel('Frekuensi')
+plt.title('Distribusi Usia')
+plt.show()
+\end{lstlisting}
+
+Dokumentasi: \cite{matplotlib-tutorial}. Pandas juga menyediakan \texttt{df.plot()} yang memakai Matplotlib di belakang layar.

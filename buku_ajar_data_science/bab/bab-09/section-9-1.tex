@@ -1,0 +1,16 @@
+\section{Feature Scaling dan Encoding}
+
+\textbf{Feature scaling}: Menyeragamkan skala fitur. \texttt{StandardScaler} mengubah sehingga mean=0, std=1. \texttt{MinMaxScaler} mengubah ke rentang [0, 1]. Penting untuk algoritma yang bergantung pada jarak (KNN, gradient descent). Fit pada data latih, lalu transform pada latih dan uji (hindari data leakage).
+
+\textbf{Encoding kategorik}: Algoritma umumnya membutuhkan numerik. \texttt{LabelEncoder} mengubah label menjadi 0, 1, 2, ... (cocok untuk target atau ordinal). \texttt{OneHotEncoder} membuat kolom biner per kategori (cocok untuk nominal). Pandas menyediakan \texttt{pd.get\_dummies(df)}.
+
+\begin{lstlisting}[caption={StandardScaler dan train\_test\_split}, style=pythonstyle]
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+\end{lstlisting}

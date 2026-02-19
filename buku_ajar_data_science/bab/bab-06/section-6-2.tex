@@ -1,0 +1,16 @@
+\section{Outlier dan Normalisasi}
+
+\textbf{Outlier}: Nilai ekstrem yang jauh dari sebagian besar data. Deteksi: aturan IQR (Q1 - 1.5*IQR, Q3 + 1.5*IQR), atau z-score (nilai dengan |z| > 3). Penanganan: hapus, cap (clip), atau biarkan jika bermakna.
+
+\textbf{Normalisasi}: Mengubah skala variabel (misalnya ke rentang 0--1 atau standar (mean=0, std=1)) agar fitur dengan skala besar tidak mendominasi model. Akan dibahas lagi di Bab Preprocessing dengan \texttt{StandardScaler}, \texttt{MinMaxScaler} dari scikit-learn.
+
+\begin{lstlisting}[caption={Deteksi outlier dengan IQR}, style=pythonstyle]
+import pandas as pd
+
+Q1 = df['kolom'].quantile(0.25)
+Q3 = df['kolom'].quantile(0.75)
+IQR = Q3 - Q1
+bawah = Q1 - 1.5 * IQR
+atas = Q3 + 1.5 * IQR
+df_clean = df[(df['kolom'] >= bawah) & (df['kolom'] <= atas)]
+\end{lstlisting}

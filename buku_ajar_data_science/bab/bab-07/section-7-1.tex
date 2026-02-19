@@ -1,0 +1,14 @@
+\section{Statistik Deskriptif dengan Python}
+
+Ukuran pemusatan: \textbf{mean} (rata-rata), \textbf{median} (nilai tengah), \textbf{modus}. Ukuran sebaran: \textbf{std} (simpangan baku), \textbf{varians}, \textbf{IQR} (interquartile range), \textbf{min/max}. Pandas: \texttt{df.describe()}, \texttt{df['kolom'].mean()}, \texttt{df['kolom'].median()}, \texttt{df['kolom'].std()}.
+
+\begin{lstlisting}[caption={Statistik deskriptif dengan Pandas}, style=pythonstyle]
+import pandas as pd
+
+df = pd.read_csv('data.csv')
+print(df.describe())
+print(df['harga'].mean(), df['harga'].median())
+print(df[['A', 'B', 'C']].corr())
+\end{lstlisting}
+
+Korelasi (Pearson) mengukur hubungan linier antar dua variabel numerik; nilai antara -1 dan 1. Referensi: \cite{openintro,pandas-doc}.

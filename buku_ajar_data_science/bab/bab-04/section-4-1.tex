@@ -1,0 +1,16 @@
+\section{Array dan Operasi Dasar}
+
+NumPy menyediakan tipe \texttt{ndarray} (N-dimensional array) yang efisien untuk komputasi numerik. Array dibuat dengan \texttt{np.array()}, \texttt{np.zeros()}, \texttt{np.ones()}, atau \texttt{np.arange()}.
+
+\begin{lstlisting}[caption={Array NumPy dan operasi dasar}, style=pythonstyle]
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5])
+print(arr.mean(), arr.std(), arr.sum())
+
+mat = np.array([[1, 2, 3], [4, 5, 6]])
+print(mat.shape)  # (2, 3)
+print(mat.mean(axis=0))  # mean per kolom
+\end{lstlisting}
+
+Operasi vektor dan matriks (penjumlahan, perkalian, dot product) mendukung \textbf{broadcasting}: aturan agar array dengan bentuk berbeda tetap dapat dioperasikan. Referensi: \cite{numpy-beginners}.

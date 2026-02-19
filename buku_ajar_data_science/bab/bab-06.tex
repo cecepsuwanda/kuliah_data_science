@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{5}}{}
+\begin{document}
+
+\chapter{Pengambilan dan Pembersihan Data}
+
+\begin{subcpmk}
+  \item Sub-CPMK 2.1, 2.2: Membaca data dari berbagai sumber; melakukan pembersihan data (missing value, outlier, duplikat)
+\end{subcpmk}
+
+\input{bab-06/section-6-1}
+\input{bab-06/section-6-2}
+
+\begin{aktivitas}
+  \item Muat dataset dengan missing value; gunakan \texttt{isna()}, \texttt{dropna()}, \texttt{fillna()}.
+  \item Deteksi dan tangani duplikat dengan \texttt{duplicated()}, \texttt{drop\_duplicates()}.
+  \item Identifikasi outlier (misalnya dengan IQR atau z-score) dan putuskan strategi (hapus atau cap).
+\end{aktivitas}
+
+\begin{latihan}
+  \item Jelaskan strategi menangani missing value (hapus vs imputasi)! Kapan masing-masing tepat?
+  \item Apa itu outlier? Sebutkan satu metode untuk mendeteksinya.
+  \item \textbf{Refleksi}: Mengapa pembersihan data penting sebelum modeling?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Baca data, deteksi missing dan duplikat, terapkan minimal 2 strategi pembersihan, laporkan sebelum/sesudah. Essay: Dampak missing value dan outlier terhadap model.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat mendeteksi dan menangani missing value
+  \item Saya dapat mendeteksi dan menangani duplikat
+  \item Saya dapat mengidentifikasi outlier dan memilih strategi
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas pengambilan data dan pembersihan: missing value, duplikat, outlier. Sumber: \cite{pandas-missing,pandas-doc}.
+\textbf{Kata Kunci}: missing value, \pyfn{fillna}, \texttt{drop\_duplicates()}, outlier
+\end{rangkuman}
+
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{7}}{}
+\begin{document}
+
+\chapter{Visualisasi dengan Matplotlib dan Seaborn}
+
+\begin{subcpmk}
+  \item Sub-CPMK 3.1: Membuat plot dasar (bar, line, scatter, histogram) dengan Matplotlib/Seaborn
+  \item Sub-CPMK 3.2: Memilih visualisasi yang tepat untuk jenis data dan menyajikan insight
+\end{subcpmk}
+
+\input{bab-08/section-8-1}
+\input{bab-08/section-8-2}
+
+\begin{aktivitas}
+  \item Buat histogram untuk satu variabel numerik; bar chart untuk variabel kategorik.
+  \item Buat scatter plot dua variabel numerik; tambahkan judul dan label sumbu.
+  \item Gunakan Seaborn untuk box plot atau heatmap korelasi; bandingkan tampilan dengan Matplotlib.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Kapan menggunakan histogram vs bar chart?
+  \item Kapan scatter plot lebih tepat daripada line plot?
+  \item \textbf{Refleksi}: Bagaimana Anda memilih jenis plot untuk menyampaikan insight?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Buat minimal 3 jenis plot (histogram, bar, scatter) dari satu dataset; beri judul dan interpretasi singkat. Essay: Prinsip memilih visualisasi yang tepat.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat membuat histogram, bar, line, scatter dengan Matplotlib/Seaborn
+  \item Saya dapat mengustomisasi judul, label, dan legenda
+  \item Saya dapat memilih visualisasi yang sesuai jenis data dan tujuan
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas visualisasi data dengan Matplotlib dan Seaborn: plot dasar, kustomisasi, dan pemilihan visualisasi yang tepat. Sumber: \cite{matplotlib-doc,seaborn-doc}.
+\textbf{Kata Kunci}: \py{Matplotlib}, \py{Seaborn}, histogram, scatter, bar chart
+\end{rangkuman}
+
+\end{document}

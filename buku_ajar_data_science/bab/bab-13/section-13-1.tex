@@ -1,0 +1,7 @@
+\section{Interpretasi Metrik dan Evaluasi Model}
+
+\textbf{Klasifikasi}: Akurasi saja dapat menyesatkan jika kelas tidak seimbang. Precision (proporsi prediksi positif yang benar), Recall (proporsi aktual positif yang terdeteksi), F1 (harmonik precision-recall). Confusion matrix memberi gambaran lengkap. Pilih metrik sesuai tujuan bisnis (misalnya recall tinggi untuk deteksi penyakit).
+
+\textbf{Regresi}: MSE/RMSE mengukur besaran error; R² mengukur proporsi variansi yang dijelaskan. Residual plot membantu mendeteksi pola yang tidak tertangkap (nonlinier, heteroskedastisitas).
+
+\textbf{Clustering}: Siluet mengukur kualitas pemisahan cluster. Interpretasi domain: apakah cluster bermakna untuk aplikasi? Dokumentasi: \cite{sklearn-eval}.

@@ -1,0 +1,14 @@
+\section{Pengambilan dan Loading Data}
+
+Pandas dapat membaca berbagai format, misalnya \texttt{pd.read\_csv()}, \texttt{pd.read\_excel()}, dan \texttt{pd.read\_json()}. Untuk CSV, parameter umum: \texttt{sep}, \texttt{encoding}, \texttt{header}, \texttt{index\_col}.
+
+\begin{lstlisting}[caption={Membaca CSV dan ringkasan}, style=pythonstyle]
+import pandas as pd
+
+df = pd.read_csv('data.csv', encoding='utf-8')
+print(df.head())
+print(df.info())
+print(df.describe())
+\end{lstlisting}
+
+Menulis: \texttt{df.to\_csv('output.csv')}, \texttt{df.to\_excel('output.xlsx')}. Dataset terbuka dapat diunduh dari \cite{kaggle-datasets,uci-ml,data-go-id}. Pandas User Guide IO: \cite{pandas-io}.

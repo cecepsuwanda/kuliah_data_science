@@ -1,0 +1,17 @@
+\section{Instalasi Python dan Jupyter}
+
+Python dapat diinstal secara standalone dari \url{https://www.python.org} atau melalui distribusi \textbf{Anaconda}/\textbf{Miniconda} yang sudah menyertakan banyak pustaka data science dan \textbf{Jupyter Notebook}. Anaconda memudahkan pengelolaan environment dan paket dengan \texttt{conda}.
+
+Setelah instalasi, Jupyter dapat dijalankan dari terminal/command prompt dengan perintah \texttt{jupyter notebook} atau \texttt{jupyter lab}. Jupyter Notebook menyediakan lingkungan interaktif berbasis sel (cell) yang cocok untuk eksplorasi data dan menggabungkan teks, kode, dan output dalam satu dokumen.
+
+\begin{lstlisting}[caption={Contoh menjalankan Python dan mengecek versi}, style=pythonstyle]
+import sys
+print(sys.version)
+
+import numpy as np
+import pandas as pd
+print("NumPy:", np.__version__)
+print("Pandas:", pd.__version__)
+\end{lstlisting}
+
+Referensi: \cite{python-doc,jupyter-doc,anaconda-doc}.

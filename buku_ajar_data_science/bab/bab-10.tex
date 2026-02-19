@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{9}}{}
+\begin{document}
+
+\chapter{Klasifikasi dengan Machine Learning}
+
+\begin{subcpmk}
+  \item Sub-CPMK 4.1: Menerapkan model klasifikasi dasar (logistic regression, decision tree, KNN) dengan scikit-learn
+\end{subcpmk}
+
+\input{bab-10/section-10-1}
+\input{bab-10/section-10-2}
+
+\begin{aktivitas}
+  \item Latih LogisticRegression, DecisionTreeClassifier, KNeighborsClassifier pada dataset (misalnya Iris atau dataset Kaggle).
+  \item Bandingkan akurasi dan confusion matrix ketiga model.
+  \item Lakukan preprocessing (scaling) dan bandingkan hasil KNN sebelum/sesudah scaling.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Apa perbedaan klasifikasi dan regresi?
+  \item Jelaskan singkat cara kerja KNN untuk klasifikasi!
+  \item \textbf{Refleksi}: Model mana yang paling mudah diinterpretasi menurut Anda?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Pilih dataset klasifikasi, preprocessing, latih minimal 2 model (misalnya logistic regression dan decision tree), evaluasi dengan akurasi dan confusion matrix. Essay: Kapan menggunakan decision tree vs logistic regression?
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat melatih model klasifikasi dengan scikit-learn
+  \item Saya dapat menginterpretasikan confusion matrix
+  \item Saya dapat membandingkan beberapa algoritma klasifikasi
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas klasifikasi dengan Logistic Regression, Decision Tree, dan KNN menggunakan scikit-learn. Sumber: \cite{sklearn-supervised}.
+\textbf{Kata Kunci}: \ds{Klasifikasi}, \py{LogisticRegression}, \py{DecisionTreeClassifier}, \py{KNeighborsClassifier}
+\end{rangkuman}
+
+\end{document}

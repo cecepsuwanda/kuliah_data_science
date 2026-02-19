@@ -1,0 +1,17 @@
+\section{Missing Value dan Duplikat}
+
+\textbf{Missing value}: Data yang tidak tercatat (NaN, None). Deteksi dengan \texttt{df.isna()} atau \texttt{df.isnull()}; ringkasan dengan \texttt{df.isna().sum()}. Strategi: hapus baris/kolom (\texttt{dropna()}) atau imputasi (\texttt{fillna(value)} dengan mean/median/modus).
+
+\textbf{Duplikat}: Baris yang sama persis. Deteksi: \texttt{df.duplicated()}; hapus: \texttt{df.drop\_duplicates()}. Gunakan parameter \texttt{subset} untuk menentukan kolom yang dipertimbangkan.
+
+\begin{lstlisting}[caption={Missing value dan duplikat}, style=pythonstyle]
+import pandas as pd
+
+df = pd.read_csv('data.csv')
+print(df.isna().sum())
+df_clean = df.dropna(subset=['kolom_penting'])
+df_clean = df_clean.fillna(df_clean.median(numeric_only=True))
+df_clean = df_clean.drop_duplicates()
+\end{lstlisting}
+
+Pandas User Guide Missing data: \cite{pandas-missing}.

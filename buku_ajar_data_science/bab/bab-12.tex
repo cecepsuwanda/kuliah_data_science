@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{11}}{}
+\begin{document}
+
+\chapter{Clustering dan Unsupervised Learning}
+
+\begin{subcpmk}
+  \item Sub-CPMK 4.2: Menerapkan metode clustering (K-Means, hierarkis) dan mengevaluasi (misalnya siluet)
+\end{subcpmk}
+
+\input{bab-12/section-12-1}
+\input{bab-12/section-12-2}
+
+\begin{aktivitas}
+  \item Terapkan KMeans pada dataset (misalnya Iris tanpa label); visualisasi hasil clustering (2 fitur).
+  \item Coba beberapa nilai K; hitung skor siluet untuk masing-masing.
+  \item Bandingkan dengan hierarchical clustering (AgglomerativeClustering) atau visualisasi dendrogram.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Apa perbedaan supervised dan unsupervised learning?
+  \item Apa arti skor siluet mendekati 1?
+  \item \textbf{Refleksi}: Kapan clustering berguna dalam aplikasi nyata?
+\end{latihan}
+
+\begin{asesmen}
+Coding: K-Means dengan beberapa K, hitung siluet, pilih K yang masuk akal; visualisasi cluster. Essay: Peran clustering dalam eksplorasi data tanpa label.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat menerapkan K-Means dengan scikit-learn
+  \item Saya dapat menghitung dan menginterpretasikan skor siluet
+  \item Saya memahami perbedaan clustering dengan klasifikasi
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas unsupervised learning: K-Means, clustering hierarkis, dan evaluasi (siluet). Sumber: \cite{sklearn-unsupervised}.
+\textbf{Kata Kunci}: \ds{Clustering}, \py{KMeans}, \ds{Siluet}, unsupervised
+\end{rangkuman}
+
+\end{document}

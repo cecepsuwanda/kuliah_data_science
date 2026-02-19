@@ -1,0 +1,12 @@
+\section{Tipe Data}
+
+Dalam analisis data, kita sering mengklasifikasikan variabel ke dalam tipe data berikut:
+
+\begin{itemize}
+  \item \textbf{Numerik (diskrit)}: Nilai berupa bilangan bulat yang dapat dihitung (misalnya jumlah barang, jumlah pelanggan). Operasi aritmetika bermakna, tetapi tidak selalu perlu kontinu.
+  \item \textbf{Numerik (kontinu)}: Nilai berupa bilangan riil yang dapat mengambil nilai di suatu interval (misalnya berat, suhu, pendapatan). Cocok untuk statistik deskriptif (mean, median, std) dan regresi.
+  \item \textbf{Kategorik}: Nilai berupa kategori atau label (misalnya jenis kelamin, kota, status). Dapat nominal (tanpa urutan) atau ordinal (ada urutan). Dalam pemodelan sering di-encode (misalnya one-hot atau label encoding).
+  \item \textbf{Temporal}: Nilai berupa waktu atau tanggal (misalnya tanggal transaksi, waktu login). Dapat digunakan untuk analisis tren dan time series.
+\end{itemize}
+
+Pengenalan tipe data penting untuk memilih visualisasi yang tepat, metode statistik, dan langkah preprocessing (misalnya scaling untuk numerik, encoding untuk kategorik). Pustaka Python seperti Pandas mendukung tipe \texttt{int}, \texttt{float}, \texttt{object}/\texttt{category}, dan \texttt{datetime64}.

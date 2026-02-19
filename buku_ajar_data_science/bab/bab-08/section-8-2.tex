@@ -1,0 +1,17 @@
+\section{Seaborn dan Pemilihan Visualisasi}
+
+Seaborn menyediakan plot statistik tingkat tinggi: \texttt{sns.histplot()}, \texttt{sns.boxplot()}, \texttt{sns.scatterplot()}, \texttt{sns.heatmap()} (untuk matriks korelasi), dengan tema yang rapi. Umumnya dipanggil dengan \texttt{data=df} dan nama kolom.
+
+Pemilihan visualisasi: (1) Satu variabel numerik $\to$ histogram atau box plot; (2) satu variabel kategorik $\to$ bar chart; (3) dua variabel numerik $\to$ scatter; (4) hubungan korelasi banyak variabel $\to$ heatmap. Tujuan: menyajikan insight dengan jujur dan mudah dibaca; hindari chart yang menyesatkan.
+
+\begin{lstlisting}[caption={Seaborn heatmap korelasi}, style=pythonstyle]
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.heatmap(df.corr(), annot=True, cmap='coolwarm')
+plt.title('Matriks Korelasi')
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+Seaborn tutorial: \cite{seaborn-tutorial}.

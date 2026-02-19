@@ -1,0 +1,16 @@
+\section{Series dan DataFrame}
+
+\textbf{Series} adalah array 1D dengan indeks berlabel. \textbf{DataFrame} adalah tabel 2D dengan baris dan kolom berlabel; setiap kolom dapat tipe berbeda. Dibuat dari dictionary, list of dict, atau dari file.
+
+\begin{lstlisting}[caption={Membuat Series dan DataFrame}, style=pythonstyle]
+import pandas as pd
+
+s = pd.Series([10, 20, 30], index=['a', 'b', 'c'])
+df = pd.DataFrame({
+    'nama': ['Ali', 'Budi', 'Citra'],
+    'nilai': [85, 90, 78]
+})
+print(df['nilai'].mean())
+\end{lstlisting}
+
+Atribut penting: \texttt{df.shape}, \texttt{df.columns}, \texttt{df.dtypes}. Metode: \texttt{head()}, \texttt{tail()}, \texttt{info()}, \texttt{describe()}. Referensi: \cite{pandas-tutorial}.

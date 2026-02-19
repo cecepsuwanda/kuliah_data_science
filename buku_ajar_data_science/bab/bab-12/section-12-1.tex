@@ -1,0 +1,5 @@
+\section{K-Means dan Clustering Hierarkis}
+
+\textbf{K-Means}: Mengelompokkan data ke K cluster dengan meminimalkan jarak dalam cluster. Algoritma iteratif: inisialisasi centroid, assign titik ke centroid terdekat, update centroid. Scikit-learn: \texttt{KMeans(n\_clusters=k)}; \texttt{fit(X)}; \texttt{labels\_}, \texttt{cluster\_centers\_}. Perlu scaling fitur; pemilihan K dapat dibantu dengan elbow method atau siluet.
+
+\textbf{Clustering hierarkis}: Membangun hierarki cluster (agglomerative: gabung bertahap; divisive: pisah bertahap). \texttt{AgglomerativeClustering(n\_clusters=k)}; dendrogram untuk visualisasi. Berguna ketika jumlah cluster tidak ditentukan sebelumnya. Sumber: \cite{sklearn-unsupervised}.

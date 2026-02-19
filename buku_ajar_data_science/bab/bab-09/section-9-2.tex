@@ -1,0 +1,13 @@
+\section{Train-Test Split dan Pipeline}
+
+\textbf{train\_test\_split}: Memisahkan data menjadi subset latih dan uji (misalnya 80\%--20\%) agar evaluasi tidak bias (model tidak pernah melihat data uji saat latih). Parameter \texttt{random\_state} untuk reprodusibilitas. Untuk data kecil atau tidak seimbang, pertimbangkan cross-validation.
+
+\textbf{Pipeline} (opsional): Menggabungkan langkah preprocessing dan model dalam satu objek sehingga tidak lupa meng-transform data uji dengan scaler yang sama.
+
+\begin{lstlisting}[style=pythonstyle]
+Pipeline([('scaler', StandardScaler()), ('clf', LogisticRegression())])
+pipe.fit(X_train, y_train)
+pipe.predict(X_test)
+\end{lstlisting}
+
+Dokumentasi: \cite{sklearn-preprocessing}.

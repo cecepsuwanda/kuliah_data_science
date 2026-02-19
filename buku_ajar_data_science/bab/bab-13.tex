@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{12}}{}
+\begin{document}
+
+\chapter{Evaluasi Model dan Etika Data}
+
+\begin{subcpmk}
+  \item Sub-CPMK 4.2, 5.1: Menginterpretasikan metrik evaluasi; memahami etika data, privasi, dan komunikasi hasil analisis
+\end{subcpmk}
+
+\input{bab-13/section-13-1}
+\input{bab-13/section-13-2}
+
+\begin{aktivitas}
+  \item Review metrik yang telah dipelajari (akurasi, precision, recall, F1, MSE, R², siluet); tulis ringkasan kapan masing-masing digunakan.
+  \item Baca satu artikel atau panduan tentang etika data (misalnya fast.ai Practical Data Ethics, GDPR singkat); buat rangkuman 5 poin.
+  \item Siapkan presentasi singkat (3--5 menit) untuk satu hasil analisis: masalah, data, metode, hasil, interpretasi, dan rekomendasi.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Kapan precision lebih penting daripada recall? Berikan contoh.
+  \item Sebutkan tiga prinsip etika data yang relevan dengan proyek analisis!
+  \item \textbf{Refleksi}: Bagaimana Anda akan mengomunikasikan hasil analisis kepada pemangku kepentingan nonteknis?
+\end{latihan}
+
+\begin{asesmen}
+Essay: (1) Interpretasi metrik untuk satu model klasifikasi dan satu regresi; (2) Pentingnya etika data dan privasi; (3) Komponen presentasi hasil analisis yang efektif. Praktik: Presentasi singkat hasil proyek analisis.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat menginterpretasikan metrik klasifikasi dan regresi
+  \item Saya memahami prinsip etika data dan privasi
+  \item Saya dapat menyajikan hasil analisis secara terstruktur (lisan/tertulis)
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas interpretasi metrik evaluasi, etika data, privasi, dan komunikasi hasil (storytelling data). Sumber: \cite{sklearn-eval,fastai-ethics,gdpr}.
+\textbf{Kata Kunci}: precision, recall, F1, interpretasi, \ds{Etika Data}, privasi, storytelling
+\end{rangkuman}
+
+\end{document}

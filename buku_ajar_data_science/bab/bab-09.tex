@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{8}}{}
+\begin{document}
+
+\chapter{Preprocessing Data}
+
+\begin{subcpmk}
+  \item Sub-CPMK 4.1 (bagian): Menerapkan preprocessing (feature scaling, encoding) dan train-test split dengan scikit-learn
+\end{subcpmk}
+
+\input{bab-09/section-9-1}
+\input{bab-09/section-9-2}
+
+\begin{aktivitas}
+  \item Gunakan \texttt{StandardScaler} dan \texttt{MinMaxScaler} pada fitur numerik; bandingkan sebelum/sesudah.
+  \item Encode variabel kategorik dengan \texttt{LabelEncoder} atau \texttt{OneHotEncoder}; pisahkan fitur dan target, lalu \texttt{train\_test\_split}.
+  \item Bangun pipeline sederhana: scaling $\to$ model; latih dan evaluasi.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Mengapa feature scaling penting untuk beberapa algoritma (misalnya KNN)?
+  \item Kapan menggunakan Label Encoding vs One-Hot Encoding?
+  \item \textbf{Refleksi}: Mengapa kita memisahkan data latih dan uji?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Preprocessing (scaling + encoding), \texttt{train\_test\_split}, latih model sederhana; laporkan metrik pada data uji. Essay: Peran preprocessing dalam pipeline ML.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat menerapkan StandardScaler dan MinMaxScaler
+  \item Saya dapat melakukan encoding untuk variabel kategorik
+  \item Saya dapat memisahkan data latih dan uji dengan \texttt{train\_test\_split}
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas preprocessing: feature scaling, encoding, dan train-test split menggunakan scikit-learn. Sumber: \cite{sklearn-preprocessing}.
+\textbf{Kata Kunci}: \py{StandardScaler}, \py{MinMaxScaler}, encoding, \texttt{train\_test\_split()}
+\end{rangkuman}
+
+\end{document}

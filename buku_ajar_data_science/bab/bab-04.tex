@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{3}}{}
+\begin{document}
+
+\chapter{NumPy Dasar}
+
+\begin{subcpmk}
+  \item Sub-CPMK 2.x (awal): Menggunakan array NumPy untuk komputasi numerik dasar
+\end{subcpmk}
+
+\input{bab-04/section-4-1}
+\input{bab-04/section-4-2}
+
+\begin{aktivitas}
+  \item Buat array 1D dan 2D dengan \texttt{np.array}; hitung mean, std, sum.
+  \item Praktik indexing dan slicing pada array 2D.
+  \item Gunakan broadcasting untuk mengurangkan mean dari setiap kolom.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Apa perbedaan list Python dengan \texttt{np.ndarray}?
+  \item Buat array 3x4 berisi bilangan acak (0--1), lalu hitung mean per kolom.
+  \item \textbf{Refleksi}: Kapan Anda akan memilih NumPy daripada list biasa?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Buat array dari list data numerik, lakukan operasi statistik (min, max, mean, median), dan slicing. Essay: Jelaskan kegunaan NumPy dalam pipeline data science.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat membuat array NumPy dan melakukan operasi dasar
+  \item Saya dapat melakukan indexing dan slicing
+  \item Saya memahami konsep broadcasting
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas dasar NumPy: array, operasi, indexing, broadcasting. Sumber: \cite{numpy-doc,numpy-beginners}.
+\textbf{Kata Kunci}: \py{ndarray}, \pyfn{np.mean}, indexing, broadcasting
+\end{rangkuman}
+
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{6}}{}
+\begin{document}
+
+\chapter{Statistik Deskriptif dan EDA}
+
+\begin{subcpmk}
+  \item Sub-CPMK 2.3: Menghitung dan menginterpretasikan statistik deskriptif (mean, median, std, korelasi) dengan Python
+\end{subcpmk}
+
+\input{bab-07/section-7-1}
+\input{bab-07/section-7-2}
+
+\begin{aktivitas}
+  \item Hitung mean, median, std, min, max untuk kolom numerik dengan \texttt{df.describe()} dan \texttt{df[\ldots].agg([...])}.
+  \item Hitung matriks korelasi dengan \texttt{df.corr()} dan interpretasikan nilai korelasi kuat/lemah.
+  \item Lakukan EDA singkat: distribusi, missing, hubungan antar variabel.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Kapan mean lebih informatif daripada median? Kapan sebaliknya?
+  \item Apa arti korelasi 0.8 dan -0.3?
+  \item \textbf{Refleksi}: Apa insight awal yang Anda dapat dari EDA pada satu dataset?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Hitung statistik deskriptif dan korelasi; tulis 2--3 kalimat interpretasi. Essay: Peran EDA dalam siklus proyek data.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat menghitung dan menginterpretasikan mean, median, std
+  \item Saya dapat menghitung dan menginterpretasikan korelasi
+  \item Saya dapat melakukan EDA dasar dan menyimpulkan pola
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas statistik deskriptif (pemusatan, sebaran, korelasi) dan EDA dengan Pandas. Sumber: \cite{openintro,pandas-doc}.
+
+\textbf{Kata Kunci}: \ds{EDA}, mean, median, std, korelasi, \pyfn{df.describe}, \pyfn{df.corr}
+\end{rangkuman}
+
+\end{document}

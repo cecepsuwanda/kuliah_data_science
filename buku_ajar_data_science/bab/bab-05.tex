@@ -1,0 +1,41 @@
+\documentclass[../main.tex]{subfiles}
+\ifSubfilesClassLoaded{\setcounter{chapter}{4}}{}
+\begin{document}
+
+\chapter{Pandas: Series dan DataFrame}
+
+\begin{subcpmk}
+  \item Sub-CPMK 2.1: Membaca dan menulis data dari CSV, Excel, atau sumber terbuka menggunakan Pandas
+\end{subcpmk}
+
+\input{bab-05/section-5-1}
+\input{bab-05/section-5-2}
+
+\begin{aktivitas}
+  \item Buat \texttt{Series} dan \texttt{DataFrame} dari dictionary dan list.
+  \item Baca file CSV (misalnya dari Kaggle atau buat sampel) dengan \texttt{pd.read\_csv}; tampilkan \texttt{head()}, \texttt{info()}, \texttt{describe()}.
+  \item Simpan \texttt{DataFrame} ke CSV dengan \texttt{to\_csv}.
+\end{aktivitas}
+
+\begin{latihan}
+  \item Jelaskan perbedaan \texttt{Series} dan \texttt{DataFrame}!
+  \item Bagaimana cara memilih satu kolom dan beberapa kolom dari \texttt{DataFrame}?
+  \item \textbf{Refleksi}: Apakah Anda dapat memuat data dari CSV dan menampilkan ringkasannya?
+\end{latihan}
+
+\begin{asesmen}
+Coding: Baca CSV, tampilkan 5 baris pertama dan statistik deskriptif; tulis subset ke file baru. Essay: Kapan menggunakan \texttt{read\_csv} vs \texttt{read\_excel}?
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat membuat Series dan DataFrame
+  \item Saya dapat membaca CSV/Excel dengan Pandas
+  \item Saya dapat menulis DataFrame ke file
+\end{checklist}
+
+\begin{rangkuman}
+Bab ini membahas Pandas Series, DataFrame, dan I/O (CSV, Excel). Sumber: \cite{pandas-doc,pandas-tutorial}.
+\textbf{Kata Kunci}: \py{Series}, \py{DataFrame}, \texttt{pd.read\_csv()}, \pyfn{df.head}
+\end{rangkuman}
+
+\end{document}
