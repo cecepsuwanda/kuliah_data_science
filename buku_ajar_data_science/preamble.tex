@@ -11,12 +11,14 @@
 % --- Layout Halaman ---
 \usepackage{geometry}
 \geometry{a4paper, margin=2.5cm, headheight=15pt}
+\setlength{\emergencystretch}{3em}
 
 % --- Grafik dan Tabel ---
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{amssymb}
@@ -56,6 +58,10 @@
 
 % --- Hyperlinks ---
 \usepackage{xurl}
+% Definisikan level bookmark lstlisting sebelum hyperref (hilangkan info "defaults to 0")
+\makeatletter
+\providecommand*{\toclevel@lstlisting}{0}%
+\makeatother
 \usepackage{hyperref}
 \hypersetup{
   colorlinks=true,
@@ -94,7 +100,7 @@
 \lstdefinestyle{pythonstyle}{
   language=Python,
   basicstyle=\ttfamily\small,
-  keywordstyle=\color{pyblue}\bfseries,
+  keywordstyle=\color{pyblue},
   stringstyle=\color{pyred},
   commentstyle=\color{pygreen}\itshape,
   morekeywords={True,False,None,self,and,or,not,in,is,as,with,lambda,yield},
@@ -247,13 +253,14 @@
 \newcommand{\code}[1]{\texttt{#1}}
 
 % Command untuk nama modul/class Python (mis. DataFrame, numpy)
-\newcommand{\py}[1]{\texttt{\textbf{#1}}}
+% Tanpa \textbf untuk menghindari peringatan font T1/lmtt/bx
+\newcommand{\py}[1]{\texttt{#1}}
 
 % Command untuk nama function/method Python
 \newcommand{\pyfn}[1]{\texttt{#1()}}
 
-% Command untuk keyword Python
-\newcommand{\keyword}[1]{\textcolor{pyblue}{\texttt{\textbf{#1}}}}
+% Command untuk keyword Python (tanpa bold untuk hindari peringatan font)
+\newcommand{\keyword}[1]{\textcolor{pyblue}{\texttt{#1}}}
 
 % ============================================================
 % Pengaturan Tambahan
@@ -270,3 +277,5 @@
 % Mengurangi overfull/underfull hbox dan vbox
 \raggedbottom
 \sloppy
+\tolerance=3000
+\hbadness=4000

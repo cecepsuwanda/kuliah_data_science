@@ -1,8 +1,45 @@
 \section{Indexing dan Broadcasting}
 
-\textbf{Indexing}: Elemen array diakses dengan indeks (dimulai 0). \textbf{Slicing} \texttt{arr[start:stop:step]} menghasilkan sub-array. Untuk array 2D: \texttt{mat[i,j]} atau \texttt{mat[i][j]}.
+Elemen array NumPy diakses dengan \textbf{indexing}: indeks dimulai dari 0, dan indeks negatif menghitung dari akhir array (misalnya \texttt{arr[-1]} adalah elemen terakhir) \cite{numpy-beginners,numpy-doc}. Untuk array satu dimensi, \texttt{arr[i]} mengembalikan skalar; untuk array dua dimensi, \texttt{mat[i,j]} mengakses elemen di baris \texttt{i} dan kolom \texttt{j}. Notasi \texttt{mat[i][j]} juga valid dan setara dengan \texttt{mat[i,j]} untuk akses satu elemen, tetapi untuk slicing 2D notasi \texttt{mat[i, j]} lebih konsisten dan disarankan \cite{numpy-doc}.
 
-\textbf{Broadcasting}: NumPy memperluas array dengan bentuk lebih kecil agar kompatibel dalam operasi element-wise, tanpa menyalin data. Contoh: mengurangkan vektor (mean per kolom) dari matriks.
+\textbf{Slicing} menghasilkan sub-array dengan sintaks \texttt{arr[start:stop:step]}, mirip dengan slicing list Python: \texttt{start} inklusif, \texttt{stop} eksklusif, \texttt{step} opsional \cite{numpy-doc}. Untuk array 2D, \texttt{mat[0:2, 1:3]} mengambil baris 0 sampai 1 dan kolom 1 sampai 2. Penting untuk diingat bahwa slicing NumPy secara default mengembalikan \textbf{view} (referensi ke data asli), bukan salinan; mengubah view akan mengubah array asli. Gunakan \texttt{arr.copy()} jika Anda membutuhkan salinan independen \cite{numpy-doc}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{images/bab-04/indexing-slicing-2d}
+  \caption{Indexing 2D: \texttt{mat[i,j]} mengakses elemen di baris $i$ dan kolom $j$. Slicing \texttt{mat[0:2, 1:3]} mengambil submatriks yang ditandai \cite{numpy-doc}.}
+  \label{fig:indexing-slicing-2d}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sintaks slicing 1D dan 2D NumPy}
+  \label{tab:slicing}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Sintaks & Hasil \\
+    \midrule
+    \texttt{arr[start:stop]} & Elemen indeks start sampai stop-1 \\
+    \texttt{arr[::step]} & Setiap elemen ke-step \\
+    \texttt{mat[i, :]} & Baris ke-$i$ seluruh kolom \\
+    \texttt{mat[:, j]} & Kolom ke-$j$ seluruh baris \\
+    \texttt{mat[0:2, 1:3]} & Submatriks baris 0--1, kolom 1--2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Broadcasting} adalah mekanisme NumPy yang memperluas array dengan bentuk lebih kecil agar kompatibel dalam operasi element-wise, tanpa menyalin data di memori \cite{numpy-doc,vanderplas-pydsh}. Aturan broadcasting: dari dimensi kanan, kedua array harus memiliki ukuran yang sama atau salah satunya 1; dimensi yang hilang dianggap 1. Dengan aturan ini, mengurangkan vektor bentuk \texttt{(2,)} dari matriks bentuk \texttt{(3, 2)} diperbolehkan: vektor "diperluas" sepanjang baris sehingga setiap baris matriks dikurangi oleh vektor yang sama \cite{vanderplas-pydsh}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/bab-04/broadcasting-visual}
+  \caption{Ilustrasi broadcasting: vektor bentuk \texttt{(3,)} ditambahkan ke matriks bentuk \texttt{(4, 3)}. Vektor secara implisit diperluas ke setiap baris matriks \cite{numpy-doc,vanderplas-pydsh}.}
+  \label{fig:broadcasting-visual}
+\end{figure}
+
+Contoh praktis yang sering dipakai adalah mengurangkan mean per kolom dari matriks (centering): hitung \texttt{col\_mean = x.mean(axis=0)}, lalu \texttt{x\_centered = x - col\_mean} \cite{numpy-beginners}. Berkat broadcasting, \texttt{col\_mean} dengan bentuk \texttt{(n\_cols,)} secara implisit diperluas ke bentuk matriks sehingga pengurangan element-wise dapat dilakukan. Operasi semacam ini merupakan langkah dasar dalam normalisasi atau standardisasi data sebelum pemodelan \cite{numpy-beginners}.
+
+NumPy tidak berdiri sendiri dalam ekosistem data science. Pandas dibangun di atas NumPy; kolom dan nilai \texttt{DataFrame} sering kali berupa array NumPy di balik layar, dan metode seperti \texttt{df.values} mengembalikan array NumPy \cite{pandas-doc}. scikit-learn mengharapkan fitur dalam bentuk array 2D NumPy (atau struktur yang dapat dikonversi); output banyak estimator juga berupa array NumPy \cite{sklearn-doc}. Penguasaan indexing dan broadcasting di NumPy memudahkan manipulasi data saat beralih ke Pandas dan scikit-learn \cite{pandas-doc,sklearn-doc}.
 
 \begin{lstlisting}[caption={Indexing dan broadcasting}, style=pythonstyle]
 import numpy as np
@@ -12,4 +49,19 @@ col_mean = x.mean(axis=0)   # [3., 4.]
 x_centered = x - col_mean   # broadcasting
 \end{lstlisting}
 
-Pandas dibangun di atas NumPy; banyak operasi pada \texttt{DataFrame} mengembalikan array NumPy. Dokumentasi: \cite{numpy-doc}.
+\begin{lstlisting}[caption={Boolean indexing}, style=pythonstyle]
+import numpy as np
+
+arr = np.array([-2, 5, -1, 8, 0, 3])
+positif = arr[arr > 0]      # [5, 8, 3]
+genap = arr[arr % 2 == 0]   # [-2, 8, 0]
+# Boolean indexing menghasilkan salinan, bukan view
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Slicing 2D:} \texttt{mat = np.array([[1,2,3],[4,5,6],[7,8,9]])}. \texttt{mat[1, :]} mengambil baris kedua (indeks 1) seluruh kolom. \texttt{mat[:, 1]} mengambil kolom kedua seluruh baris. \texttt{mat[0:2, 1:3]} mengambil submatriks 2$\times$2 dari kiri atas \cite{numpy-beginners}.
+\end{contoh}
+
+\begin{catatan}
+Slicing menghasilkan view; mengubah \texttt{sub = mat[0:2, 0:2]} akan mengubah \texttt{mat}. Untuk salinan independen gunakan \texttt{mat[0:2, 0:2].copy()}. Boolean indexing (misalnya \texttt{arr[arr > 0]}) menghasilkan salinan \cite{numpy-doc}.
+\end{catatan}

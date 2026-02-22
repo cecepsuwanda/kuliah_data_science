@@ -1,8 +1,69 @@
 \section{Feature Scaling dan Encoding}
 
-\textbf{Feature scaling}: Menyeragamkan skala fitur. \texttt{StandardScaler} mengubah sehingga mean=0, std=1. \texttt{MinMaxScaler} mengubah ke rentang [0, 1]. Penting untuk algoritma yang bergantung pada jarak (KNN, gradient descent). Fit pada data latih, lalu transform pada latih dan uji (hindari data leakage).
+Preprocessing data merupakan langkah penting sebelum pemodelan: data mentah sering memiliki skala fitur yang sangat berbeda atau variabel kategorik yang harus diubah menjadi bentuk numerik agar algoritma machine learning dapat memprosesnya \cite{sklearn-preprocessing,vanderplas-pydsh}. Feature scaling dan encoding kategorik adalah dua bentuk preprocessing yang lazim; penerapannya yang benar (termasuk memastikan scaler di-fit hanya pada data latih) mencegah data leakage dan membuat evaluasi model andal \cite{sklearn-preprocessing}. Dokumentasi scikit-learn modul preprocessing menjelaskan berbagai transformer dan kapan menggunakannya \cite{sklearn-preprocessing}.
 
-\textbf{Encoding kategorik}: Algoritma umumnya membutuhkan numerik. \texttt{LabelEncoder} mengubah label menjadi 0, 1, 2, ... (cocok untuk target atau ordinal). \texttt{OneHotEncoder} membuat kolom biner per kategori (cocok untuk nominal). Pandas menyediakan \texttt{pd.get\_dummies(df)}.
+\textbf{Feature scaling} menyeragamkan skala fitur agar fitur dengan magnitudo besar tidak mendominasi perhitungan jarak atau gradient \cite{sklearn-preprocessing,sklearn-doc}. \texttt{StandardScaler} mengubah setiap fitur sehingga mean = 0 dan standar deviasi = 1 (standardisasi); \texttt{MinMaxScaler} mengubah ke rentang [0, 1] (min-max normalization). Algoritma yang sensitif terhadap skala antara lain KNN, regresi dengan gradient descent, dan SVM; untuk model berbasis pohon scaling biasanya tidak mengubah hasil \cite{sklearn-preprocessing}. Tabel~\ref{tab:scaler-vs-minmax} membandingkan kedua scaler. Pemilihan StandardScaler vs MinMaxScaler bergantung pada distribusi data dan kebutuhan interpretasi; StandardScaler lebih robust terhadap outlier \cite{sklearn-doc}.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{3.2cm}|P{4.2cm}|}
+\hline
+\textbf{Aspek} & \textbf{StandardScaler} & \textbf{MinMaxScaler} \\
+\hline
+Rumus & $(x - \mu) / \sigma$ & $(x - x_{\min}) / (x_{\max} - x_{\min})$ \\
+\hline
+Rentang output & Tidak dibatasi (mean=0, std=1) & [0, 1] \\
+\hline
+Robust terhadap outlier & Ya (kuat) & Tidak (sensitif) \\
+\hline
+Kapan dipakai & Data umum, banyak algoritma & Perlu rentang tetap; neural network \\
+\hline
+\end{tabular}}
+\caption{Perbandingan StandardScaler dan MinMaxScaler \cite{sklearn-preprocessing,sklearn-doc}.}
+\label{tab:scaler-vs-minmax}
+\end{table}
+
+Gambar~\ref{fig:scaling-sebelum-sesudah} mengilustrasikan distribusi dua fitur sebelum dan sesudah StandardScaler: sebelum scaling, skala fitur berbeda (misalnya sepal length 4--8 cm vs petal length 0--3 cm); setelah scaling, keduanya memiliki mean 0 dan std 1 sehingga algoritma berbasis jarak (seperti KNN) tidak didominasi oleh satu fitur \cite{sklearn-preprocessing}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-09/scaling-sebelum-sesudah}
+\caption{Distribusi fitur sebelum scaling (skala berbeda) vs sesudah StandardScaler (mean=0, std=1) \cite{sklearn-preprocessing}.}
+\label{fig:scaling-sebelum-sesudah}
+\end{figure}
+
+Aturan penting: scaler harus di-\emph{fit} hanya pada data latih, lalu metode \texttt{transform} diterapkan pada data latih dan data uji menggunakan parameter yang sama (mean/std atau min/max dari data latih) \cite{sklearn-preprocessing,kaggle-learn}. Jika kita memakai seluruh data (termasuk uji) untuk menghitung mean dan std, informasi dari data uji ``bocor'' ke proses pelatihan dan evaluasi menjadi optimis bias (data leakage) \cite{kaggle-learn}. Urutan yang benar: \texttt{scaler.fit(X\_train)}, \texttt{X\_train\_scaled = scaler.transform(X\_train)}, \texttt{X\_test\_scaled = scaler.transform(X\_test)} \cite{sklearn-preprocessing}.
+
+\textbf{Encoding kategorik} diperlukan karena sebagian besar algoritma membutuhkan input numerik \cite{sklearn-preprocessing,pandas-doc}. \texttt{LabelEncoder} mengubah setiap kategori menjadi satu bilangan bulat (0, 1, 2, ...); cocok untuk variabel target atau variabel ordinal yang memang memiliki urutan \cite{sklearn-preprocessing}. \texttt{OneHotEncoder} membuat satu kolom biner (dummy) per kategori; cocok untuk variabel nominal yang tidak memiliki urutan agar model tidak menganggap kategori ``lebih besar'' dari yang lain \cite{sklearn-preprocessing}. Tabel~\ref{tab:label-vs-onehot} merangkum perbedaannya. Pandas menyediakan \texttt{pd.get\_dummies(df)} untuk one-hot encoding yang cepat; hasilnya dapat digabung dengan fitur lain sebelum masuk ke scikit-learn \cite{pandas-doc}.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{2.8cm}|P{4cm}|}
+\hline
+\textbf{Aspek} & \textbf{LabelEncoder} & \textbf{OneHotEncoder} \\
+\hline
+Input & Satu kolom kategorik & Satu kolom kategorik \\
+\hline
+Output & Satu kolom integer (0,1,2,...) & Banyak kolom biner (dummy) \\
+\hline
+Kapan dipakai & Target klasifikasi; ordinal & Fitur nominal (tanpa urutan) \\
+\hline
+Contoh & ``Setosa''$\to$0, ``Versicolor''$\to$1 & ``Merah''$\to$[1,0,0], ``Hijau''$\to$[0,1,0] \\
+\hline
+\end{tabular}}
+\caption{Perbandingan LabelEncoder dan OneHotEncoder \cite{sklearn-preprocessing,pandas-doc}.}
+\label{tab:label-vs-onehot}
+\end{table}
+
+Untuk variabel nominal dengan banyak kategori, OneHotEncoder dapat menghasilkan banyak kolom; kadang kategori dengan frekuensi sangat rendah digabung atau diabaikan \cite{sklearn-preprocessing}. Untuk target klasifikasi, \texttt{LabelEncoder} cukup; untuk fitur nominal, OneHotEncoder atau \texttt{get\_dummies} lebih aman agar tidak ada asumsi urutan \cite{sklearn-preprocessing}.
+
+\begin{konsep}
+\textbf{Scaling}: StandardScaler (mean=0, std=1) atau MinMaxScaler ([0,1]); fit hanya pada data latih, lalu transform latih dan uji \cite{sklearn-preprocessing}. \textbf{Encoding}: LabelEncoder untuk target/ordinal; OneHotEncoder atau \texttt{get\_dummies} untuk fitur nominal \cite{sklearn-preprocessing,pandas-doc}.
+\end{konsep}
 
 \begin{lstlisting}[caption={StandardScaler dan train\_test\_split}, style=pythonstyle]
 from sklearn.preprocessing import StandardScaler
@@ -14,3 +75,23 @@ scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 \end{lstlisting}
+
+\begin{lstlisting}[caption={Studi kasus Iris: scaling fitur dan encoding target}, style=pythonstyle]
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+
+iris = load_iris()
+X, y = iris.data, iris.target  # y sudah numerik (0,1,2)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+\end{lstlisting}
+
+\begin{catatan}
+{\sloppy
+Selalu panggil \texttt{scaler.fit()} hanya pada \texttt{X\_train}; untuk \texttt{X\_test} gunakan \texttt{scaler.transform()} saja. Jika Anda memakai Pipeline, scikit-learn akan otomatis memastikan transformasi diterapkan dengan benar pada data uji \cite{sklearn-preprocessing,kaggle-learn}.
+}
+\end{catatan}

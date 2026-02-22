@@ -1,0 +1,66 @@
+\section{Studi Kasus Terintegrasi: Evaluasi Model dan Etika}
+
+Studi kasus ini menggabungkan interpretasi metrik evaluasi, etika data, dan komunikasi hasil dalam satu skenario analitis. Mahasiswa diharapkan mampu menerapkan konsep dari Sub-CPMK 4.2 dan 5.1 secara terintegrasi \cite{sklearn-eval,fastai-ethics,towards-ds}.
+
+\subsection{Skenario: Analisis Segmentasi Pelanggan untuk Kampanye Pemasaran}
+
+Sebuah e-commerce ingin melakukan segmentasi pelanggan berdasarkan perilaku pembelian untuk kampanye pemasaran yang lebih tertarget. Dataset berisi informasi transaksi (nilai belanja, frekuensi, produk kategori); tidak ada informasi identitas pribadi yang sensitif. Tujuan: mengelompokkan pelanggan ke dalam 3--4 segmen untuk personalisasi pesan pemasaran \cite{dataquest-segmentation,kaggle-learn}.
+
+\subsection{Langkah 1: Persiapan Data dan Clustering}
+
+\begin{lstlisting}[caption={Studi kasus: Persiapan data dan K-Means}, style=pythonstyle]
+from sklearn.datasets import load_iris  # Simulasi: ganti dengan data transaksi
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+# Load dan scale data
+X, _ = load_iris(return_X_y=True)  # Gunakan data nyata untuk proyek
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# K-Means K=3
+kmeans = KMeans(n_clusters=3, random_state=42)
+labels = kmeans.fit_predict(X_scaled)
+print('Skor siluet:', silhouette_score(X_scaled, labels))
+\end{lstlisting}
+
+\subsection{Langkah 2: Evaluasi dan Interpretasi}
+
+\begin{itemize}
+\item \textbf{Skor siluet}: Nilai 0.55--0.60 menunjukkan pemisahan cluster yang wajar; nilai rendah ($<$0.3) menandakan cluster tumpang tindih \cite{sklearn-silhouette-example}.
+\item \textbf{Elbow method}: Plot inertia vs K untuk memilih jumlah cluster yang masuk akal \cite{sklearn-unsupervised}.
+\item \textbf{Interpretasi domain}: Beri nama segmen berdasarkan karakteristik (misalnya ``High-value frequent'', ``Occasional buyer'', ``At-risk'') \cite{dataquest-segmentation}.
+\end{itemize}
+
+\subsection{Langkah 3: Pertimbangan Etika}
+
+\begin{enumerate}
+\item \textbf{Privasi}: Jika data mengandung identitas, pastikan anonimisasi sebelum analisis; laporkan hanya agregat per segmen \cite{gdpr}.
+\item \textbf{Keadilan}: Pastikan segmentasi tidak mendiskriminasi kelompok tertentu (misalnya tidak mengecualikan pelanggan dari lokasi tertentu tanpa alasan bisnis yang sah) \cite{fastai-ethics}.
+\item \textbf{Transparansi}: Dokumentasikan metode clustering, jumlah K yang dipilih, dan keterbatasan (segmentasi statistik bukan ``kebenaran mutlak'') \cite{fastai-ethics,towards-ds}.
+\end{enumerate}
+
+\subsection{Langkah 4: Komunikasi Hasil}
+
+Struktur presentasi yang direkomendasikan \cite{towards-ds,coursera}:
+
+\begin{enumerate}
+\item \textbf{Konteks}: Tujuan kampanye pemasaran yang lebih efektif.
+\item \textbf{Data dan metode}: Sumber data, preprocessing, K-Means dengan K terpilih.
+\item \textbf{Temuan utama}: Karakteristik tiap segmen; visualisasi centroid atau scatter plot.
+\item \textbf{Rekomendasi}: Strategi pesan per segmen; langkah berikutnya (A/B testing, validasi).
+\end{enumerate}
+
+\begin{contoh}
+\textbf{Contoh ringkasan eksekutif (nonteknis):}
+
+``Kami mengelompokkan pelanggan menjadi tiga segmen berdasarkan pola belanja. Segmen A (35\% pelanggan) berbelanja sering dengan nilai rata-rata tinggi---rekomendasi: program loyalitas premium. Segmen B (45\%) belanja sesekali---rekomendasi: diskon untuk meningkatkan frekuensi. Segmen C (20\%) tidak aktif dalam 6 bulan---rekomendasi: kampanye reaktivasi. Metode: clustering K-Means; skor siluet 0.55 menunjukkan pemisahan yang memadai.''
+\end{contoh}
+
+\noindent\textbf{Latihan Terkait Studi Kasus:}
+\begin{enumerate}
+\item Tuliskan bagaimana Anda akan memilih K selain elbow method.
+\item Sebutkan dua risiko etika jika segmentasi digunakan untuk menaikkan harga bagi segmen ``high-value''.
+\item Buat slide presentasi 3--5 slide untuk pemangku kepentingan nonteknis.
+\end{enumerate}

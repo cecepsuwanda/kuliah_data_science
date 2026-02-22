@@ -1,13 +1,86 @@
 \section{Pustaka Utama untuk Data Science}
 
-Pustaka Python yang akan digunakan sepanjang buku ini:
+Pustaka Python mendukung seluruh pipeline data science: dari pemuatan data, pembersihan, dan transformasi hingga visualisasi dan pemodelan \cite{vanderplas-pydsh,kaggle-learn}. Tanpa pustaka yang tepat, pekerjaan analisis data akan memakan waktu lebih lama dan rentan terhadap kesalahan. Buku ini dan sebagian besar kursus data science berbasis Python memusatkan perhatian pada seperangkat pustaka standar yang saling melengkapi \cite{vanderplas-pydsh}. Gambar~\ref{fig:pipeline-pustaka} menggambarkan alur pipeline pustaka dari data hingga insight.
 
-\begin{itemize}
-  \item \textbf{NumPy}: Komputasi numerik, array multidimensi, operasi matematika. Dasar bagi banyak pustaka lain \cite{numpy-doc}.
-  \item \textbf{Pandas}: Struktur data \texttt{Series} dan \texttt{DataFrame}, baca/tulis data (CSV, Excel), pembersihan dan transformasi data \cite{pandas-doc}.
-  \item \textbf{Matplotlib}: Visualisasi dasar (plot, scatter, histogram); kustomisasi sumbu dan gaya \cite{matplotlib-doc}.
-  \item \textbf{Seaborn}: Visualisasi statistik tingkat tinggi, tema yang rapi; dibangun di atas Matplotlib \cite{seaborn-doc}.
-  \item \textbf{scikit-learn}: Algoritma machine learning (klasifikasi, regresi, clustering), preprocessing, dan evaluasi model \cite{sklearn-doc}.
-\end{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/bab-03/pipeline-pustaka-ds}
+\caption{Pipeline pustaka data science: data diproses dengan NumPy/Pandas, divisualisasikan dengan Matplotlib/Seaborn, dan dimodelkan dengan scikit-learn untuk menghasilkan insight \cite{vanderplas-pydsh,kaggle-learn}.}
+\label{fig:pipeline-pustaka}
+\end{figure}
 
-Instalasi dengan pip: \texttt{pip install numpy pandas matplotlib seaborn}\\\texttt{scikit-learn}. Dengan conda: \texttt{conda install numpy pandas matplotlib}\\\texttt{seaborn scikit-learn}.
+NumPy dan Pandas menjadi fondasi untuk manipulasi data. NumPy menyediakan array multidimensi dan operasi numerik yang efisien; banyak pustaka lain (termasuk Pandas dan scikit-learn) mengandalkan NumPy di balik layar \cite{numpy-doc}. Pandas menambahkan struktur \texttt{Series} dan \texttt{DataFrame} yang cocok untuk data tabular, serta fungsi baca/tulis untuk CSV, Excel, dan format lain, plus pembersihan dan transformasi data \cite{pandas-doc}. Keduanya mendominasi tahap pengambilan data, pembersihan, dan eksplorasi awal dalam siklus proyek data.
+
+Untuk visualisasi, Matplotlib menyediakan kontrol halus atas plot (line, scatter, histogram, sumbu, legenda) dan merupakan pustaka dasar untuk menggambar di Python \cite{matplotlib-doc}. Seaborn dibangun di atas Matplotlib dan menawarkan visualisasi statistik tingkat tinggi (misalnya box plot, heatmap, distribusi) dengan tema bawaan yang rapi serta antarmuka yang ringkas untuk pola umum \cite{seaborn-doc}. Dalam praktik, sering kali kita menggabungkan keduanya: Seaborn untuk plot cepat yang informatif, Matplotlib untuk penyesuaian detail.
+
+scikit-learn menyediakan algoritma machine learning (klasifikasi, regresi, clustering), preprocessing (scaling, encoding), pemilihan model, dan evaluasi (metrik, validasi) \cite{sklearn-doc,sklearn-userguide}. Pustaka ini dirancang dengan API yang konsisten (\texttt{fit}, \texttt{predict}, \texttt{transform}) sehingga cocok untuk membangun pipeline dari data mentah hingga prediksi. Posisinya dalam siklus proyek data adalah setelah data siap dan EDA, yaitu tahap modeling dan evaluasi.
+
+Pustaka Python yang akan digunakan sepanjang buku ini dirangkum dalam Tabel~\ref{tab:ringkasan-pustaka}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Pustaka} & \textbf{Tugas utama} & \textbf{Fungsi/kelas contoh} \\
+\midrule
+NumPy & Array, komputasi numerik & \texttt{np.array}, \texttt{np.mean} \\
+Pandas & Data tabular, I/O & \texttt{pd.read\_csv}, \texttt{DataFrame} \\
+Matplotlib & Visualisasi dasar & \texttt{plt.plot}, \texttt{plt.hist} \\
+Seaborn & Visualisasi statistik & \texttt{sns.heatmap}, \texttt{sns.boxplot} \\
+scikit-learn & ML, preprocessing & \texttt{fit}, \texttt{predict}, \texttt{StandardScaler} \\
+\bottomrule
+\end{tabular}
+\caption{Ringkasan pustaka data science dan kegunaan utama \cite{numpy-doc,pandas-doc,matplotlib-doc,seaborn-doc,sklearn-doc}.}
+\label{tab:ringkasan-pustaka}
+\end{table}
+
+Instalasi dapat dilakukan dengan \texttt{pip} atau \texttt{conda}. Contoh dengan pip: \texttt{pip install numpy pandas matplotlib seaborn scikit-learn}. Dengan conda: \texttt{conda install numpy pandas matplotlib seaborn scikit-learn}. Sebaiknya gunakan virtual environment atau environment conda terpisah dan dokumentasikan versi pustaka (misalnya dalam \texttt{requirements.txt} atau \texttt{environment.yml}) agar hasil analisis dapat direplikasi \cite{pypi,conda-doc}.
+
+\begin{lstlisting}[caption={Import dan cek versi seluruh pustaka data science}, style=pythonstyle]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import sklearn
+
+print("NumPy:", np.__version__)
+print("Pandas:", pd.__version__)
+print("Matplotlib:", plt.matplotlib.__version__)
+print("Seaborn:", sns.__version__)
+print("scikit-learn:", sklearn.__version__)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Contoh minimal per pustaka}, style=pythonstyle]
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+
+# Pandas: baca CSV
+df = pd.read_csv("data.csv")
+
+# Matplotlib: line plot
+plt.plot(df["x"], df["y"])
+plt.xlabel("x"); plt.ylabel("y"); plt.show()
+
+# Seaborn: heatmap korelasi
+sns.heatmap(df.corr(), annot=True)
+
+# scikit-learn: train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Studi Kasus: Setup environment untuk proyek analisis data.} (1) Buat environment conda: \texttt{conda create -n proyek\_analisis python=3.11}; (2) Aktifkan: \texttt{conda activate proyek\_analisis}; (3) Instal pustaka: \texttt{conda install numpy pandas matplotlib seaborn scikit-learn jupyter}; (4) Ekspor dependensi: \texttt{conda env export > environment.yml} atau \texttt{pip freeze > requirements.txt}; (5) Simpan file di folder proyek. Rekan tim dapat mereplikasi dengan \texttt{conda env create -f environment.yml} \cite{conda-doc,pypi}.
+\end{contoh}
+
+\begin{contoh}
+{\sloppy
+Setelah pustaka terinstal, gunakan konvensi import standar: \texttt{import numpy as np}; \texttt{import pandas as pd}; \texttt{import matplotlib.pyplot as plt}; \texttt{import seaborn as sns}. Dokumentasi resmi masing-masing pustaka menyediakan tutorial dan referensi API \cite{numpy-doc,pandas-doc,matplotlib-doc,seaborn-doc,sklearn-doc}.
+}
+\end{contoh}
+
+\begin{catatan}
+Untuk tugas spesifik: loading dan pembersihan data $\to$ Pandas; komputasi array/statistik numerik $\to$ NumPy; plot cepat dan statistik $\to$ Seaborn; kustomisasi plot mendalam $\to$ Matplotlib; model dan evaluasi $\to$ scikit-learn.
+\end{catatan}

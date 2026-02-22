@@ -1,6 +1,60 @@
 \section{Pengambilan dan Loading Data}
 
-Pandas dapat membaca berbagai format, misalnya \texttt{pd.read\_csv()}, \texttt{pd.read\_excel()}, dan \texttt{pd.read\_json()}. Untuk CSV, parameter umum: \texttt{sep}, \texttt{encoding}, \texttt{header}, \texttt{index\_col}.
+{\sloppy
+Pandas mendukung pembacaan berbagai format file melalui fungsi yang sesuai: \texttt{pd.read\_csv()} untuk CSV, \texttt{pd.read\_excel()} untuk Excel (.xlsx, .xls), \texttt{pd.read\_json()} untuk JSON, serta format lain seperti Parquet, HTML tabel, dan clipboard \cite{pandas-io,pandas-doc}. Dalam praktik data science, CSV dan Excel paling sering digunakan untuk data tabular; JSON umum untuk data dari API. Tabel~\ref{tab:format-file} merangkum fungsi baca utama.
+}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|P{3.5cm}|}
+\hline
+\textbf{Fungsi} & \textbf{Format} & \textbf{Use Case} \\
+\hline
+\texttt{read\_csv} & .csv & Data tabular, pemisah koma/tab \\
+\hline
+\texttt{read\_excel} & .xlsx, .xls & Spreadsheet Excel \\
+\hline
+\texttt{read\_json} & .json & Data dari API, nested \\
+\hline
+\texttt{read\_parquet} & .parquet & Format kolom efisien \\
+\hline
+\texttt{read\_html} & HTML tabel & Web scraping tabel \\
+\hline
+\end{tabular}
+\caption{Fungsi baca file Pandas dan use case \cite{pandas-io}.}
+\label{tab:format-file}
+\end{table}
+
+Untuk \texttt{pd.read\_csv()}, parameter umum yang perlu diperhatikan antara lain: \texttt{sep} (pemisah kolom, default koma), \texttt{encoding} (misalnya \texttt{'utf-8'} atau \texttt{'latin-1'} untuk data berbahasa Indonesia yang kadang disimpan dengan encoding lama), \texttt{header} (baris mana yang dipakai sebagai nama kolom), \texttt{index\_col} (kolom yang dijadikan indeks), dan \texttt{na\_values} (nilai yang dianggap missing) \cite{pandas-io}. Memilih encoding yang salah akan menyebabkan error atau karakter yang rusak; jika UTF-8 gagal, coba \texttt{'latin-1'} atau \texttt{'iso-8859-1'} \cite{pandas-io}. Tabel~\ref{tab:param-readcsv} merangkum parameter penting.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{4cm}|P{3.5cm}|}
+\hline
+\textbf{Parameter} & \textbf{Deskripsi} & \textbf{Contoh} \\
+\hline
+\texttt{sep} & Pemisah kolom & \texttt{','}, \texttt{'\textbackslash t'} \\
+\hline
+\texttt{encoding} & Encoding teks & \texttt{'utf-8'}, \texttt{'latin-1'} \\
+\hline
+\texttt{header} & Baris header (0 = pertama) & \texttt{0}, \texttt{None} \\
+\hline
+\texttt{index\_col} & Kolom sebagai indeks & \texttt{0}, \texttt{'id'} \\
+\hline
+\texttt{na\_values} & Nilai dianggap missing & \texttt{['', 'NA', '-']} \\
+\hline
+\end{tabular}
+\caption{Parameter penting \texttt{read\_csv} \cite{pandas-io}.}
+\label{tab:param-readcsv}
+\end{table}
+
+Setelah data berhasil dimuat ke DataFrame, langkah pertama yang disarankan adalah memeriksa struktur dan kualitas data \cite{pandas-tutorial}. Panggil \texttt{df.head()} untuk melihat beberapa baris pertama, \texttt{df.info()} untuk ringkasan kolom dan tipe serta jumlah non-null, dan \texttt{df.describe()} untuk statistik deskriptif kolom numerik. Dari sini kita dapat mendeteksi missing value, tipe yang tidak sesuai, atau kolom yang tidak diharapkan \cite{pandas-tutorial}.
+
+Menulis DataFrame ke file dilakukan dengan \texttt{df.to\_csv('path/output.csv')} atau \texttt{df.to\_excel('path/output.xlsx')} \cite{pandas-io}. Parameter yang sering dipakai: \texttt{index=False} agar indeks baris tidak ditulis sebagai kolom, \texttt{encoding='utf-8'} untuk konsistensi, dan \texttt{sep=','} untuk CSV. Untuk Excel, kadang perlu menentukan nama sheet; dokumentasi Pandas IO memuat rincian lengkap \cite{pandas-io}.
+
+Dataset terbuka untuk latihan dan proyek dapat diunduh dari berbagai sumber. Kaggle menyediakan ribuan dataset dan notebook contoh \cite{kaggle-datasets}; UCI Machine Learning Repository berisi dataset klasik untuk pembelajaran mesin \cite{uci-ml}; Data Terbuka Indonesia (data.go.id) dan Badan Pusat Statistik (BPS) menyediakan data resmi Indonesia \cite{data-go-id}. Setelah diunduh, gunakan \texttt{pd.read\_csv()} atau \texttt{pd.read\_excel()} dengan path file yang sesuai \cite{pandas-io}.
 
 \begin{lstlisting}[caption={Membaca CSV dan ringkasan}, style=pythonstyle]
 import pandas as pd
@@ -11,4 +65,57 @@ print(df.info())
 print(df.describe())
 \end{lstlisting}
 
-Menulis: \texttt{df.to\_csv('output.csv')}, \texttt{df.to\_excel('output.xlsx')}. Dataset terbuka dapat diunduh dari \cite{kaggle-datasets,uci-ml,data-go-id}. Pandas User Guide IO: \cite{pandas-io}.
+\begin{lstlisting}[caption={Membaca CSV dengan encoding dan na\_values, menulis ke file}, style=pythonstyle]
+import pandas as pd
+
+# Encoding alternatif untuk data berbahasa Indonesia
+df = pd.read_csv('data.csv', encoding='latin-1', na_values=['', 'NA', '-', '?'])
+
+# Menulis ke CSV
+df.to_csv('output.csv', index=False, encoding='utf-8')
+
+# Membaca dari URL (contoh dataset publik)
+# df = pd.read_csv('https://raw.githubusercontent.com/.../iris.csv')
+\end{lstlisting}
+
+\begin{contoh}
+Membaca file Excel: \texttt{df = pd.read\_excel('data.xlsx', sheet\_name=0)} (sheet pertama). Jika ada karakter aneh saat membaca CSV berbahasa Indonesia, coba \texttt{pd.read\_csv('data.csv', encoding='latin-1')} \cite{pandas-io}.
+\end{contoh}
+
+\subsection*{Studi Kasus: Memuat dan Mengeksplorasi Data Penjualan Sederhana}
+
+Dataset penjualan produk fiktif berisi kolom: \texttt{tanggal}, \texttt{produk}, \texttt{jumlah}, \texttt{harga}. Berikut langkah lengkap memuat, mengeksplorasi, dan menyimpan subset \cite{pandas-tutorial,pandas-io}.
+
+\begin{lstlisting}[caption={Studi kasus: data penjualan}, style=pythonstyle]
+import pandas as pd
+
+# 1. Buat CSV sampel (atau gunakan file yang ada)
+data = {
+    'tanggal': ['2024-01-01', '2024-01-02', '2024-01-03', '2024-01-04'],
+    'produk': ['Laptop', 'Mouse', 'Laptop', 'Keyboard'],
+    'jumlah': [2, 5, 1, 3],
+    'harga': [8000000, 150000, 8000000, 250000]
+}
+df = pd.DataFrame(data)
+df.to_csv('penjualan.csv', index=False)  # simpan untuk contoh
+
+# 2. Muat data
+df = pd.read_csv('penjualan.csv')
+print("Head:", df.head(), "\n")
+print("Info:", df.info(), "\n")
+print("Describe:", df.describe())
+
+# 3. Pilih kolom numerik, agregasi
+print("\nTotal penjualan per produk:")
+print(df.groupby('produk')['jumlah'].sum())
+
+# 4. Tulis subset ke file baru
+subset = df[['produk', 'jumlah']]
+subset.to_csv('penjualan_subset.csv', index=False, encoding='utf-8')
+\end{lstlisting}
+
+Interpretasi: \texttt{head()} memastikan struktur data terbaca benar; \texttt{info()} menampilkan tipe kolom dan non-null; \texttt{describe()} memberikan statistik dasar untuk kolom numerik; \texttt{groupby} mengelompokkan dan menjumlahkan per produk; \texttt{to\_csv} dengan \texttt{index=False} menyimpan tanpa kolom indeks \cite{pandas-doc,kaggle-learn}.
+
+\begin{catatan}
+Gunakan path relatif (misalnya \texttt{'data/data.csv'}) jika file berada di folder proyek, atau path absolut. Di Jupyter, path relatif dihitung terhadap direktori kerja kernel (biasanya folder tempat notebook berada) \cite{pandas-io}.
+\end{catatan}

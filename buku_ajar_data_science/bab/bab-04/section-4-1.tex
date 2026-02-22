@@ -1,16 +1,103 @@
 \section{Array dan Operasi Dasar}
 
-NumPy menyediakan tipe \texttt{ndarray} (N-dimensional array) yang efisien untuk komputasi numerik. Array dibuat dengan \texttt{np.array()}, \texttt{np.zeros()}, \texttt{np.ones()}, atau \texttt{np.arange()}.
+NumPy adalah pustaka fundamental untuk komputasi numerik di Python dan menjadi fondasi bagi banyak alat data science seperti Pandas dan scikit-learn \cite{numpy-doc,vanderplas-pydsh}. Tanpa NumPy, operasi pada array besar (statistik, aljabar linear, transformasi data) akan jauh lebih lambat jika dilakukan dengan list Python murni. Dokumentasi resmi NumPy dan bab-bab awal Python Data Science Handbook menjelaskan peran NumPy dalam pipeline data science: dari penyimpanan data numerik hingga persiapan input untuk model \cite{numpy-doc,vanderplas-pydsh}.
 
-\begin{lstlisting}[caption={Array NumPy dan operasi dasar}, style=pythonstyle]
+NumPy menyediakan tipe \texttt{ndarray} (N-dimensional array): struktur data yang menyimpan nilai dengan tipe homogen (misalnya semua float atau int) di memori yang berurutan \cite{numpy-beginners}. Berbeda dengan list Python yang dapat berisi campuran tipe dan membutuhkan interpretasi per elemen, ndarray mendukung operasi vektorisasi yang dijalankan dalam kode terkompilasi (C/Fortran), sehingga jauh lebih cepat untuk perhitungan skala besar. Pemahaman perbedaan ndarray dan list membantu memilih struktur yang tepat saat membangun pipeline analisis data \cite{numpy-beginners}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/bab-04/ndarray-vs-list}
+  \caption{Perbandingan \texttt{ndarray} (homogen, contiguous) dengan list Python (heterogen). ndarray menyimpan data dengan tipe seragam di memori berurutan sehingga operasi vektorisasi lebih cepat \cite{numpy-beginners}.}
+  \label{fig:ndarray-vs-list}
+\end{figure}
+
+{\sloppy
+Array NumPy dapat dibuat dengan berbagai fungsi: \texttt{np.array()} dari list atau iterable; \texttt{np.zeros(shape)} dan \texttt{np.ones(shape)} untuk array berisi nol atau satu; \texttt{np.arange(start, stop, step)} untuk barisan mirip \texttt{range}; \texttt{np.linspace(start, stop, num)} untuk nilai merata dalam interval \cite{numpy-doc}. Atribut penting setiap array adalah \texttt{shape} (dimensi) dan \texttt{dtype} (tipe elemen).
+Memeriksa \texttt{shape} dan \texttt{dtype} setelah pembuatan array membantu menghindari kesalahan dimensi dalam operasi selanjutnya \cite{numpy-doc}.
+}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fungsi pembuatan array NumPy dan atribut penting \cite{numpy-doc}}
+  \label{tab:array-functions}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Fungsi/Atribut & Deskripsi & Contoh \\
+    \midrule
+    \texttt{np.array()} & Dari list/iterable & \texttt{np.array([1,2,3])} \\
+    \texttt{np.zeros(shape)} & Array berisi nol & \texttt{np.zeros((2,3))} \\
+    \texttt{np.ones(shape)} & Array berisi satu & \texttt{np.ones(4)} \\
+    \texttt{np.arange(s,e,step)} & Barisan mirip \texttt{range} & \texttt{np.arange(0,10,2)} \\
+    \texttt{np.linspace(s,e,num)} & Nilai merata dalam interval & \texttt{np.linspace(0,1,5)} \\
+    \texttt{.shape} & Dimensi array & \texttt{arr.shape} \\
+    \texttt{.dtype} & Tipe elemen & \texttt{arr.dtype} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Operasi agregasi seperti \texttt{mean}, \texttt{std}, \texttt{sum}, \texttt{min}, \texttt{max} tersedia sebagai metode array atau fungsi \texttt{np.mean(arr)}, \texttt{np.sum(arr)}, dan seterusnya \cite{numpy-beginners}. Untuk array dua dimensi (matriks), parameter \texttt{axis} menentukan arah perhitungan: \texttt{axis=0} sepanjang kolom (hasil per kolom), \texttt{axis=1} sepanjang baris (hasil per baris). Pemahaman \texttt{axis} sangat penting untuk statistik per kolom atau per baris dalam data tabular \cite{numpy-beginners}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{images/bab-04/axis-0-vs-axis-1}
+  \caption{Visualisasi \texttt{axis=0} dan \texttt{axis=1} pada matriks 3$\times$4. Kiri: agregasi per kolom; kanan: agregasi per baris \cite{numpy-beginners}.}
+  \label{fig:axis-0-axis-1}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Operasi agregasi dan parameter \texttt{axis} pada matriks}
+  \label{tab:agregasi}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Operasi & \texttt{axis=0} (per kolom) & \texttt{axis=1} (per baris) \\
+    \midrule
+    \texttt{mean}, \texttt{std} & Satu nilai per kolom & Satu nilai per baris \\
+    \texttt{sum}, \texttt{min}, \texttt{max} & Idem & Idem \\
+    Output shape & \texttt{(n\_cols,)} & \texttt{(n\_rows,)} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Operasi vektor dan matriks meliputi penjumlahan dan pengurangan element-wise, perkalian element-wise (\texttt{*}), serta dot product (\texttt{np.dot()} atau operator \texttt{@}) \cite{numpy-doc}. NumPy mendukung \textbf{broadcasting}: aturan yang memungkinkan operasi antara array dengan bentuk berbeda dengan memperluas array yang lebih kecil secara implisit tanpa menyalin data di memori \cite{numpy-doc,vanderplas-pydsh}. Broadcasting sering digunakan untuk mengurangkan vektor (misalnya mean per kolom) dari setiap baris matriks, yang merupakan langkah dasar dalam normalisasi data \cite{vanderplas-pydsh}.
+
+\begin{konsep}
+\texttt{ndarray} menyimpan data homogen dan mendukung operasi vektorisasi yang cepat. Gunakan \texttt{axis=0} untuk agregasi per kolom (setiap kolom satu nilai), \texttt{axis=1} untuk agregasi per baris (setiap baris satu nilai).
+\end{konsep}
+
+\begin{lstlisting}[caption={Pembuatan array dan pengecekan shape/dtype}, style=pythonstyle]
+import numpy as np
+
+a = np.zeros((2, 3))       # matriks 2x3 berisi nol
+b = np.ones(4)             # vektor [1,1,1,1]
+c = np.arange(0, 10, 2)    # [0, 2, 4, 6, 8]
+d = np.linspace(0, 1, 5)   # [0, 0.25, 0.5, 0.75, 1.0]
+print(a.shape, a.dtype)    # (2, 3) float64
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Array NumPy dan operasi agregasi dasar}, style=pythonstyle]
 import numpy as np
 
 arr = np.array([1, 2, 3, 4, 5])
-print(arr.mean(), arr.std(), arr.sum())
+print(arr.mean(), arr.std(), arr.sum(), arr.min(), arr.max())
 
 mat = np.array([[1, 2, 3], [4, 5, 6]])
 print(mat.shape)  # (2, 3)
-print(mat.mean(axis=0))  # mean per kolom
+print(mat.mean(axis=0))  # mean per kolom: [2.5 3.5 4.5]
+print(mat.mean(axis=1))  # mean per baris: [2. 5.]
 \end{lstlisting}
 
-Operasi vektor dan matriks (penjumlahan, perkalian, dot product) mendukung \textbf{broadcasting}: aturan agar array dengan bentuk berbeda tetap dapat dioperasikan. Referensi: \cite{numpy-beginners}.
+\begin{catatan}
+\textbf{axis=0 vs axis=1:} Pada matriks dengan \texttt{shape (n, m)}, \texttt{axis=0} menurun (sepanjang indeks baris), sehingga \texttt{mat.mean(axis=0)} menghasilkan array dengan m elemen (satu mean per kolom). \texttt{axis=1} sepanjang kolom, sehingga \texttt{mat.mean(axis=1)} menghasilkan n elemen (satu mean per baris) \cite{numpy-beginners}.
+\end{catatan}
+
+\subsection*{Studi Kasus: Analisis Sederhana Skor Ujian dengan NumPy}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/bab-04/agregasi-contoh}
+  \caption{Contoh agregasi pada matriks skor ujian (4 siswa $\times$ 3 mata pelajaran): kiri---rata-rata per mata pelajaran (\texttt{axis=0}); kanan---rata-rata per siswa (\texttt{axis=1}).}
+  \label{fig:agregasi-contoh}
+\end{figure}
+
+\textbf{Studi Kasus: Analisis Sederhana Skor Ujian dengan NumPy.} Data skor ujian empat siswa untuk tiga mata pelajaran (Matematika, Fisika, Kimia) disimpan sebagai array 2D. Langkah analisis: (1) Definisikan array \texttt{skor = np.array([[70,80,75],[65,90,70],[85,75,88],[72,78,82]])}; (2) Hitung rata-rata per mata pelajaran dengan \texttt{skor.mean(axis=0)}; (3) Hitung rata-rata per siswa dengan \texttt{skor.mean(axis=1)}; (4) Identifikasi siswa di bawah rata-rata kelas dengan membandingkan \texttt{skor.mean(axis=1)} terhadap \texttt{skor.mean()}; (5) Gunakan \texttt{np.std(axis=0)} untuk melihat sebaran per mata pelajaran. Gambar~\ref{fig:agregasi-contoh} memperlihatkan hasil agregasi. Operasi ini merupakan fondasi untuk analisis data tabular sebelum beralih ke Pandas \cite{numpy-doc,numpy-beginners}.

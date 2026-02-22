@@ -1,18 +1,87 @@
 \section{Plot Dasar dengan Matplotlib}
 
-Matplotlib menyediakan \texttt{plt.plot()}, \texttt{plt.bar()}, \texttt{plt.scatter()}, \texttt{plt.hist()} untuk line, bar, scatter, dan histogram. Konvensi: \texttt{import matplotlib.pyplot as plt}; gunakan \texttt{plt.xlabel()}, \texttt{plt.ylabel()}, \texttt{plt.title()}, \texttt{plt.legend()}, \texttt{plt.show()}.
+Visualisasi data berperan penting dalam data science: untuk mengomunikasikan insight kepada pemangku kepentingan, mendukung eksplorasi data (EDA), dan memvalidasi asumsi tentang distribusi atau hubungan antar variabel \cite{matplotlib-doc,vanderplas-pydsh}. Matplotlib adalah pustaka visualisasi yang menjadi standar de facto di ekosistem Python; banyak pustaka lain (termasuk Pandas dan Seaborn) memanfaatkan Matplotlib di belakang layar \cite{matplotlib-doc}. Penguasaan dasar Matplotlib memungkinkan kustomisasi plot yang dihasilkan oleh Pandas atau Seaborn \cite{vanderplas-pydsh}.
 
-\begin{lstlisting}[caption={Contoh plot dengan Matplotlib}, style=pythonstyle]
+Konvensi yang lazim adalah \texttt{import matplotlib.pyplot as plt}. Alur kerja dasar: buat figure dengan \texttt{plt.figure()} (opsional, dengan \texttt{figsize=(lebar, tinggi)}), tambahkan satu atau lebih plot, kustomisasi sumbu dan judul, lalu panggil \texttt{plt.show()} untuk menampilkan gambar \cite{matplotlib-tutorial}. Dalam lingkungan interaktif (Jupyter), \texttt{plt.show()} sering tidak wajib; dalam skrip, panggilan ini menampilkan jendela plot dan memblokir sampai jendela ditutup \cite{matplotlib-tutorial}.
+
+Matplotlib menyediakan fungsi untuk plot dasar: \texttt{plt.plot(x, y)} untuk line plot (cocok untuk deret waktu atau hubungan berurutan); \texttt{plt.bar(x, height)} untuk bar chart (frekuensi atau perbandingan kategorik); \texttt{plt.scatter(x, y)} untuk scatter plot (hubungan antara dua variabel numerik); \texttt{plt.hist(data, bins=...)} untuk histogram (distribusi satu variabel numerik) \cite{matplotlib-doc,kaggle-learn}. Pemilihan jenis plot bergantung pada jenis data dan pertanyaan yang ingin dijawab \cite{kaggle-learn}. Gambar~\ref{fig:matplotlib-jenis-plot} menampilkan keempat jenis plot dasar tersebut. Tabel~\ref{tab:pemilihan-plot} merangkum kapan masing-masing dipakai \cite{kaggle-learn}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-08/matplotlib-jenis-plot}
+\caption{Empat jenis plot dasar Matplotlib: line (atas kiri), bar (atas kanan), scatter (bawah kiri), dan histogram (bawah kanan) \cite{matplotlib-doc,kaggle-learn}.}
+\label{fig:matplotlib-jenis-plot}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|l|P{3.2cm}|P{4cm}|}
+\hline
+\textbf{Jenis Data} & \textbf{Jenis Plot} & \textbf{Fungsi Matplotlib} & \textbf{Kapan dipakai} \\
+\hline
+Deret waktu/nilai berurutan & Line & \texttt{plt.plot(x, y)} & Tren, perubahan terhadap waktu \\
+\hline
+Kategorik vs numerik & Bar & \texttt{plt.bar(x, height)} & Perbandingan frekuensi atau jumlah per kategori \\
+\hline
+Dua variabel numerik & Scatter & \texttt{plt.scatter(x, y)} & Hubungan, korelasi, pola \\
+\hline
+Satu variabel numerik & Histogram & \texttt{plt.hist(data, bins)} & Distribusi, bentuk sebaran \\
+\hline
+\end{tabular}}
+\caption{Pemilihan jenis plot menurut data dan tujuan \cite{matplotlib-doc,kaggle-learn}.}
+\label{tab:pemilihan-plot}
+\end{table}
+
+Kustomisasi yang penting untuk kejelasan dan interpretasi meliputi: \texttt{plt.xlabel()} dan \texttt{plt.ylabel()} untuk label sumbu, \texttt{plt.title()} untuk judul gambar, \texttt{plt.legend()} jika ada lebih dari satu seri data \cite{matplotlib-tutorial}. Parameter \texttt{figsize} pada \texttt{plt.figure()} mengatur ukuran gambar dalam inci. Tanpa label dan judul yang jelas, pembaca sulit memahami makna plot \cite{matplotlib-tutorial}.
+
+Pandas menyediakan metode \texttt{df.plot()} yang memanggil Matplotlib di belakang layar; dengan argumen \texttt{kind='hist'}, \texttt{kind='bar'}, \texttt{kind='scatter'}, dan lain-lain kita dapat membuat plot cepat dari kolom DataFrame \cite{pandas-doc}. Cara ini cocok untuk eksplorasi cepat; untuk tampilan presentasi atau publikasi, plot yang dibangun langsung dengan \texttt{plt} atau Seaborn sering memberi kontrol lebih baik \cite{pandas-doc}. Gambar~\ref{fig:df-plot-contoh} menampilkan contoh output \texttt{df.plot()} untuk bar chart dan histogram.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-08/df-plot-contoh}
+\caption[Plot cepat dengan Pandas: df.plot dan hist]{\raggedright Plot cepat dengan Pandas: \texttt{df.plot(kind='bar')} dan \texttt{df['kolom'].hist()} \cite{pandas-doc}.}
+\label{fig:df-plot-contoh}
+\end{figure}
+
+\begin{konsep}
+\textbf{Line} (\texttt{plt.plot}): deret waktu atau nilai berurutan. \textbf{Bar} (\texttt{plt.bar}): perbandingan kategorik. \textbf{Scatter} (\texttt{plt.scatter}): hubungan dua variabel numerik. \textbf{Histogram} (\texttt{plt.hist}): distribusi satu variabel numerik \cite{matplotlib-doc,kaggle-learn}.
+\end{konsep}
+
+\begin{lstlisting}[caption={Contoh plot Matplotlib: histogram, bar, scatter, dan penyimpanan}, style=pythonstyle]
 import matplotlib.pyplot as plt
 import pandas as pd
 
 df = pd.read_csv('data.csv')
+
+# Histogram distribusi usia
 plt.figure(figsize=(6, 4))
 plt.hist(df['usia'], bins=20, edgecolor='black')
 plt.xlabel('Usia')
 plt.ylabel('Frekuensi')
 plt.title('Distribusi Usia')
+plt.tight_layout()
+plt.savefig('distribusi_usia.png', dpi=150, bbox_inches='tight')
+plt.show()
+
+# Bar chart: jumlah per kategori
+df['kategori'].value_counts().plot(kind='bar')
+plt.xlabel('Kategori')
+plt.ylabel('Jumlah')
+plt.title('Frekuensi per Kategori')
+plt.tight_layout()
+plt.show()
+
+# Scatter: hubungan dua variabel numerik
+plt.scatter(df['var1'], df['var2'], alpha=0.6)
+plt.xlabel('Var1')
+plt.ylabel('Var2')
+plt.title('Var1 vs Var2')
+plt.tight_layout()
 plt.show()
 \end{lstlisting}
 
-Dokumentasi: \cite{matplotlib-tutorial}. Pandas juga menyediakan \texttt{df.plot()} yang memakai Matplotlib di belakang layar.
+\begin{catatan}
+Gunakan \texttt{plt.tight\_layout()} sebelum \texttt{plt.show()} jika label atau judul terpotong. Untuk menyimpan gambar ke file: \texttt{plt.savefig('nama\_file.png', dpi=150, bbox\_inches='tight')} \cite{matplotlib-tutorial}.
+\end{catatan}

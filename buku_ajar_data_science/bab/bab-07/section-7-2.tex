@@ -1,5 +1,115 @@
 \section{Eksplorasi Data (EDA)}
 
-EDA bertujuan memahami data: distribusi, pola, hubungan, dan anomali sebelum modeling. Langkah umum: (1) ringkasan bentuk dan tipe (\texttt{shape}, \texttt{info}, \texttt{dtypes}); (2) statistik deskriptif dan korelasi; (3) visualisasi (histogram, box plot, scatter) untuk melihat distribusi dan hubungan; (4) identifikasi missing, outlier, dan kemungkinan feature engineering.
+Eksplorasi data (Exploratory Data Analysis, EDA) adalah tahap memahami data melalui ringkasan statistik, tabel, dan visualisasi sebelum membangun model atau menarik kesimpulan final \cite{vanderplas-pydsh,kaggle-learn}. Tujuan EDA antara lain: memahami distribusi variabel, mendeteksi pola dan hubungan antar variabel, mengidentifikasi anomali (missing value, outlier), serta merumuskan hipotesis atau ide feature engineering \cite{kaggle-learn}. EDA mengurangi risiko salah spesifikasi model dan membantu memilih preprocessing yang tepat \cite{vanderplas-pydsh}.
 
-Tidak ada satu urutan baku; yang penting eksplorasi sistematis dan dokumentasi temuan. EDA membantu memilih model, preprocessing, dan variabel yang relevan. Sumber: \cite{vanderplas-pydsh,kaggle-learn}.
+Langkah umum EDA dimulai dengan inspeksi bentuk dan tipe data \cite{pandas-doc,pandas-tutorial}. Gunakan \texttt{df.shape} untuk dimensi, \texttt{df.info()} untuk ringkasan kolom dan jumlah non-null, serta \texttt{df.dtypes} untuk tipe setiap kolom. Selanjutnya hitung statistik deskriptif dengan \texttt{df.describe()} dan matriks korelasi dengan \texttt{df.corr()} untuk variabel numerik \cite{pandas-doc}. Dari sini kita dapat melihat pemusatan, sebaran, dan hubungan linier antar fitur \cite{pandas-tutorial}. Tabel~\ref{tab:checklist-eda} merangkum langkah dan fungsi yang umum dipakai.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|l|P{4.5cm}|}
+\hline
+\textbf{No} & \textbf{Langkah} & \textbf{Fungsi Pandas/Seaborn dan tujuan} \\
+\hline
+1 & Bentuk dan tipe & \texttt{shape}, \texttt{info()}, \texttt{dtypes} --- dimensi dan ringkasan kolom \\
+\hline
+2 & Statistik numerik & \texttt{describe()}, \texttt{agg([...])} --- mean, median, std, kuartil \\
+\hline
+3 & Korelasi & \texttt{df.corr()} --- hubungan linier antar fitur numerik \\
+\hline
+4 & Distribusi 1 variabel & \texttt{hist()}, \texttt{sns.histplot()}, \texttt{sns.boxplot()} --- bentuk distribusi, outlier \\
+\hline
+5 & Hubungan 2 variabel & \texttt{sns.scatterplot()}, \texttt{sns.heatmap(corr)} --- pola hubungan \\
+\hline
+6 & Missing, duplikat & \texttt{isna().sum()}, \texttt{duplicated()} --- kualitas data \\
+\hline
+\end{tabular}}
+\caption{Checklist langkah EDA dan fungsi terkait \cite{pandas-doc,seaborn-doc,kaggle-learn}.}
+\label{tab:checklist-eda}
+\end{table}
+
+Visualisasi sangat membantu dalam EDA \cite{matplotlib-doc,seaborn-doc,vanderplas-pydsh}. Histogram menggambarkan distribusi satu variabel; box plot menampilkan kuartil dan outlier; scatter plot menampilkan hubungan antara dua variabel. Gambar~\ref{fig:eda-histogram-boxplot} mengilustrasikan histogram dan box plot untuk satu variabel numerik. Pustaka Matplotlib dan Seaborn (dibangun di atas Matplotlib) menyediakan fungsi untuk membuat plot tersebut; Seaborn sering dipakai untuk plot statistik yang ringkas (misalnya \texttt{histplot}, \texttt{boxplot}, \texttt{scatterplot}) \cite{seaborn-doc,vanderplas-pydsh}. Gambar~\ref{fig:eda-heatmap-korelasi} menunjukkan heatmap matriks korelasi untuk beberapa variabel; Gambar~\ref{fig:eda-scatter-pasangan} menampilkan scatter plot pasangan variabel. Visualisasi memperjelas pola yang tidak terlihat dari angka saja \cite{matplotlib-doc}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-07/eda-histogram-boxplot}
+\caption{Histogram dan box plot: langkah awal EDA untuk memahami distribusi satu variabel \cite{seaborn-doc,vanderplas-pydsh}.}
+\label{fig:eda-histogram-boxplot}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{images/bab-07/eda-heatmap-korelasi}
+\caption{Heatmap matriks korelasi: memvisualisasikan hubungan linier antar beberapa variabel \cite{seaborn-doc}.}
+\label{fig:eda-heatmap-korelasi}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-07/eda-scatter-pasangan}
+\caption{Scatter plot pasangan variabel: mendeteksi pola hubungan dan cluster \cite{seaborn-doc,kaggle-learn}.}
+\label{fig:eda-scatter-pasangan}
+\end{figure}
+
+Selain itu EDA mencakup identifikasi missing value, duplikat, dan outlier seperti yang dibahas di Bab 6 \cite{kaggle-learn}. Temuan EDA dapat mengarah pada keputusan imputasi, penghapusan, atau transformasi variabel. EDA bersifat iteratif: setelah satu putaran analisis, kita mungkin kembali memeriksa subset data atau menambah visualisasi \cite{kaggle-learn}. Tidak ada urutan baku yang wajib; yang penting eksplorasi sistematis dan pencatatan temuan \cite{vanderplas-pydsh}.
+
+Hasil EDA memengaruhi pemilihan model, strategi preprocessing, dan pemilihan variabel yang akan dipakai \cite{vanderplas-pydsh}. Misalnya, jika korelasi antar dua fitur sangat tinggi, salah satunya mungkin dipertimbangkan untuk dikurangi (redundansi); jika distribusi sangat miring, transformasi (misalnya log) dapat dipertimbangkan \cite{kaggle-learn}. Mendokumentasikan temuan EDA (dalam notebook atau laporan) memudahkan reproduksi dan komunikasi dengan pemangku kepentingan \cite{vanderplas-pydsh}.
+
+\begin{lstlisting}[caption={Contoh EDA lengkap dengan Pandas dan Seaborn}, style=pythonstyle]
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('data.csv')
+
+# 1. Bentuk dan tipe
+print(df.shape)
+print(df.info())
+
+# 2. Statistik deskriptif
+print(df.describe())
+
+# 3. Matriks korelasi
+corr = df.select_dtypes(include='number').corr()
+print(corr)
+
+# 4. Histogram dan box plot
+sns.histplot(df['kolom_numerik'], kde=True)
+plt.title('Distribusi kolom_numerik')
+plt.show()
+
+sns.boxplot(y=df['kolom_numerik'])
+plt.title('Box plot kolom_numerik')
+plt.show()
+
+# 5. Heatmap korelasi
+sns.heatmap(corr, annot=True, cmap='coolwarm', center=0)
+plt.title('Matriks Korelasi')
+plt.tight_layout()
+plt.show()
+
+# 6. Scatter plot pasangan berkorelasi kuat
+sns.scatterplot(data=df, x='var1', y='var2', hue='kategori')
+plt.title('var1 vs var2')
+plt.show()
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Studi Kasus EDA---Dataset Iris:}
+
+Dataset Iris (150 sampel, 4 fitur numerik: sepal length/width, petal length/width, 1 kolom target spesies) sering dipakai untuk latihan EDA \cite{vanderplas-pydsh,kaggle-learn}. Urutan EDA:
+
+\begin{enumerate}
+  \item \texttt{df = pd.read\_csv(...)} atau \texttt{load\_iris()} lalu konversi ke DataFrame; \texttt{df.shape} $\to$ (150, 5); \texttt{df.info()} untuk memastikan tipe numerik.
+  \item \texttt{df.describe()}: sepal length rata-rata $\approx$ 5{,}8 cm, petal length 3{,}7 cm; std petal length lebih besar daripada sepal width (variabilitas berbeda).
+  \item \texttt{df.corr()}: korelasi tinggi positif antara petal length dan petal width ($r \approx 0{,}96$); sepal width hampir tidak berkorelasi dengan panjang.
+  \item Histogram/box plot: petal length menunjukkan bimodal atau trimodal (sesuai 3 spesies); sepal width relatif simetris.
+  \item Scatter plot petal length vs petal width: terlihat cluster per spesies; mendukung klasifikasi berbasis kedua fitur.
+  \item Ringkasan temuan: ``Petal length dan width sangat berkorelasi dan membedakan spesies; pertimbangkan keduanya untuk model klasifikasi. Sebaran sepal width lebih sempit.''
+\end{enumerate}
+\end{contoh}
+
+\begin{catatan}
+Dokumentasikan temuan EDA (misalnya ``banyak missing di kolom X'', ``korelasi tinggi antara A dan B'') di sel markdown atau komentar. Hal ini membantu saat kembali ke proyek dan saat menyusun laporan atau presentasi \cite{kaggle-learn,vanderplas-pydsh}.
+\end{catatan}

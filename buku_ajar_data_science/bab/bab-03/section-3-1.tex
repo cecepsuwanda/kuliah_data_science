@@ -1,8 +1,48 @@
 \section{Instalasi Python dan Jupyter}
 
-Python dapat diinstal secara standalone dari \url{https://www.python.org} atau melalui distribusi \textbf{Anaconda}/\textbf{Miniconda} yang sudah menyertakan banyak pustaka data science dan \textbf{Jupyter Notebook}. Anaconda memudahkan pengelolaan environment dan paket dengan \texttt{conda}.
+Python telah menjadi bahasa pilihan utama dalam ekosistem data science karena kemudahan sintaks, dukungan pustaka yang luas, dan komunitas yang aktif \cite{python-doc}. Untuk memulai, Anda dapat menginstal Python secara standalone dari \url{https://www.python.org} atau memilih distribusi \textbf{Anaconda} maupun \textbf{Miniconda} yang sudah menyertakan banyak pustaka data science dan \textbf{Jupyter Notebook} \cite{anaconda-doc}. Pemula dan praktisi data science sering memilih Anaconda/Miniconda karena menghemat waktu konfigurasi dan meminimalkan konflik dependensi antar paket. Gambar~\ref{fig:opsi-instalasi} dan Tabel~\ref{tab:opsi-instalasi} merangkum perbandingan opsi instalasi.
 
-Setelah instalasi, Jupyter dapat dijalankan dari terminal/command prompt dengan perintah \texttt{jupyter notebook} atau \texttt{jupyter lab}. Jupyter Notebook menyediakan lingkungan interaktif berbasis sel (cell) yang cocok untuk eksplorasi data dan menggabungkan teks, kode, dan output dalam satu dokumen.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-03/opsi-instalasi-python}
+\caption{Opsi instalasi Python untuk data science: standalone dari python.org, Anaconda (lengkap), dan Miniconda (ringan).}
+\label{fig:opsi-instalasi}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l P{2.6cm} P{2.6cm} P{4.2cm}@{}}
+\toprule
+\textbf{Opsi} & \textbf{Deskripsi} & \textbf{Kelebihan} & \textbf{Kekurangan} \\
+\midrule
+python.org & Python standalone & Fleksibel, ringan & Jupyter dan pustaka perlu diinstal manual \\
+Anaconda & Distribusi penuh & Lengkap, cocok pemula & Ukuran besar ($\sim$3 GB) \\
+Miniconda & Min installer conda & Ringan, esensial saja & Perlu \texttt{conda install} untuk paket tambahan \\
+\bottomrule
+\end{tabular}
+\caption{Perbandingan opsi instalasi Python untuk data science \cite{python-doc,anaconda-doc}.}
+\label{tab:opsi-instalasi}
+\end{table}
+
+Anaconda dan Miniconda menyediakan pengelola environment dan paket melalui \texttt{conda}, yang memungkinkan Anda membuat lingkungan terisolasi untuk tiap proyek dengan versi Python dan pustaka yang berbeda \cite{anaconda-doc,conda-doc}. Dengan demikian, proyek lama tetap dapat dijalankan tanpa terpengaruh oleh pembaruan pustaka di lingkungan lain. Dokumentasi resmi Anaconda dan Conda menjelaskan perintah dasar seperti \texttt{conda create}, \texttt{conda activate}, dan \texttt{conda install} untuk mengelola environment dan paket \cite{conda-doc}.
+
+Jupyter Notebook dan JupyterLab menyediakan lingkungan komputasi interaktif berbasis sel (cell), di mana Anda dapat menulis kode, menjalankannya sepotong per potong, dan menyisipkan teks penjelasan (Markdown) serta output dalam satu dokumen \cite{jupyter-doc,jupyterlab-doc}. Format ini sangat cocok untuk eksplorasi data, pembuatan laporan analisis, dan berbagi hasil yang dapat direplikasi. JupyterLab adalah antarmuka generasi berikutnya yang menawarkan editor, terminal, dan tampilan notebook dalam satu jendela \cite{jupyterlab-doc}. Gambar~\ref{fig:arsitektur-jupyter} mengilustrasikan arsitektur Jupyter: cell mengeksekusi kode melalui kernel dan menampilkan output.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-03/arsitektur-jupyter}
+\caption{Arsitektur Jupyter: cell (code/Markdown) dieksekusi oleh kernel dan menghasilkan output; Jupyter Notebook dan JupyterLab memakai arsitektur yang sama \cite{jupyter-doc,jupyterlab-doc}.}
+\label{fig:arsitektur-jupyter}
+\end{figure}
+
+Setelah Python dan Jupyter terinstal, Jupyter dapat dijalankan dari terminal atau command prompt dengan perintah \texttt{jupyter notebook} (antarmuka klasik) atau \texttt{jupyter lab} (antarmuka JupyterLab) \cite{jupyter-doc}. Sebaiknya aktifkan dulu environment conda atau virtual environment yang Anda gunakan, lalu jalankan perintah tersebut agar kernel Jupyter menggunakan interpreter Python dari environment yang sama \cite{conda-doc,realpython}. Praktik ini mendukung reproducibility: orang lain dapat mereplikasi lingkungan Anda jika Anda mendokumentasikan versi Python dan daftar paket (misalnya dengan \texttt{conda env export} atau \texttt{pip freeze}).
+
+Sebagai alternatif, banyak praktisi juga menggunakan IDE seperti VS Code atau PyCharm yang mendukung Jupyter (kernel dan cell). IDE cocok untuk proyek yang lebih besar dengan banyak file; Jupyter tetap unggul untuk eksplorasi cepat dan notebook yang menggabungkan narasi dan kode \cite{realpython}.
+
+\begin{konsep}
+Lingkungan yang terkelola (Anaconda/Miniconda atau venv + pip) dan dokumentasi versi Python serta pustaka memudahkan reproducibility. Selalu pastikan Jupyter dijalankan dalam environment yang sama dengan proyek Anda.
+\end{konsep}
 
 \begin{lstlisting}[caption={Contoh menjalankan Python dan mengecek versi}, style=pythonstyle]
 import sys
@@ -14,4 +54,42 @@ print("NumPy:", np.__version__)
 print("Pandas:", pd.__version__)
 \end{lstlisting}
 
-Referensi: \cite{python-doc,jupyter-doc,anaconda-doc}.
+\begin{lstlisting}[caption={Contoh perintah conda dan menjalankan Jupyter}, style=pythonstyle]
+# Buat environment baru
+conda create -n ds python=3.11
+
+# Aktifkan environment
+conda activate ds
+
+# Instal Jupyter dan pustaka
+conda install jupyter numpy pandas
+
+# Jalankan Jupyter (pilih salah satu)
+jupyter notebook
+jupyter lab
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Studi Kasus: Langkah Instalasi Anaconda/Miniconda untuk Pemula.} (1) Unduh Miniconda dari \url{https://docs.conda.io/en/latest/miniconda.html}; (2) Jalankan installer dan ikuti panduan; (3) Buka terminal/Anaconda Prompt; (4) Buat environment: \texttt{conda create -n data\_science python=3.11}; (5) Aktifkan: \texttt{conda activate data\_science}; (6) Instal pustaka: \texttt{conda install jupyter numpy pandas matplotlib seaborn scikit-learn}; (7) Jalankan \texttt{jupyter lab}. Dokumentasikan versi dengan \texttt{conda env export > environment.yml} untuk reproducibility \cite{conda-doc,anaconda-doc}.
+\end{contoh}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Aspek} & \textbf{pip} & \textbf{conda} \\
+\midrule
+Sumber paket & PyPI & Repositori conda, PyPI \\
+Environment & Terpisah (venv) & Terintegrasi (\texttt{conda env}) \\
+Binary/precompiled & Tergantung & Banyak tersedia \\
+Kasus pemakaian & Paket PyPI saja & Lingkungan data science lengkap \\
+\bottomrule
+\end{tabular}
+\caption{Perbandingan pip dan conda \cite{pypi,conda-doc}.}
+\label{tab:pip-conda}
+\end{table}
+
+\begin{catatan}
+\textbf{pip vs conda:} \texttt{pip} menginstal paket dari PyPI dan merupakan alat baku Python \cite{pypi}. \texttt{conda} mengelola paket dan environment sekaligus, serta menyediakan banyak paket yang sudah dikompilasi (binary). Untuk lingkungan Anaconda/Miniconda, gunakan \texttt{conda install} bila paket tersedia; untuk paket yang hanya ada di PyPI, gunakan \texttt{pip install} di dalam environment conda \cite{conda-doc}.
+\end{catatan}

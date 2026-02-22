@@ -1,8 +1,51 @@
 \section{Linear Regression}
 
-Regresi linier memodelkan hubungan linier antara fitur dan target: $y \approx \beta_0 + \beta_1 x_1 + \ldots$. Scikit-learn: \texttt{LinearRegression()}, \texttt{fit()}, \texttt{predict()}. Koefisien: \texttt{model.coef\_}, \texttt{model.intercept\_}.
+Gambar~\ref{fig:alur-regresi} mengilustrasikan alur umum pipeline regresi: dari data hingga evaluasi model \cite{sklearn-supervised,crisp-dm}. Alur ini seragam untuk berbagai algoritma regresi dalam scikit-learn.
 
-Asumsi (secara teoretis): hubungan linier, residual mendekati normal, homoskedastisitas. Dalam praktik, model linier sering digunakan sebagai baseline; jika pola tidak linier, pertimbangkan model lain atau transformasi fitur.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.5cm, font=\small]
+\node[draw, rounded corners, fill=blue!15, minimum width=2.2cm] (a) {Data};
+\node[draw, rounded corners, fill=yellow!20, minimum width=2.2cm, below=of a] (b) {\texttt{split}};
+\node[draw, rounded corners, fill=orange!20, minimum width=2.2cm, below=of b] (c) {Train};
+\node[draw, rounded corners, fill=green!15, minimum width=2.2cm, below=of c] (d) {Predict};
+\node[draw, rounded corners, fill=purple!15, minimum width=2.2cm, below=of d] (e) {Evaluate};
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\draw[->] (c) -- (d);
+\draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{Alur pipeline regresi: pemisahan data latih-uji, pelatihan model, prediksi, dan evaluasi \cite{sklearn-supervised,crisp-dm}.}
+\label{fig:alur-regresi}
+\end{figure}
+
+Regresi adalah salah satu tugas supervised learning untuk memprediksi variabel target yang kontinu (numerik), misalnya harga rumah, penjualan, atau suhu \cite{sklearn-supervised,vanderplas-pydsh}. Berbeda dengan klasifikasi yang memprediksi kelas atau kategori, keluaran regresi berupa bilangan yang dapat mengambil nilai dalam rentang kontinu \cite{sklearn-supervised}. Regresi linier sering dipakai sebagai baseline pertama karena sederhana, cepat, dan mudah diinterpretasi; jika performanya tidak memadai, kita dapat beralih ke model yang lebih kompleks atau melakukan transformasi fitur \cite{vanderplas-pydsh}.
+
+Model regresi linier memodelkan hubungan linier antara fitur dan target: $y \approx \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \ldots + \beta_p x_p$, dengan $\beta_0$ sebagai intercept dan $\beta_1, \ldots, \beta_p$ sebagai koefisien (slope) tiap fitur \cite{sklearn-doc,sklearn-userguide}. Koefisien mengukur pengaruh rata-rata perubahan satu unit fitur terhadap target, asalkan fitur lain tetap \cite{sklearn-userguide}. Di scikit-learn, \texttt{LinearRegression()} mengimplementasikan ordinary least squares; setelah \texttt{model.fit(X\_train, y\_train)}, kita memperoleh \texttt{model.coef\_} (array koefisien) dan \texttt{model.intercept\_} (intersep), serta \texttt{model.predict(X\_test)} untuk prediksi \cite{sklearn-doc}. Gambar~\ref{fig:regresi-scatter} menampilkan contoh scatter plot satu fitur vs target beserta garis regresi yang diperoleh dari OLS.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-11/regression-line-scatter}
+\caption{Scatter plot fitur vs target dengan garis regresi linier (contoh: median income vs nilai rumah) \cite{sklearn-doc,scipy-ca-housing}.}
+\label{fig:regresi-scatter}
+\end{figure}
+
+Secara teoretis, regresi linier mengasumsikan hubungan linier antara fitur dan target, residual (selisih aktual dan prediksi) mendekati berdistribusi normal, dan varians residual relatif konstan (homoskedastisitas) \cite{openintro,sklearn-doc,stattrek-residual}. Dalam praktik, asumsi ini sering tidak terpenuhi sepenuhnya; meskipun demikian, model linier tetap banyak dipakai sebagai baseline yang andal dan interpretabel \cite{sklearn-doc}. Pemeriksaan residual plot (residual vs prediksi) dapat membantu mendeteksi pelanggaran asumsi atau pola nonlinier \cite{openintro,stat462-residual}. Gambar~\ref{fig:residual-plot} membandingkan residual plot yang acak (homoskedastik) dengan yang berpola (heteroskedastik atau nonlinier).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-11/residual-plot-acak-berpola}
+\caption{Residual plot: kiri---acak (homoskedastik, asumsi terpenuhi); kanan---berpola (heteroskedastik, pertimbangkan transformasi atau model lain) \cite{stat462-residual,stattrek-residual}.}
+\label{fig:residual-plot}
+\end{figure}
+
+Jika hubungan antara fitur dan target jelas nonlinier, regresi linier murni dapat menghasilkan error besar; dalam hal ini pertimbangkan transformasi fitur (misalnya log, polinomial) atau model lain seperti regresi polinomial, pohon, atau ensemble \cite{kaggle-learn}. Alur standar tetap: persiapkan data (preprocessing, train-test split), \texttt{model.fit(X\_train, y\_train)}, \texttt{y\_pred = model.predict(X\_test)}, lalu evaluasi dengan MSE, RMSE, dan R² \cite{sklearn-supervised}.
+
+\begin{konsep}
+{\sloppy
+\textbf{Regresi linier}: $y \approx \beta_0 + \beta_1 x_1 + \ldots$; koefisien dari \texttt{model.coef\_} dan \texttt{model.intercept\_}. API: \texttt{LinearRegression()}, \texttt{fit()}, \texttt{predict()} \cite{sklearn-doc}. Gunakan sebagai baseline; jika pola nonlinier, pertimbangkan transformasi atau model lain \cite{kaggle-learn}.
+}
+\end{konsep}
 
 \begin{lstlisting}[caption={Regresi linier dan evaluasi}, style=pythonstyle]
 from sklearn.linear_model import LinearRegression
@@ -14,3 +57,25 @@ y_pred = model.predict(X_test)
 print('RMSE:', mean_squared_error(y_test, y_pred)**0.5)
 print('R2:', r2_score(y_test, y_pred))
 \end{lstlisting}
+
+Untuk visualisasi, gunakan scatter plot aktual vs prediksi dan residual plot:
+
+\begin{lstlisting}[caption={Visualisasi: aktual vs prediksi dan residual plot}, style=pythonstyle]
+import matplotlib.pyplot as plt
+
+# Aktual vs prediksi (titik mendekati garis y=x = baik)
+plt.figure(figsize=(5, 5))
+plt.scatter(y_test, y_pred, alpha=0.5)
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.xlabel('Nilai aktual'); plt.ylabel('Nilai prediksi'); plt.title('Aktual vs Prediksi')
+
+# Residual plot (titik acak = asumsi terpenuhi)
+residuals = y_test - y_pred
+plt.figure(figsize=(6, 4))
+plt.scatter(y_pred, residuals, alpha=0.5)
+plt.axhline(0, color='r', linestyle='--'); plt.xlabel('Prediksi'); plt.ylabel('Residual')
+\end{lstlisting}
+
+\begin{catatan}
+Untuk interpretasi koefisien yang sebanding antar fitur, lakukan scaling (misalnya \texttt{StandardScaler}) sebelum fit; koefisien lalu menyatakan pengaruh per satu satuan standar. Residual plot yang acak (tanpa pola) mendukung asumsi model; pola lengkung atau corong mengindikasikan nonlinier atau heteroskedastisitas \cite{openintro,kaggle-learn}.
+\end{catatan}

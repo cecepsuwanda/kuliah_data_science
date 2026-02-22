@@ -1,9 +1,75 @@
 \section{Definisi Data Science}
 
-\ds{Data Science} adalah bidang interdisipliner yang menggabungkan \textbf{statistik}, \textbf{pemrograman}, dan \textbf{pengetahuan domain} untuk mengekstrak insight dan nilai dari data. Data science tidak hanya mencakup analisis statistik, tetapi juga pengumpulan data, pembersihan, visualisasi, pemodelan (termasuk machine learning), dan komunikasi hasil kepada pemangku kepentingan.
+\ds{Data Science} adalah bidang interdisipliner yang menggabungkan \textbf{statistik}, \textbf{pemrograman}, dan \textbf{pengetahuan domain} untuk mengekstrak insight dan nilai dari data \cite{kaggle-learn,vanderplas-pydsh}. Data science tidak hanya mencakup analisis statistik, tetapi juga pengumpulan data, pembersihan, visualisasi, pemodelan (termasuk machine learning), dan komunikasi hasil kepada pemangku kepentingan. Wikipedia mendefinisikan data science sebagai bidang akademik yang mengintegrasikan statistik, komputasi saintifik, algoritma, dan sistem untuk memproses data terstruktur maupun tidak terstruktur \cite{wikipedia-datascience}.
 
-Menurut berbagai sumber terbuka \cite{kaggle-learn,vanderplas-pydsh} (misalnya dokumentasi dan kursus dari Kaggle, Python Data Science Handbook), data scientist sering melakukan tugas seperti: mengidentifikasi pertanyaan bisnis yang dapat dijawab dengan data, mengumpulkan dan membersihkan data, melakukan eksplorasi dan visualisasi, membangun model prediktif atau deskriptif, dan menyajikan temuan secara jelas. Dengan demikian, kompetensi yang dibutuhkan meliputi kemampuan matematika/statistik, keterampilan pemrograman (misalnya Python), dan kemampuan komunikasi.
+Tujuan utama data science adalah mengubah data mentah menjadi informasi yang dapat ditindaklanjuti (actionable insight) melalui proses yang sistematis dan dapat direplikasi \cite{dataquest,data8}. Data scientist sering melakukan tugas seperti: mengidentifikasi pertanyaan bisnis yang dapat dijawab dengan data, mengumpulkan dan membersihkan data, melakukan eksplorasi dan visualisasi, membangun model prediktif atau deskriptif, serta menyajikan temuan secara jelas kepada pemangku kepentingan nonteknis. Kompetensi yang dibutuhkan meliputi kemampuan matematika/statistik, keterampilan pemrograman (misalnya Python), dan kemampuan komunikasi lisan maupun tertulis.
+
+Data science memiliki hubungan erat dengan ketiga pilar utamanya. Statistik memberikan fondasi untuk menarik kesimpulan yang andal dari data sampel dan menangani ketidakpastian \cite{openintro}. Pemrograman memungkinkan penerapan teknik analisis pada dataset berskala besar dan beragam format, sementara pengetahuan domain membantu merumuskan pertanyaan yang tepat dan menginterpretasikan hasil dalam konteks aplikasi spesifik (kesehatan, e-commerce, transportasi, dan lain-lain). Tanpa integrasi ketiganya, analisis data dapat menjadi tidak relevan atau menyesatkan. Gambar~\ref{fig:tiga-pilar} mengilustrasikan ketiga pilar tersebut.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/bab-02/tiga-pilar-datascience}
+\caption{Tiga pilar data science: statistik, pemrograman, dan domain knowledge saling beririsan membentuk inti data science.}
+\label{fig:tiga-pilar}
+\end{figure}
+
+Aplikasi data science mencakup berbagai industri. Tabel~\ref{tab:aplikasi-ds} merangkum contoh masalah dan teknik yang sering diterapkan per sektor \cite{towards-ds}. Dalam praktik modern, reproducibility (kemampuan mereplikasi hasil analisis) menjadi prinsip penting yang didukung oleh tools seperti Jupyter Notebook dan version control \cite{nature-repro}. Pemahaman etika penggunaan data dan privasi juga semakin kritis seiring dengan volume data yang dikumpulkan organisasi.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{4cm}|P{4cm}|}
+\hline
+\textbf{Industri} & \textbf{Contoh Masalah} & \textbf{Teknik yang Diterapkan} \\
+\hline
+E-commerce & Rekomendasi produk, segmentasi pelanggan, prediksi churn & Collaborative filtering, clustering, klasifikasi \\
+\hline
+Kesehatan & Prediksi penyakit, penemuan obat, analisis citra medis & Model prediktif, deep learning, computer vision \\
+\hline
+Transportasi & Optimasi rute, prediksi permintaan, pemeliharaan prediktif & Optimasi, time series, regresi \\
+\hline
+Keuangan & Deteksi fraud, skor kredit, analisis risiko & Klasifikasi, anomaly detection, risk modeling \\
+\hline
+\end{tabular}
+\caption{Aplikasi data science per industri \cite{kaggle-learn,towards-ds}.}
+\label{tab:aplikasi-ds}
+\end{table}
+
+Untuk memulai proyek data science dengan Python, langkah pertama adalah memastikan ekosistem pustaka telah terpasang. Kode berikut mengecek versi Python dan beberapa pustaka utama \cite{python-doc,pandas-doc,numpy-doc}:
+
+\begin{lstlisting}[caption={Memeriksa versi Python dan pustaka data science.},label=lst:versi-python]
+import sys
+import pandas as pd
+import numpy as np
+
+print(f"Python: {sys.version}")
+print(f"Pandas: {pd.__version__}")
+print(f"NumPy: {np.__version__}")
+# Output contoh: Python 3.10.x, Pandas 2.x, NumPy 1.x
+\end{lstlisting}
 
 \begin{konsep}
-Data science bertujuan mengubah data mentah menjadi informasi yang dapat ditindaklanjuti (actionable insight) melalui proses yang sistematis dan dapat direplikasi.
+Data science bertujuan mengubah data mentah menjadi informasi yang dapat ditindaklanjuti (actionable insight) melalui proses yang sistematis dan dapat direplikasi. Kesuksesan proyek data science bergantung pada integrasi statistik, pemrograman, dan domain knowledge.
 \end{konsep}
+
+\begin{contoh}
+\textbf{Studi Kasus---Rekomendasi Produk E-commerce:}
+
+Sebuah platform e-commerce ingin meningkatkan penjualan dengan merekomendasikan produk yang sesuai kepada setiap pengguna. Berikut langkah yang dilalui data scientist \cite{kaggle-learn}:
+
+\textbf{Masalah:} Meningkatkan konversi penjualan melalui personalisasi rekomendasi.
+
+\textbf{Data:} Riwayat pembelian, klik produk, durasi browsing, dan atribut produk (kategori, harga).
+
+\textbf{Langkah analisis:}
+\begin{enumerate}
+  \item Pengumpulan data dari database transaksi dan log aktivitas.
+  \item Pembersihan: handling missing value, deduplikasi session.
+  \item EDA: distribusi pembelian per kategori, pola co-purchase.
+  \item Modeling: collaborative filtering atau matrix factorization.
+  \item Evaluasi: precision@k, recall@k, A/B testing.
+  \item Deployment: API rekomendasi real-time; monitoring performa.
+\end{enumerate}
+
+\textbf{Output:} Daftar rekomendasi per pengguna ditampilkan di halaman utama; peningkatan metrik konversi dilaporkan ke tim produk.
+\end{contoh}

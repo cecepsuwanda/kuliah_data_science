@@ -1,8 +1,77 @@
 \section{Seaborn dan Pemilihan Visualisasi}
 
-Seaborn menyediakan plot statistik tingkat tinggi: \texttt{sns.histplot()}, \texttt{sns.boxplot()}, \texttt{sns.scatterplot()}, \texttt{sns.heatmap()} (untuk matriks korelasi), dengan tema yang rapi. Umumnya dipanggil dengan \texttt{data=df} dan nama kolom.
+Seaborn adalah pustaka visualisasi yang dibangun di atas Matplotlib dan berfokus pada plot statistik dengan tampilan default yang rapi \cite{seaborn-doc,vanderplas-pydsh}. Seaborn menyederhanakan pembuatan plot seperti histogram dengan kurva densitas, box plot, dan heatmap; tema default-nya dirancang agar cocok untuk presentasi \cite{seaborn-doc}. Banyak fungsi Seaborn menerima DataFrame langsung melalui parameter \texttt{data=df} dan nama kolom sebagai string, sehingga integrasi dengan Pandas sangat alami \cite{vanderplas-pydsh}.
 
-Pemilihan visualisasi: (1) Satu variabel numerik $\to$ histogram atau box plot; (2) satu variabel kategorik $\to$ bar chart; (3) dua variabel numerik $\to$ scatter; (4) hubungan korelasi banyak variabel $\to$ heatmap. Tujuan: menyajikan insight dengan jujur dan mudah dibaca; hindari chart yang menyesatkan.
+Fungsi utama Seaborn untuk EDA dan presentasi meliputi: \texttt{sns.histplot()} untuk histogram (dengan opsi kurva KDE); \texttt{sns.boxplot()} untuk box plot (kuartil dan outlier); \texttt{sns.scatterplot()} untuk scatter plot (dengan dukungan \texttt{hue} untuk variabel kategorik); \texttt{sns.heatmap()} untuk matriks (misalnya korelasi) dengan colormap \cite{seaborn-tutorial,seaborn-doc}. Umumnya dipanggil dengan \texttt{data=df}, \texttt{x='kolom1'}, \texttt{y='kolom2'}, dan opsi seperti \texttt{hue}, \texttt{annot} untuk heatmap \cite{seaborn-doc}. Gambar~\ref{fig:seaborn-boxplot-contoh},~\ref{fig:seaborn-scatter-hue}, dan~\ref{fig:heatmap-korelasi-contoh} menampilkan contoh box plot per kategori, scatter dengan hue, serta heatmap korelasi. Tabel~\ref{tab:fungsi-seaborn} merangkum fungsi utama beserta parameter penting.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bab-08/seaborn-boxplot-contoh}
+\caption[Box plot per kategori: sns.boxplot]{\raggedright Box plot per kategori: \texttt{sns.boxplot(data=df, x='kategori', y='nilai')} \cite{seaborn-doc}.}
+\label{fig:seaborn-boxplot-contoh}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{images/bab-08/seaborn-scatter-hue}
+\caption{Scatter plot dengan \texttt{hue}: membedakan kategori dengan warna \cite{seaborn-tutorial}.}
+\label{fig:seaborn-scatter-hue}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bab-08/heatmap-korelasi-contoh}
+\caption{Heatmap matriks korelasi dengan Seaborn: \texttt{sns.heatmap(df.corr(), annot=True, cmap='coolwarm')} \cite{seaborn-doc}.}
+\label{fig:heatmap-korelasi-contoh}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|l|P{2.5cm}|P{4.5cm}|}
+\hline
+\textbf{Fungsi} & \textbf{Kapan dipakai} & \textbf{Parameter utama} \\
+\hline
+\texttt{sns.histplot()} & Distribusi satu variabel numerik & \texttt{data}, \texttt{x}, \texttt{kde} \\
+\hline
+\texttt{sns.boxplot()} & Kuartil dan outlier per kategori & \texttt{data}, \texttt{x}, \texttt{y} \\
+\hline
+\texttt{sns.scatterplot()} & Hubungan dua numerik, beda warna per kategori & \texttt{data}, \texttt{x}, \texttt{y}, \texttt{hue} \\
+\hline
+\texttt{sns.heatmap()} & Matriks korelasi atau data 2D & \texttt{data}, \texttt{annot}, \texttt{cmap} \\
+\hline
+\end{tabular}}
+\caption{Fungsi utama Seaborn dan parameter \cite{seaborn-doc,seaborn-tutorial}.}
+\label{tab:fungsi-seaborn}
+\end{table}
+
+Pemilihan visualisasi yang tepat bergantung pada jenis data dan tujuan \cite{kaggle-learn,seaborn-doc}. Untuk satu variabel numerik: histogram atau box plot (histogram menampilkan bentuk distribusi, box plot menampilkan kuartil dan outlier). Untuk satu variabel kategorik: bar chart (frekuensi atau jumlah per kategori). Untuk dua variabel numerik: scatter plot (kekuatan dan arah hubungan). Untuk hubungan korelasi banyak variabel numerik: heatmap matriks korelasi \cite{kaggle-learn}. Tabel~\ref{tab:pemilihan-visualisasi} merangkum pemilihan visualisasi menurut jenis data.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Jenis data} & \textbf{Visualisasi yang tepat} \\
+\hline
+Satu variabel numerik & Histogram, box plot \\
+\hline
+Satu variabel kategorik & Bar chart \\
+\hline
+Dua variabel numerik & Scatter plot \\
+\hline
+Korelasi banyak variabel & Heatmap matriks korelasi \\
+\hline
+\end{tabular}}
+\caption{Pemilihan visualisasi menurut jenis data \cite{kaggle-learn,seaborn-doc}.}
+\label{tab:pemilihan-visualisasi}
+\end{table}
+
+Prinsip visualisasi yang baik adalah menyajikan insight dengan jujur dan mudah dibaca \cite{vanderplas-pydsh,kaggle-learn}. Hindari grafik yang menyesatkan: misalnya memotong sumbu vertikal sehingga perbedaan terlihat dramatis, atau memakai skala yang tidak konsisten \cite{kaggle-learn}. Selalu beri label sumbu, judul, dan legenda jika ada lebih dari satu seri; pilih colormap yang dapat dibedakan (misalnya \texttt{coolwarm} untuk korelasi dengan nol di tengah) \cite{vanderplas-pydsh}.
+
+Seaborn mengembalikan objek axes Matplotlib; setelah memanggil fungsi Seaborn kita dapat menggunakan \texttt{plt.title()}, \texttt{plt.xlabel()}, atau metode axes lainnya untuk kustomisasi tambahan \cite{seaborn-doc}. Dengan demikian kombinasi Seaborn untuk plot statistik dan Matplotlib untuk penyesuaian detail memberikan fleksibilitas tinggi \cite{seaborn-doc}.
 
 \begin{lstlisting}[caption={Seaborn heatmap korelasi}, style=pythonstyle]
 import seaborn as sns
@@ -14,4 +83,24 @@ plt.tight_layout()
 plt.show()
 \end{lstlisting}
 
-Seaborn tutorial: \cite{seaborn-tutorial}.
+\begin{contoh}
+\textbf{Studi Kasus: Visualisasi Dataset Iris}
+
+Dataset Iris (150 sampel, 4 fitur numerik: sepal length/width, petal length/width, target spesies) sering dipakai untuk latihan visualisasi \cite{vanderplas-pydsh,kaggle-learn}. Urutan langkah:
+
+\begin{enumerate}
+  \item Load data: \texttt{from sklearn.datasets import load\_iris}; konversi ke DataFrame dengan kolom target.
+  \item Scatter petal length vs petal width dengan \texttt{hue='species'}: terlihat pemisahan cluster per spesies.
+  \item Box plot sepal length per spesies: \texttt{sns.boxplot(data=df, x='species', y='sepal length (cm)')}.
+  \item Heatmap korelasi: \texttt{sns.heatmap(df.select\_dtypes('number').corr(), annot=True, cmap='coolwarm')}; petal length dan petal width berkorelasi sangat tinggi.
+  \item Ringkasan: scatter dengan hue dan box plot mengungkapkan perbedaan antar spesies; heatmap menampilkan korelasi petal length--width.
+\end{enumerate}
+
+Box plot untuk satu variabel numerik per kategori: \texttt{sns.boxplot(data=df, x='kategori', y='nilai')}.
+
+\noindent Scatter dengan warna menurut kategori: \texttt{sns.scatterplot(data=df, x='X', y='Y', hue='kategori')} \cite{seaborn-tutorial}.
+\end{contoh}
+
+\begin{catatan}
+Pilih colormap yang sesuai: \texttt{coolwarm} atau \texttt{RdBu\_r} untuk korelasi (nilai nol netral); hindari memotong sumbu atau mengubah skala hanya untuk menonjolkan perbedaan yang kecil \cite{kaggle-learn,vanderplas-pydsh}.
+\end{catatan}

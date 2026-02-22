@@ -1,17 +1,141 @@
 \section{Logistic Regression dan Decision Tree}
 
-\textbf{Logistic Regression}: Model linier untuk klasifikasi biner (atau multikelas one-vs-rest); output probabilitas, threshold menentukan kelas. Scikit-learn: \texttt{LogisticRegression()}, \texttt{fit()}, \texttt{predict()}, \texttt{predict\_proba()}.
+Gambar~\ref{fig:alur-klasifikasi} mengilustrasikan alur umum pipeline klasifikasi: dari data hingga evaluasi model \cite{sklearn-supervised,crisp-dm}. Alur ini seragam untuk berbagai algoritma klasifikasi dalam scikit-learn.
 
-\textbf{Decision Tree}: Model berbasis pohon keputusan; memecah data berdasarkan nilai fitur. Mudah diinterpretasi dan divisualisasi; risiko overfitting. \texttt{DecisionTreeClassifier()}; parameter \texttt{max\_depth} untuk regularisasi.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.5cm, font=\small]
+\node[draw, rounded corners, fill=blue!15, minimum width=2.2cm] (a) {Data};
+\node[draw, rounded corners, fill=yellow!20, minimum width=2.2cm, below=of a] (b) {\texttt{split}};
+\node[draw, rounded corners, fill=orange!20, minimum width=2.2cm, below=of b] (c) {Train};
+\node[draw, rounded corners, fill=green!15, minimum width=2.2cm, below=of c] (d) {Predict};
+\node[draw, rounded corners, fill=purple!15, minimum width=2.2cm, below=of d] (e) {Evaluate};
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\draw[->] (c) -- (d);
+\draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{Alur pipeline klasifikasi: pemisahan data latih-uji, pelatihan model, prediksi, dan evaluasi \cite{sklearn-supervised,crisp-dm}.}
+\label{fig:alur-klasifikasi}
+\end{figure}
 
-\begin{lstlisting}[caption={Contoh klasifikasi dengan scikit-learn}, style=pythonstyle]
+Klasifikasi merupakan salah satu tugas utama dalam supervised learning: tujuan kita adalah memprediksi label atau kelas (kategorik) dari setiap sampel berdasarkan fitur-fitur yang diamati \cite{sklearn-supervised,vanderplas-pydsh}. Dalam konteks data science, model klasifikasi digunakan untuk masalah seperti deteksi spam, diagnosis medis, atau segmentasi pelanggan. Dua model dasar yang sangat sering dipakai dan tersedia di scikit-learn adalah logistic regression dan decision tree; keduanya dapat dipelajari dan dievaluasi dengan alur \texttt{fit}--\texttt{predict} yang seragam \cite{sklearn-supervised}. Dataset Iris (150 sampel, 4 fitur, 3 kelas spesies) sering digunakan sebagai contoh; Gambar~\ref{fig:iris-separabilitas} menunjukkan separabilitas kelas berdasarkan petal length dan petal width---dua fitur yang cukup membedakan ketiga kelas \cite{sklearn-doc,vanderplas-pydsh}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-10/iris-classification-result}
+\caption{Separabilitas kelas pada dataset Iris: scatter plot petal length vs petal width; Setosa terpisah jelas, Versicolor dan Virginica bertumpuk sebagian \cite{sklearn-doc,vanderplas-pydsh}.}
+\label{fig:iris-separabilitas}
+\end{figure}
+
+\textbf{Logistic regression} adalah model linier untuk klasifikasi: meskipun namanya ``regresi'', keluaran yang dimodelkan adalah probabilitas keanggotaan kelas \cite{sklearn-doc,sklearn-userguide}. Untuk klasifikasi biner, satu threshold (biasanya 0,5) menentukan kelas yang diprediksi; untuk masalah multikelas, scikit-learn menggunakan strategi one-vs-rest secara default \cite{sklearn-userguide}. API-nya konsisten dengan estimator lain: \texttt{LogisticRegression()}, \texttt{fit(X\_train, y\_train)}, \texttt{predict(X\_test)} untuk label kelas, dan \texttt{predict\_proba(X\_test)} untuk probabilitas tiap kelas \cite{sklearn-doc}. Parameter \texttt{max\_iter} sering perlu dinaikkan (misalnya 1000) jika peringatan konvergensi muncul \cite{sklearn-doc}.
+
+\textbf{Decision tree} memecah data secara rekursif berdasarkan nilai fitur: setiap simpul dalam pohon mengajukan pertanyaan (misalnya ``apakah fitur $x_1 \leq c$?'') dan mengarahkan sampel ke cabang kiri atau kanan \cite{sklearn-doc,kaggle-learn}. Model ini mudah diinterpretasi dan dapat divisualisasi, sehingga berguna untuk menjelaskan keputusan ke pemangku kepentingan \cite{kaggle-learn}. Gambar~\ref{fig:decision-tree-struktur} menampilkan contoh visualisasi struktur pohon dengan \texttt{plot\_tree} pada dataset Iris. Kelemahannya adalah kecenderungan overfitting jika pohon terlalu dalam; parameter \texttt{max\_depth}, \texttt{min\_samples\_leaf}, atau \texttt{min\_samples\_split} digunakan untuk regularisasi \cite{sklearn-doc}. \texttt{DecisionTreeClassifier()} mengimplementasikan algoritma pohon keputusan dengan antarmuka \texttt{fit} dan \texttt{predict} yang sama seperti logistic regression \cite{sklearn-doc}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-10/decision-tree-struktur}
+\caption{Struktur Decision Tree (\texttt{max\_depth}=3) pada dataset Iris; setiap simpul menampilkan pertanyaan fitur dan setiap daun menampilkan prediksi kelas \cite{sklearn-doc,kaggle-learn}.}
+\label{fig:decision-tree-struktur}
+\end{figure}
+
+Pemilihan antara logistic regression dan decision tree bergantung pada konteks: logistic regression memberikan koefisien yang dapat diinterpretasi sebagai pengaruh fitur terhadap peluang kelas dan cocok ketika hubungan antara fitur dan target mendekati linier \cite{sklearn-supervised}. Decision tree menangkap hubungan nonlinier dan interaksi antar fitur tanpa perlu transformasi manual, tetapi kurang stabil (perubahan kecil pada data dapat mengubah struktur pohon) \cite{kaggle-learn}. Tabel~\ref{tab:logreg-vs-tree} merangkum perbandingan kedua model.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|P{4.5cm}|P{4.5cm}|}
+\hline
+\textbf{Aspek} & \textbf{Logistic Regression} & \textbf{Decision Tree} \\
+\hline
+Interpretasi & Koefisien linier; pengaruh fitur terhadap peluang & Struktur pohon; aturan if-then \\
+\hline
+Hubungan & Asumsi linier (dalam ruang logit) & Nonlinier dan interaksi \\
+\hline
+Overfitting & Lebih jarang; regularisasi L1/L2 & Rentan; batasi \texttt{max\_depth} \\
+\hline
+Skala fitur & Sensitif; gunakan \texttt{StandardScaler} & Tidak sensitif \\
+\hline
+Multikelas & One-vs-rest atau multinomial & Native support \\
+\hline
+\end{tabular}}
+\caption{Perbandingan Logistic Regression dan Decision Tree \cite{sklearn-supervised,kaggle-learn}.}
+\label{tab:logreg-vs-tree}
+\end{table}
+
+Parameter penting pada setiap model dapat diatur untuk mengendalikan perilaku dan mencegah overfitting. Tabel~\ref{tab:param-klasifikasi} merangkum parameter kunci beserta rekomendasi singkat \cite{sklearn-doc,kaggle-learn}.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|l|P{5cm}|}
+\hline
+\textbf{Model} & \textbf{Parameter} & \textbf{Rekomendasi} \\
+\hline
+Logistic Regression & \texttt{max\_iter} & Naikkan (1000--2000) jika peringatan konvergensi \\
+\hline
+Decision Tree & \texttt{max\_depth} & Batasi 3--5 untuk mengurangi overfitting \\
+\cline{2-3}
+ & \texttt{min\_samples\_leaf} & Minimum sampel per daun; lebih besar = lebih reguler \\
+\cline{2-3}
+ & \texttt{min\_samples\_split} & Minimum sampel untuk split; default 2 \\
+\hline
+KNN & \texttt{n\_neighbors} & Pilih lewat cross-validation; default 5 \cite{sklearn-doc} \\
+\hline
+\end{tabular}}
+\caption{Parameter penting model klasifikasi dan rekomendasi \cite{sklearn-doc,kaggle-learn}.}
+\label{tab:param-klasifikasi}
+\end{table}
+
+\begin{konsep}
+{\sloppy
+\textbf{Logistic regression}: model linier untuk klasifikasi; output probabilitas; \texttt{predict\_proba()} dan threshold untuk kelas. \textbf{Decision tree}: pemecahan berdasarkan fitur; interpretabel; kendalikan overfitting dengan \texttt{max\_depth} atau \texttt{min\_samples\_leaf} \cite{sklearn-doc,kaggle-learn}.
+}
+\end{konsep}
+
+\begin{lstlisting}[caption={Contoh klasifikasi dengan scikit-learn (Iris)}, style=pythonstyle]
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix
 
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
 model = LogisticRegression(max_iter=1000)
-model.fit(X_train, y_train)
-y_pred = model.predict(X_test)
-print(accuracy_score(y_test, y_pred))
-print(confusion_matrix(y_test, y_pred))
+model.fit(X_train_s, y_train)
+y_pred = model.predict(X_test_s)
+print('Akurasi:', accuracy_score(y_test, y_pred))
+print('Confusion matrix:\n', confusion_matrix(y_test, y_pred))
 \end{lstlisting}
+
+Untuk mereproduksi Gambar~\ref{fig:decision-tree-struktur}, gunakan \texttt{plot\_tree} dari \texttt{sklearn.tree} \cite{sklearn-doc}:
+
+\begin{lstlisting}[caption={Visualisasi Decision Tree dengan plot\_tree}, style=pythonstyle]
+from sklearn.tree import plot_tree
+import matplotlib.pyplot as plt
+
+dt = DecisionTreeClassifier(max_depth=3, random_state=42)
+dt.fit(X_train, y_train)  # tanpa scaling untuk interpretasi
+plt.figure(figsize=(12, 6))
+plot_tree(dt, feature_names=iris.feature_names, class_names=iris.target_names,
+          filled=True, rounded=True, fontsize=9)
+plt.title('Struktur Decision Tree (max_depth=3) pada Iris')
+plt.tight_layout()
+plt.savefig('decision-tree-struktur.pdf')
+plt.show()
+\end{lstlisting}
+
+\begin{catatan}
+Jika \texttt{LogisticRegression} mengeluarkan peringatan konvergensi, coba naikkan \texttt{max\_iter} (misalnya 2000) atau skala fitur dengan \texttt{StandardScaler}. Untuk decision tree, batasi \texttt{max\_depth} (misalnya 3--5) untuk mengurangi overfitting \cite{sklearn-doc,kaggle-learn}.
+\end{catatan}

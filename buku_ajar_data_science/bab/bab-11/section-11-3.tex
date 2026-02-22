@@ -1,0 +1,55 @@
+\section{Studi Kasus: Prediksi Harga Rumah (California Housing)}
+
+Studi kasus ini mendemonstrasikan pipeline regresi end-to-end menggunakan dataset California Housing dari scikit-learn \cite{scipy-ca-housing,sklearn-doc}. Dataset berisi 20.640 sampel hasil sensus blok di California tahun 1990, dengan 8 fitur (median income, house age, average rooms, average bedrooms, population, average occupancy, latitude, longitude) dan target berupa median house value dalam ratusan ribu dolar \cite{scipy-ca-housing}. Dataset ini sering dipakai sebagai benchmark regresi dan tersedia di \texttt{sklearn.datasets.fetch\_california\_housing} \cite{sklearn-doc}.
+
+Alur kerja meliputi: memuat data, memisahkan fitur dan target, membagi data latih-uji, melakukan scaling (agar koefisien sebanding), melatih model regresi linier, memprediksi, mengevaluasi (MSE, RMSE, R²), dan memvisualisasi hasil serta interpretasi koefisien \cite{sklearn-supervised,scipy-ca-housing}.
+
+\begin{lstlisting}[caption={Studi kasus: pipeline regresi California Housing}, style=pythonstyle]
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+import matplotlib.pyplot as plt
+
+# 1. Memuat data
+data = fetch_california_housing(as_frame=True)
+X = data.data
+y = data.target
+
+# 2. Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 3. Scaling (agar koefisien sebanding)
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+# 4. Latih model
+model = LinearRegression()
+model.fit(X_train_s, y_train)
+
+# 5. Prediksi dan evaluasi
+y_pred = model.predict(X_test_s)
+print('RMSE:', mean_squared_error(y_test, y_pred)**0.5)
+print('R2:', r2_score(y_test, y_pred))
+\end{lstlisting}
+
+Output contoh: RMSE sekitar 0,7--0,8 (dalam satuan ratusan ribu dolar); R² sekitar 0,6--0,65. Untuk visualisasi aktual vs prediksi dan residual plot, gunakan kode di Section~11.1. Gambar~\ref{fig:koef-california} menampilkan interpretasi koefisien setelah StandardScaler: koefisien positif (misalnya MedInc) berarti fitur tersebut berpengaruh meningkatkan nilai rumah; koefisien negatif (misalnya Latitude di interpretasi relatif) menunjukkan pengaruh sebaliknya \cite{sklearn-userguide,scipy-ca-housing}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-11/california-housing-coefficients}
+\caption{Koefisien regresi linier pada California Housing (setelah StandardScaler). Koefisien positif/negatif menunjukkan arah pengaruh fitur terhadap nilai rumah \cite{scipy-ca-housing,sklearn-doc}.}
+\label{fig:koef-california}
+\end{figure}
+
+\begin{konsep}
+\textbf{Studi kasus California Housing}: load data $\to$ split $\to$ scale $\to$ fit $\to$ predict $\to$ evaluate. Gunakan StandardScaler agar koefisien dapat dibandingkan; interpretasi: koefisien positif = fitur meningkatkan target, negatif = menurunkan \cite{sklearn-userguide,scipy-ca-housing}.
+\end{konsep}
+
+\begin{catatan}
+California Housing dapat diunduh otomatis saat pertama kali dipanggil. Jika koneksi gagal, gunakan \texttt{load\_diabetes()} sebagai alternatif dataset regresi yang lebih kecil \cite{sklearn-doc}.
+\end{catatan}

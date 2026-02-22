@@ -1,6 +1,15 @@
 \section{Peta Konsep}
 
-Peta konsep mata kuliah Data Science menghubungkan komponen berikut:
+Peta konsep mata kuliah Data Science berfungsi sebagai panduan alur pembelajaran dari fondasi hingga kompetensi lanjut \cite{data8,kaggle-learn}. Dengan memahami hubungan antar komponen, mahasiswa dapat melihat bagaimana setiap bab berkontribusi pada capaian pembelajaran dan bagaimana keterampilan yang dipelajari saling mendukung dalam proyek analisis data end-to-end. Kurikulum berbasis OBE dalam buku ini dirancang agar materi tersusun sistematis sesuai siklus proyek data yang telah dibahas di section sebelumnya \cite{vanderplas-pydsh}. Gambar~\ref{fig:peta-konsep} mengilustrasikan alur pembelajaran dari Bab I hingga XIV.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bab-02/peta-konsep}
+\caption{Peta konsep mata kuliah Data Science: alur pembelajaran dari dasar hingga etika dan komunikasi \cite{data8,kaggle-learn}.}
+\label{fig:peta-konsep}
+\end{figure}
+
+Berikut rangkuman alur Bab I hingga XIV dan hubungan antar komponen:
 
 \begin{itemize}
   \item \textbf{Dasar}: Definisi data science, tipe data, siklus proyek (Bab I--II).
@@ -9,6 +18,29 @@ Peta konsep mata kuliah Data Science menghubungkan komponen berikut:
   \item \textbf{Visualisasi}: Matplotlib, Seaborn, pemilihan plot dan penyajian insight (Bab VIII).
   \item \textbf{Machine learning}: Preprocessing, klasifikasi, regresi, clustering, evaluasi model (Bab IX--XII).
   \item \textbf{Etika \& komunikasi}: Etika data, privasi, storytelling data (Bab XIII).
+  \item \textbf{Integrasi}: Evaluasi dan refleksi kompetensi menyeluruh (Bab XIV).
 \end{itemize}
 
-Semua komponen di atas didukung oleh referensi terbuka dari dokumentasi Python, NumPy, Pandas, scikit-learn, serta sumber seperti Kaggle, UCI, dan data pemerintah (data.go.id, BPS) untuk dataset dan praktik.
+Untuk praktik dan studi kasus, mahasiswa dapat memanfaatkan dataset terbuka. Tabel~\ref{tab:sumber-dataset} merangkum beberapa sumber beserta contoh penggunaan \cite{kaggle-datasets,uci-ml,data-go-id,bps}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|P{2.5cm}|P{3cm}|}
+\hline
+\textbf{Sumber} & \textbf{URL} & \textbf{Jenis Data} & \textbf{Contoh Penggunaan} \\
+\hline
+Kaggle & kaggle.com/datasets & Beragam & Kompetisi, tutorial, dataset populer \\
+\hline
+UCI ML & archive.ics.uci.edu/ml & Tabular, klasifikasi & Iris, Wine, pembelajaran ML \\
+\hline
+Data Terbuka Indonesia & data.go.id & Publik Indonesia & Analisis kebijakan, penelitian \\
+\hline
+BPS & bps.go.id & Statistik Indonesia & Ekonomi, demografi, pertanian \\
+\hline
+\end{tabular}
+\caption{Sumber dataset terbuka untuk praktik dan studi kasus \cite{kaggle-datasets,uci-ml,data-go-id,bps}.}
+\label{tab:sumber-dataset}
+\end{table}
+
+Semua komponen di atas didukung oleh referensi terbuka dari dokumentasi Python, NumPy, Pandas, Matplotlib, Seaborn, dan scikit-learn, yang tercantum dalam Daftar Pustaka dan Lampiran buku ini.

@@ -10,10 +10,11 @@
 
 \input{bab-12/section-12-1}
 \input{bab-12/section-12-2}
+\input{bab-12/section-12-3}
 
 \begin{aktivitas}
-  \item Terapkan KMeans pada dataset (misalnya Iris tanpa label); visualisasi hasil clustering (2 fitur).
-  \item Coba beberapa nilai K; hitung skor siluet untuk masing-masing.
+  \item Terapkan KMeans pada dataset Iris (tanpa label); visualisasi hasil clustering (2 fitur) seperti studi kasus Section 12.3.
+  \item Coba beberapa nilai K; hitung skor siluet untuk masing-masing; plot elbow method.
   \item Bandingkan dengan hierarchical clustering (AgglomerativeClustering) atau visualisasi dendrogram.
 \end{aktivitas}
 
@@ -29,13 +30,15 @@ Coding: K-Means dengan beberapa K, hitung siluet, pilih K yang masuk akal; visua
 
 \begin{checklist}
   \item Saya dapat menerapkan K-Means dengan scikit-learn
+  \item Saya dapat menggunakan elbow method dan dendrogram untuk memilih K
   \item Saya dapat menghitung dan menginterpretasikan skor siluet
   \item Saya memahami perbedaan clustering dengan klasifikasi
+  \item Saya dapat menjalankan pipeline clustering end-to-end (Studi Kasus Section 12.3)
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas unsupervised learning: K-Means, clustering hierarkis, dan evaluasi (siluet). Sumber: \cite{sklearn-unsupervised}.
-\textbf{Kata Kunci}: \ds{Clustering}, \py{KMeans}, \ds{Siluet}, unsupervised
+Bab ini membahas unsupervised learning: K-Means, clustering hierarkis, dan evaluasi (siluet). Studi kasus Iris mendemonstrasikan pipeline clustering end-to-end. Sumber: \cite{sklearn-unsupervised,sklearn-silhouette-example,scipy-cluster-hierarchy,dataquest-segmentation}.
+\textbf{Kata Kunci}: \ds{Clustering}, \py{KMeans}, \ds{Siluet}, dendrogram, unsupervised
 \end{rangkuman}
 
 \end{document}

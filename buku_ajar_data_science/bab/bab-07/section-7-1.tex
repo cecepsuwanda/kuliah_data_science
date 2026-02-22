@@ -1,14 +1,118 @@
 \section{Statistik Deskriptif dengan Python}
 
-Ukuran pemusatan: \textbf{mean} (rata-rata), \textbf{median} (nilai tengah), \textbf{modus}. Ukuran sebaran: \textbf{std} (simpangan baku), \textbf{varians}, \textbf{IQR} (interquartile range), \textbf{min/max}. Pandas: \texttt{df.describe()}, \texttt{df['kolom'].mean()}, \texttt{df['kolom'].median()}, \texttt{df['kolom'].std()}.
+Statistik deskriptif memberikan ringkasan numerik dari data dan merupakan langkah awal yang lazim sebelum pemodelan atau pengambilan keputusan \cite{openintro,pandas-doc}. Ukuran-ukuran ini terbagi ke dalam dua kelompok utama: ukuran pemusatan (central tendency), yang menggambarkan nilai ``tengah'' atau tipikal, dan ukuran sebaran (spread/dispersion), yang menggambarkan variabilitas data \cite{openintro}. Pemahaman keduanya membantu mendeteksi outlier, memilih metode preprocessing, dan menginterpretasikan hasil analisis \cite{pandas-doc}.
+
+Ukuran pemusatan yang paling sering dipakai adalah \textbf{mean} (rata-rata aritmetik), \textbf{median} (nilai tengah setelah data diurutkan), dan \textbf{modus} (nilai yang paling sering muncul) \cite{openintro}. Mean sensitif terhadap outlier; jika data simetris dan tidak ada nilai ekstrem, mean dan median biasanya berdekatan. Untuk distribusi miring atau yang mengandung outlier, median sering lebih representatif sebagai ukuran ``tengah'' \cite{openintro}. Gambar~\ref{fig:mean-median-outlier} mengilustrasikan perbedaan mean dan median ketika terdapat nilai ekstrem. Modus berguna untuk data kategorik atau diskrit; untuk data numerik kontinu modus jarang dihitung langsung.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/bab-07/mean-median-outlier}
+\caption{Mean (garis putus) vs median (garis padat): outlier mendorong mean menjauh dari median \cite{openintro}.}
+\label{fig:mean-median-outlier}
+\end{figure}
+
+Ukuran sebaran menggambarkan seberapa tersebar nilai-nilai data \cite{openintro,pandas-doc}. \textbf{Simpangan baku} (std) dan \textbf{varians} (kuadrat dari std) mengukur penyebaran di sekitar mean. \textbf{IQR} (interquartile range, selisih kuartil ketiga dan pertama) lebih robust terhadap outlier. \textbf{Min} dan \textbf{max} memberikan rentang nilai; bersama dengan kuartil (Q1, Q2, Q3) mereka membentuk ringkasan lima angka (five-number summary) \cite{openintro}. Tabel~\ref{tab:ukuran-pemusatan-sebaran} merangkum ukuran-ukuran tersebut beserta contoh sintaks Pandas \cite{pandas-doc}.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{2.2cm}|P{4.4cm}|}
+\hline
+\textbf{Ukuran} & \textbf{Kapan dipakai} & \textbf{Contoh Pandas} \\
+\hline
+mean & Data simetris, tanpa outlier & \texttt{df['kolom'].mean()} \\
+\hline
+median & Data miring, ada outlier & \texttt{df['kolom'].median()} \\
+\hline
+modus & Data kategorik/diskrit & \texttt{df['kolom'].mode()[0]} \\
+\hline
+std, varians & Penyebaran di sekitar mean & \texttt{df['kolom'].std()} \\
+\hline
+IQR & Robust terhadap outlier & \texttt{Q3 - Q1} dari \texttt{quantile} \\
+\hline
+min, max & Rentang nilai & \texttt{df['kolom'].min()}, \texttt{.max()} \\
+\hline
+ringkasan lengkap & Eksplorasi awal & \texttt{df.describe()} \\
+\hline
+\end{tabular}}
+\caption{Ringkasan ukuran pemusatan dan sebaran beserta sintaks Pandas \cite{openintro,pandas-doc}.}
+\label{tab:ukuran-pemusatan-sebaran}
+\end{table}
+
+{\sloppy
+Dengan Pandas, ringkasan statistik kolom numerik diperoleh melalui \texttt{df.describe()}, yang menampilkan count, mean, std, min, kuartil, dan max \cite{pandas-doc}. Untuk satu ukuran per kolom: \texttt{df['kolom'].mean()}, \texttt{df['kolom'].median()}, \texttt{df['kolom'].std()}, dan seterusnya. Beberapa agregasi sekaligus: \texttt{df.agg(['mean', 'median', 'std'])} atau \texttt{df[['A','B']].agg([...])} \cite{pandas-doc}. Jika ada missing value, \texttt{describe()} mengabaikannya secara default; periksa \texttt{df.info()} atau \texttt{df.isna().sum()} sebelum analisis \cite{pandas-doc}.
+}
+
+\textbf{Korelasi} (biasanya Pearson) mengukur kekuatan dan arah hubungan linier antara dua variabel numerik \cite{openintro,pandas-doc}. Nilainya antara $-1$ dan $1$: mendekati $1$ berarti hubungan linier positif kuat, mendekati $-1$ berarti hubungan linier negatif kuat, mendekati $0$ berarti hubungan linier lemah atau tidak ada. Gambar~\ref{fig:korelasi-interpretasi} mengilustrasikan ketiga kasus tersebut. Matriks korelasi untuk beberapa kolom dihitung dengan \texttt{df[['A','B','C']].corr()} atau \texttt{df.corr()} untuk semua kolom numerik \cite{pandas-doc}. Tabel~\ref{tab:interpretasi-korelasi} memberikan panduan interpretasi. Korelasi tidak menyiratkan sebab-akibat; interpretasi harus mempertimbangkan konteks domain \cite{openintro}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/bab-07/korelasi-interpretasi}
+\caption{Ilustrasi korelasi positif kuat, negatif, dan lemah \cite{openintro,pandas-doc}.}
+\label{fig:korelasi-interpretasi}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|c|P{3.5cm}|P{4.5cm}|}
+\hline
+\textbf{Rentang} & \textbf{Makna} & \textbf{Contoh} \\
+\hline
+$0{,}7$ s.d.\ $1$ & Korelasi positif kuat & Panjang dan lebar sepal (Iris) \\
+\hline
+$0{,}3$ s.d.\ $0{,}7$ & Korelasi positif sedang & Pendapatan dan pengeluaran \\
+\hline
+$-0{,}3$ s.d.\ $0{,}3$ & Korelasi lemah/tidak ada & Variabel independen \\
+\hline
+$-0{,}7$ s.d.\ $-0{,}3$ & Korelasi negatif sedang & Harga vs permintaan \\
+\hline
+$-1$ s.d.\ $-0{,}7$ & Korelasi negatif kuat & Kecepatan vs waktu tempuh \\
+\hline
+\end{tabular}
+\caption{Interpretasi nilai korelasi Pearson \cite{openintro}.}
+\label{tab:interpretasi-korelasi}
+\end{table}
+
+\begin{konsep}
+\textbf{Pemusatan}: mean (rata-rata), median (nilai tengah), modus. \textbf{Sebaran}: std, varians, IQR, min/max. \textbf{Korelasi} (Pearson): nilai $-1$ s.d.\ $1$; positif = naik bersama, negatif = berbanding terbalik \cite{openintro,pandas-doc}.
+\end{konsep}
 
 \begin{lstlisting}[caption={Statistik deskriptif dengan Pandas}, style=pythonstyle]
 import pandas as pd
 
 df = pd.read_csv('data.csv')
+# Periksa missing sebelum describe
+print(df.info())
+print(df.isna().sum())
+
+# Ringkasan lengkap
 print(df.describe())
+
+# Agregasi per kolom
 print(df['harga'].mean(), df['harga'].median())
-print(df[['A', 'B', 'C']].corr())
+print(df[['A', 'B', 'C']].agg(['mean', 'median', 'std']))
+
+# Matriks korelasi
+corr = df[['jumlah', 'harga', 'total']].corr()
+print(corr)
+# Korelasi satu pasangan
+print(df['jumlah'].corr(df['harga']))
 \end{lstlisting}
 
-Korelasi (Pearson) mengukur hubungan linier antar dua variabel numerik; nilai antara -1 dan 1. Referensi: \cite{openintro,pandas-doc}.
+\begin{contoh}
+\textbf{Studi Kasus---Data Penjualan:}
+
+Dataset penjualan memiliki kolom \texttt{jumlah} (unit terjual), \texttt{harga} (per unit), dan \texttt{total} (revenue). Langkah analisis:
+\begin{enumerate}
+  \item \texttt{df.describe()} untuk mean, median, std, min, max \texttt{jumlah} dan \texttt{harga}.
+  \item Bandingkan mean vs median \texttt{jumlah}: jika mean jauh lebih besar dari median, kemungkinan ada outlier (transaksi besar).
+  \item \texttt{df['jumlah'].corr(df['harga'])}: korelasi negatif menandakan harga naik saat jumlah turun (permintaan elastis); korelasi mendekati 0 menandakan hubungan lemah.
+  \item Dokumentasikan temuan: ``Median jumlah = 50, mean = 65; ada beberapa transaksi besar. Korelasi jumlah-harga = $-0{,}3$ (lemah negatif).''
+\end{enumerate}
+\end{contoh}
+
+\begin{catatan}
+Untuk data dengan outlier atau distribusi sangat miring, median dan IQR lebih informatif daripada mean dan std. Gunakan \texttt{df.describe()} terlebih dahulu untuk melihat sekaligus count, mean, std, dan kuartil; jika banyak missing, periksa \texttt{df.info()} \cite{openintro,pandas-doc}.
+\end{catatan}

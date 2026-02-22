@@ -1,7 +1,141 @@
 \section{Interpretasi Metrik dan Evaluasi Model}
 
-\textbf{Klasifikasi}: Akurasi saja dapat menyesatkan jika kelas tidak seimbang. Precision (proporsi prediksi positif yang benar), Recall (proporsi aktual positif yang terdeteksi), F1 (harmonik precision-recall). Confusion matrix memberi gambaran lengkap. Pilih metrik sesuai tujuan bisnis (misalnya recall tinggi untuk deteksi penyakit).
+Interpretasi metrik evaluasi tidak cukup sekadar membaca angka; metrik harus dikaitkan dengan tujuan bisnis dan keputusan yang akan diambil \cite{sklearn-eval,openintro}. Pemilihan metrik yang tepat membantu menilai apakah model memenuhi kebutuhan aplikasi (misalnya deteksi dini penyakit vs klasifikasi spam) \cite{sklearn-eval}. Dokumentasi scikit-learn Model evaluation menjelaskan rumus dan kapan tiap metrik digunakan; mahasiswa disarankan memadukan metrik numerik dengan visualisasi dan domain knowledge \cite{sklearn-eval,kaggle-learn}.
 
-\textbf{Regresi}: MSE/RMSE mengukur besaran error; R² mengukur proporsi variansi yang dijelaskan. Residual plot membantu mendeteksi pola yang tidak tertangkap (nonlinier, heteroskedastisitas).
+\subsection{Metrik Klasifikasi}
 
-\textbf{Clustering}: Siluet mengukur kualitas pemisahan cluster. Interpretasi domain: apakah cluster bermakna untuk aplikasi? Dokumentasi: \cite{sklearn-eval}.
+Untuk \textbf{klasifikasi}, akurasi saja dapat menyesatkan jika kelas tidak seimbang (misalnya 95\% kelas A, 5\% kelas B---model yang selalu prediksi A masih mencapai akurasi 95\%) \cite{sklearn-eval,openintro}. \textbf{Precision} mengukur proporsi prediksi positif yang benar; \textbf{recall} (sensitivity) mengukur proporsi aktual positif yang terdeteksi; \textbf{F1-score} adalah rata-rata harmonik precision dan recall \cite{sklearn-eval}. Gambar~\ref{fig:confusion-matrix} menampilkan contoh confusion matrix yang memvisualisasi empat kuadran: True Positive (TP), True Negative (TN), False Positive (FP), dan False Negative (FN) \cite{sklearn-eval}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/bab-13/confusion-matrix}
+\caption{Confusion matrix: TP, TN, FP, FN untuk interpretasi metrik klasifikasi \cite{sklearn-eval,kaggle-learn,sklearn-plot-confusion-matrix}.}
+\label{fig:confusion-matrix}
+\end{figure}
+
+Confusion matrix memberi gambaran lengkap; pilih metrik sesuai tujuan: recall tinggi untuk deteksi penyakit (salah negatif berbahaya), precision tinggi untuk spam filter (salah positif mengganggu) \cite{kaggle-learn}. Gambar~\ref{fig:precision-recall-tradeoff} mengilustrasikan trade-off precision dan recall: menaikkan threshold klasifikasi cenderung meningkatkan precision tetapi menurunkan recall \cite{sklearn-eval}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{images/bab-13/precision-recall-tradeoff}
+\caption{Trade-off precision vs recall: naikkan threshold $\to$ precision naik, recall turun \cite{sklearn-eval}.}
+\label{fig:precision-recall-tradeoff}
+\end{figure}
+
+Tabel~\ref{tab:metrik-klasifikasi} merangkum rumus dan kapan masing-masing metrik digunakan.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|P{5.5cm}|}
+\hline
+\textbf{Metrik} & \textbf{Rumus} & \textbf{Kapan Digunakan} \\
+\hline
+Akurasi & $\frac{TP+TN}{TP+TN+FP+FN}$ & Data seimbang; klasifikasi umum \\
+\hline
+Precision & $\frac{TP}{TP+FP}$ & False positive mahal (spam filter) \\
+\hline
+Recall & $\frac{TP}{TP+FN}$ & False negative berbahaya (deteksi penyakit) \\
+\hline
+F1-score & $2 \cdot \frac{P \cdot R}{P+R}$ & Keseimbangan precision dan recall \\
+\hline
+\end{tabular}
+\caption{Ringkasan metrik klasifikasi \cite{sklearn-eval,openintro}.}
+\label{tab:metrik-klasifikasi}
+\end{table}
+
+\begin{lstlisting}[caption={Menghitung metrik klasifikasi dengan scikit-learn}, style=pythonstyle]
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+from sklearn.metrics import classification_report, confusion_matrix
+
+# Metrik numerik
+print('Akurasi:', accuracy_score(y_test, y_pred))
+print('Precision:', precision_score(y_test, y_pred, average='binary'))
+print('Recall:', recall_score(y_test, y_pred, average='binary'))
+print('F1:', f1_score(y_test, y_pred, average='binary'))
+
+# Laporan lengkap
+print(classification_report(y_test, y_pred, target_names=['Negatif', 'Positif']))
+print('Confusion Matrix:\n', confusion_matrix(y_test, y_pred))
+\end{lstlisting}
+
+\subsection{Metrik Regresi}
+
+Untuk \textbf{regresi}, MSE (Mean Squared Error) dan RMSE mengukur besaran error; RMSE dalam satuan yang sama dengan target sehingga lebih mudah diinterpretasi \cite{sklearn-eval,openintro}. R\textsuperscript{2} (R-squared) mengukur proporsi variansi target yang dijelaskan oleh model; nilai mendekati 1 berarti model menjelaskan variansi dengan baik \cite{sklearn-eval}. Gambar~\ref{fig:metrik-regresi} menampilkan dua visualisasi penting: aktual vs prediksi (titik mendekati garis $y=x$ menunjukkan prediksi baik) dan residual plot (distribusi acak mendukung asumsi model) \cite{openintro,kaggle-learn}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-13/metrik-regresi-comparison}
+\caption{Aktual vs prediksi dan residual plot untuk evaluasi regresi \cite{sklearn-eval,openintro,stat462-residual}.}
+\label{fig:metrik-regresi}
+\end{figure}
+
+Residual plot membantu mendeteksi pola yang tidak tertangkap: distribusi acak mendukung asumsi; pola lengkung menandakan hubungan nonlinier; corong mengindikasikan heteroskedastisitas \cite{openintro,kaggle-learn}. Tabel~\ref{tab:metrik-regresi} merangkum metrik regresi.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|P{4.5cm}|}
+\hline
+\textbf{Metrik} & \textbf{Rumus} & \textbf{Interpretasi} \\
+\hline
+MSE & $\frac{1}{n}\sum(y_i - \hat{y}_i)^2$ & Error kuadrat rata-rata; satuan kuadrat \\
+\hline
+RMSE & $\sqrt{MSE}$ & Error rata-rata; satuan sama dengan target \\
+\hline
+R² & $1 - \frac{SS_{res}}{SS_{tot}}$ & Proporsi variansi yang dijelaskan; 0--1 \\
+\hline
+\end{tabular}
+\caption{Ringkasan metrik regresi \cite{sklearn-eval,openintro}.}
+\label{tab:metrik-regresi}
+\end{table}
+
+\begin{lstlisting}[caption={Evaluasi model regresi}, style=pythonstyle]
+from sklearn.metrics import mean_squared_error, r2_score
+import numpy as np
+
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred)
+
+print('MSE:', mse)
+print('RMSE:', rmse, '(satuan sama dengan target)')
+print('R2:', r2, '(0-1, semakin tinggi semakin baik)')
+
+# Residual plot
+residuals = y_test - y_pred
+plt.scatter(y_pred, residuals); plt.axhline(0, color='r', linestyle='--')
+plt.xlabel('Prediksi'); plt.ylabel('Residual'); plt.title('Residual Plot')
+\end{lstlisting}
+
+\subsection{Metrik Clustering}
+
+Untuk \textbf{clustering}, tidak ada label benar sehingga metrik evaluasi bersifat intrinsik; skor siluet mengukur seberapa rapat sampel dengan clusternya dibanding cluster lain \cite{sklearn-eval}. Interpretasi domain tetap penting: cluster yang ``bagus'' secara statistik belum tentu bermakna bagi aplikasi; visualisasi dan pemahaman bisnis membantu menilai kualitas \cite{sklearn-eval,kaggle-learn}. Gambar~\ref{fig:silhouette-score} menunjukkan contoh plot skor siluet vs jumlah cluster K; nilai skor siluet yang tinggi menandakan pemisahan cluster yang baik \cite{sklearn-silhouette-example}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{images/bab-13/silhouette-score-example}
+\caption{Skor siluet vs K: nilai tinggi menandakan cluster terpisah dengan baik \cite{sklearn-silhouette-example}.}
+\label{fig:silhouette-score}
+\end{figure}
+
+\begin{contoh}
+\textbf{Studi Kasus: Pemilihan Metrik menurut Konteks}
+
+\begin{itemize}
+\item \textbf{Deteksi penyakit}: Recall lebih penting---melewatkan kasus positif (false negative) berbahaya; gunakan recall atau F1.
+\item \textbf{Filter spam}: Precision lebih penting---spam ke kotak masuk utama (false positive) mengganggu pengguna.
+\item \textbf{Regresi harga rumah}: RMSE dan R²; residual plot untuk cek asumsi dan pola nonlinier.
+\item \textbf{Segmentasi pelanggan}: Skor siluet untuk kualitas clustering; validasi domain dengan interpretasi bisnis \cite{dataquest-segmentation}.
+\end{itemize}
+\end{contoh}
+
+Ringkasan: pilih metrik sesuai jenis tugas (klasifikasi, regresi, clustering) dan tujuan bisnis; dokumentasikan pilihan metrik dan interpretasi; komunikasikan hasil kepada pemangku kepentingan dengan jelas \cite{sklearn-eval,kaggle-learn}.
+
+\begin{konsep}
+\textbf{Klasifikasi}: precision, recall, F1; confusion matrix; pilih recall jika false negative berbahaya, precision jika false positive mahal \cite{sklearn-eval}. \textbf{Regresi}: MSE/RMSE (besaran error), R\textsuperscript{2} (proporsi variansi); residual plot untuk validasi \cite{openintro}. \textbf{Clustering}: skor siluet; interpretasi domain \cite{sklearn-eval,kaggle-learn}.
+\end{konsep}
+
+\begin{catatan}
+Untuk klasifikasi: pilih precision jika false positive mahal (misalnya spam ke kotak masuk utama); pilih recall jika false negative berbahaya (misalnya melewatkan penyakit). Untuk regresi: R\textsuperscript{2} tinggi pada data latih tapi rendah pada data uji mengindikasikan overfitting; residual plot yang berpola menyarankan model nonlinier atau transformasi \cite{openintro,kaggle-learn}.
+\end{catatan}

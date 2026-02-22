@@ -1,7 +1,45 @@
 \section{Evaluasi Regresi: MSE, RMSE, R²}
 
-\textbf{MSE (Mean Squared Error)}: Rata-rata kuadrat selisih prediksi dan aktual; satuan kuadrat dari target. \textbf{RMSE}: Akar MSE; satuan sama dengan target, lebih mudah diinterpretasi.
+Evaluasi model regresi diperlukan untuk mengetahui seberapa baik prediksi mendekati nilai aktual dan untuk membandingkan beberapa model atau spesifikasi \cite{sklearn-eval,openintro}. Metrik evaluasi regresi umumnya dibagi menjadi metrik berbasis error (misalnya MSE, RMSE) yang mengukur besarnya selisih prediksi dan aktual, serta metrik interpretatif seperti R² yang mengukur proporsi variansi target yang ``dijelaskan'' oleh model \cite{sklearn-eval}. Tabel~\ref{tab:metrik-regresi} merangkum rumus, satuan, dan interpretasi ketiga metrik utama.
 
-\textbf{R² (R-squared)}: Proporsi variansi target yang dijelaskan oleh model; rentang 0--1 (dapat negatif jika model sangat buruk). R² = 1 berarti prediksi sempurna; R² = 0 berarti model tidak lebih baik dari memprediksi mean.
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{2.8cm}|P{2.2cm}|P{4cm}|}
+\hline
+\textbf{Metrik} & \textbf{Rumus} & \textbf{Satuan} & \textbf{Interpretasi} \\
+\hline
+MSE & $\frac{1}{n}\sum(y_i - \hat{y}_i)^2$ & Kuadrat target & Kurang intuitif; gunakan untuk optimasi \\
+\hline
+RMSE & $\sqrt{\mathrm{MSE}}$ & Sama dengan target & ``Rata-rata error'' dalam satuan asli \\
+\hline
+R² & $1 - \frac{\mathrm{SS}_{\mathrm{res}}}{\mathrm{SS}_{\mathrm{tot}}}$ & Tanpa dimensi (0--1) & Proporsi variansi target yang dijelaskan model \\
+\hline
+\end{tabular}}
+\caption{Perbandingan metrik evaluasi regresi \cite{sklearn-eval,openintro}.}
+\label{tab:metrik-regresi}
+\end{table}
 
-Scikit-learn: \texttt{mean\_squared\_error()} dan \texttt{r2\_score()}. Dokumentasi: \cite{sklearn-eval}.
+\textbf{MSE (Mean Squared Error)} adalah rata-rata dari kuadrat selisih antara nilai prediksi dan nilai aktual: $\mathrm{MSE} = \frac{1}{n}\sum (y_i - \hat{y}_i)^2$ \cite{sklearn-eval}. Satuan MSE adalah kuadrat satuan target (misalnya jika target dalam rupiah, MSE dalam rupiah²), sehingga kurang intuitif untuk interpretasi langsung \cite{openintro}. \textbf{RMSE (Root Mean Squared Error)} adalah akar kuadrat dari MSE; satuan RMSE sama dengan satuan target, sehingga lebih mudah diinterpretasi sebagai ``rata-rata besarnya error'' dalam satuan asli \cite{sklearn-eval}.
+
+\textbf{R² (R-squared)} mengukur proporsi variansi target yang dijelaskan oleh model; nilainya biasanya antara 0 dan 1 \cite{openintro,sklearn-eval}. R² = 1 berarti prediksi sempurna (tidak ada error); R² = 0 berarti model tidak lebih baik daripada sekadar memprediksi rata-rata target \cite{sklearn-eval}. R² dapat negatif jika model lebih buruk dari prediksi mean; hal ini mungkin terjadi pada data uji jika model overfit pada data latih \cite{openintro}. Keterbatasan R² antara lain: tidak menginformasikan besarnya error dalam satuan asli, dan dapat naik ketika fitur tidak relevan ditambahkan \cite{sklearn-eval}.
+
+{\sloppy
+Scikit-learn menyediakan \texttt{mean\_squared\_error(y\_true, y\_pred)} untuk MSE dan \texttt{r2\_score(y\_true, y\_pred)} untuk R²; RMSE diperoleh dengan mengakarkan MSE \cite{sklearn-eval}.
+} Visualisasi yang berguna meliputi scatter plot nilai aktual vs prediksi (titik mendekati garis $y=x$ mengindikasikan prediksi baik) dan residual plot (residual vs prediksi) untuk memeriksa pola error \cite{sklearn-eval,kaggle-learn}. Gambar~\ref{fig:aktual-vs-prediksi} menampilkan contoh scatter aktual vs prediksi; titik yang mendekati garis diagonal menandakan prediksi yang baik.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/bab-11/actual-vs-predicted}
+\caption{Scatter plot aktual vs prediksi; garis putus-putus merah adalah $y=x$ (prediksi sempurna). Titik mendekati garis mengindikasikan model baik \cite{sklearn-eval,kaggle-learn}.}
+\label{fig:aktual-vs-prediksi}
+\end{figure}
+
+\begin{contoh}
+\textbf{Interpretasi numerik:} Jika RMSE = 5 untuk target ``harga dalam juta rupiah'', rata-rata prediksi meleset sekitar 5 juta rupiah per sampel. R² = 0,85 berarti 85\% variansi harga dijelaskan oleh model; sisanya 15\% dijelaskan oleh faktor lain atau noise. MSE = 25 (rupiah²) kurang intuitif dibanding RMSE = 5 (rupiah). \textbf{Residual plot:} plot acak (titik tersebar di atas dan bawah nol tanpa pola) mendukung asumsi linier; pola lengkung atau corong menyarankan nonlinier atau heteroskedastisitas---pertimbangkan transformasi fitur atau model lain \cite{sklearn-eval,openintro,stat462-residual}.
+\end{contoh}
+
+\begin{catatan}
+Residual plot \textbf{acak} (titik tersebar di atas dan bawah nol tanpa pola): asumsi regresi linier wajar. Residual plot \textbf{berpola} (lengkung, corong, atau tren): kemungkinan hubungan nonlinier atau heteroskedastisitas; pertimbangkan transformasi atau model lain \cite{openintro,kaggle-learn}.
+\end{catatan}

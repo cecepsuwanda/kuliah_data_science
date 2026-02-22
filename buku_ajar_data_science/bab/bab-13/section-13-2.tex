@@ -1,7 +1,106 @@
 \section{Etika Data, Privasi, dan Komunikasi Hasil}
 
-\textbf{Etika data}: Kejujuran dalam analisis (tidak memanipulasi data atau visualisasi untuk menyesatkan); transparansi metode dan keterbatasan; keadilan dan bias (model dapat memperkuat bias dalam data); akuntabilitas. Sumber: \cite{fastai-ethics,gdpr}.
+Etika data mencakup prinsip kejujuran, transparansi, keadilan, dan akuntabilitas dalam seluruh siklus analisis \cite{fastai-ethics}. Kejujuran berarti tidak memanipulasi data atau visualisasi untuk menyesatkan; transparansi berarti mendokumentasikan metode, asumsi, dan keterbatasan analisis \cite{fastai-ethics}. Akuntabilitas menuntut analis bertanggung jawab atas dampak keputusan yang didasarkan pada hasil model, termasuk memastikan model tidak merugikan kelompok tertentu \cite{fastai-ethics}. Tabel~\ref{tab:prinsip-etika} merangkum prinsip utama etika data.
 
-\textbf{Privasi}: Data pribadi harus dilindungi; anonimisasi dan agregasi bila perlu; patuh pada regulasi (GDPR, UU PDP Indonesia) ketika memakai data sensitif.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{5cm}|}
+\hline
+\textbf{Prinsip} & \textbf{Deskripsi} \\
+\hline
+Kejujuran & Tidak memanipulasi data, visualisasi, atau laporan untuk menyesatkan \\
+\hline
+Transparansi & Mendokumentasikan metode, asumsi, sumber data, dan keterbatasan \\
+\hline
+Keadilan & Memastikan model tidak mendiskriminasi kelompok tertentu \\
+\hline
+Akuntabilitas & Bertanggung jawab atas dampak keputusan berbasis model \\
+\hline
+Privasi & Melindungi data pribadi; anonimisasi dan enkripsi \\
+\hline
+\end{tabular}
+\caption{Prinsip etika data \cite{fastai-ethics,towards-ds}.}
+\label{tab:prinsip-etika}
+\end{table}
 
-\textbf{Komunikasi hasil}: Storytelling data—sampaikan masalah, pendekatan, temuan, dan rekomendasi dengan jelas. Gunakan visualisasi yang jujur; hindari chart yang menyesatkan. Untuk audiens nonteknis, kurangi jargon dan fokus pada insight dan tindak lanjut. Sumber: \cite{towards-ds,coursera,edx}.
+\subsection{Bias dan Keadilan Algoritmik}
+
+Model machine learning dapat memperkuat bias yang sudah ada dalam data latih: jika data historis mengandung diskriminasi (misalnya gender, ras, atau lokasi), model akan mereproduksi pola tersebut \cite{fastai-ethics,towards-ds}. Audit keadilan (fairness audit) perlu dilakukan untuk mendeteksi bias; langkah mitigasi mencakup menyeimbangkan data latih, menerapkan metrik keadilan, dan melibatkan pemangku kepentingan dari kelompok yang terdampak \cite{fastai-ethics}. Kesadaran akan bias dan keadilan algoritmik merupakan kompetensi penting bagi data scientist modern \cite{towards-ds}.
+
+\begin{contoh}
+\textbf{Studi Kasus: Bias dalam Prediksi Kredit}
+
+Model prediksi kredit yang dilatih pada data historis mungkin menolak lebih banyak permohonan dari kelompok tertentu jika data historis mencerminkan praktik diskriminatif masa lalu. Contoh: bank pernah menerapkan kebijakan yang membatasi pemberian kredit berdasarkan lokasi geografis; model yang dilatih pada data tersebut akan belajar pola yang bias. Mitigasi: audit per kelompok demografis, oversampling kelompok underrepresented, atau menghapus fitur yang memicu diskriminasi (misalnya kode pos jika berkorelasi dengan ras) \cite{fastai-ethics,towards-ds}.
+\end{contoh}
+
+\subsection{Privasi dan Regulasi}
+
+Data pribadi harus dilindungi melalui anonimisasi (menghapus atau menyamarkan identitas), agregasi (melaporkan ringkasan, bukan data individu), dan enkripsi \cite{gdpr}. Regulasi seperti GDPR (General Data Protection Regulation) di Eropa dan UU Pelindungan Data Pribadi (UU PDP, UU No.\ 27 Tahun 2022) di Indonesia mengatur pengumpulan, penyimpanan, dan pemrosesan data pribadi \cite{gdpr}. Tabel~\ref{tab:gdpr-uu-pdp} membandingkan aspek utama GDPR dan UU PDP.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{3.5cm}|P{3.5cm}|}
+\hline
+\textbf{Aspek} & \textbf{GDPR (Eropa)} & \textbf{UU PDP (Indonesia)} \\
+\hline
+Cakupan & Warga UE dan data di UE & Warga Indonesia dan data di Indonesia \\
+\hline
+Consent & Persetujuan eksplisit & Persetujuan yang sah dan dicatat \\
+\hline
+Hak akses & Akses, koreksi, hapus data & Hak informasi, koreksi, hapus \\
+\hline
+Penalti & Sampai 4\% pendapatan global & Denda administratif dan pidana \\
+\hline
+\end{tabular}
+\caption{Perbandingan GDPR dan UU PDP \cite{gdpr}.}
+\label{tab:gdpr-uu-pdp}
+\end{table}
+
+Ketika menggunakan dataset yang mengandung informasi sensitif, analis wajib memastikan kepatuhan terhadap regulasi yang berlaku dan memperoleh persetujuan (consent) yang sesuai \cite{gdpr}. Berikut contoh sederhana anonimisasi data:
+
+\begin{lstlisting}[caption={Contoh anonimisasi data sederhana}, style=pythonstyle]
+import pandas as pd
+
+# Hapus atau samarkan kolom identitas
+def anonymize(df, columns_to_drop=['nama', 'nik', 'email']):
+    return df.drop(columns=[c for c in columns_to_drop if c in df.columns], errors='ignore')
+
+# Aggregasi: laporkan ringkasan, bukan data individu
+def aggregate_report(df, group_col, value_col):
+    return df.groupby(group_col)[value_col].agg(['mean', 'count', 'std'])
+
+# Hash untuk pseudonimisasi (reversible hanya dengan kunci)
+# Gunakan hashlib atau uuid untuk ID acak
+\end{lstlisting}
+
+\subsection{Visualisasi yang Jujur}
+
+Visualisasi yang jujur dan informatif sangat membantu; hindari chart yang memotong sumbu secara menyesatkan \cite{towards-ds,kaggle-learn}. Gambar~\ref{fig:misleading-chart} membandingkan bar chart menyesatkan (sumbu Y dimulai dari 95) dengan visualisasi yang jujur (sumbu Y dimulai dari 0): perbedaan kecil (96 vs 98) tampak sangat besar pada chart menyesatkan \cite{fastai-ethics,towards-ds}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-13/misleading-chart}
+\caption{Visualisasi menyesatkan vs jujur: sumbu Y yang dipotong dapat memperbesar perbedaan kecil \cite{towards-ds}.}
+\label{fig:misleading-chart}
+\end{figure}
+
+Gunakan label dan judul yang jelas; pilih jenis chart yang sesuai dengan jenis data \cite{towards-ds,kaggle-learn}.
+
+\subsection{Data Storytelling dan Komunikasi Hasil}
+
+Komunikasi hasil analisis---sering disebut \textit{data storytelling}---bertujuan menyampaikan masalah, pendekatan, temuan, dan rekomendasi dengan jelas \cite{towards-ds}. Gambar~\ref{fig:data-storytelling} mengilustrasikan struktur presentasi yang efektif \cite{towards-ds}:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-13/data-storytelling-framework}
+\caption{Alur data storytelling: struktur presentasi hasil analisis yang efektif \cite{towards-ds,coursera,datacamp-storytelling}.}
+\label{fig:data-storytelling}
+\end{figure}
+
+Struktur presentasi yang efektif meliputi: (1) konteks masalah; (2) data dan metode; (3) temuan utama; (4) rekomendasi tindak lanjut \cite{towards-ds}. Untuk audiens nonteknis, kurangi jargon statistik dan teknis; fokus pada insight dan implikasi bisnis \cite{coursera,edx}. Praktik presentasi efektif mencakup menyiapkan ringkasan eksekutif, menggunakan analogi yang mudah dipahami, dan menyediakan lampiran teknis bagi audiens yang ingin mendalami \cite{coursera}. Kemampuan mengomunikasikan hasil analisis merupakan salah satu keterampilan terpenting dalam data science, karena insight yang tidak dipahami pemangku kepentingan tidak akan menghasilkan dampak \cite{edx}.
+
+\begin{catatan}
+Saat mempresentasikan hasil: (1) mulai dengan ``mengapa ini penting'' bagi audiens; (2) tunjukkan temuan utama dengan visualisasi; (3) akhiri dengan rekomendasi konkret. Untuk privasi: jika ragu apakah data sensitif, terapkan anonimisasi sebagai langkah awal \cite{gdpr,towards-ds}.
+\end{catatan}

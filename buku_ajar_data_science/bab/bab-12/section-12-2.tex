@@ -1,5 +1,104 @@
 \section{Evaluasi Clustering: Skor Siluet}
 
-Tanpa label benar, evaluasi clustering bersifat intrinsik. \textbf{Skor siluet} (silhouette score): Mengukur seberapa rapat suatu titik dengan clusternya dibanding dengan cluster lain. Nilai antara -1 dan 1; semakin mendekati 1 semakin baik pemisahan cluster. Scikit-learn: \texttt{silhouette\_score(X, labels)}. Dapat diplot per sampel: \texttt{silhouette\_samples}.
+Berbeda dengan klasifikasi atau regresi, evaluasi clustering tidak dapat memakai label benar sebagai acuan karena clustering biasanya diterapkan pada data tanpa label \cite{sklearn-eval,sklearn-unsupervised}. Metrik evaluasi clustering bersifat intrinsik: mengukur seberapa kohesif cluster (titik dalam cluster dekat) dan seberapa terpisah antar cluster, tanpa membandingkan dengan ground truth \cite{sklearn-eval}. Metrik ekstrinsik (misalnya adjusted rand index) hanya berlaku jika label benar tersedia; untuk eksplorasi murni, metrik intrinsik seperti skor siluet lebih relevan \cite{sklearn-unsupervised}.
 
-Metrik lain: inertia (K-Means), Davies-Bouldin index. Dalam praktik, interpretasi domain dan visualisasi tetap penting untuk memilih K dan menilai kualitas cluster. Dokumentasi: \cite{sklearn-eval}.
+\textbf{Skor siluet} (silhouette score) mengukur untuk setiap sampel: seberapa rapat sampel dengan clusternya sendiri dibandingkan dengan cluster terdekat lainnya \cite{sklearn-eval,sklearn-silhouette-example}. Rumus siluet per sampel melibatkan jarak rata-rata ke titik dalam cluster yang sama (cohesion) dan jarak rata-rata ke titik di cluster terdekat (separation); skor berkisar dari -1 sampai 1 \cite{sklearn-eval}. Nilai mendekati 1 berarti sampel sangat rapat dengan clusternya dan jauh dari cluster lain (pemisahan baik); nilai mendekati 0 berarti sampel di perbatasan; nilai negatif berarti sampel mungkin salah cluster \cite{sklearn-eval}.
+
+Gambar~\ref{fig:silhouette-plot} menampilkan contoh silhouette plot untuk K=3 pada Iris: setiap bar horizontal menyatakan skor siluet satu sampel; panjang bar ke kanan = kualitas cluster; garis putus-putus merah menandakan skor rata-rata \cite{sklearn-silhouette-example}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-12/silhouette-plot-contoh}
+\caption{Silhouette plot untuk K=3 pada Iris: panjang bar per cluster menunjukkan kualitas per-sampel \cite{sklearn-silhouette-example}.}
+\label{fig:silhouette-plot}
+\end{figure}
+
+Scikit-learn menyediakan \texttt{silhouette\_score(X, labels)} untuk skor siluet rata-rata seluruh sampel, serta \texttt{silhouette\_samples(X, labels)} untuk skor per sampel yang dapat diplot \cite{sklearn-eval}. Dalam praktik, kita mencoba beberapa nilai K, menghitung skor siluet untuk masing-masing, dan memilih K yang memberikan skor tinggi; kombinasi dengan visualisasi (misalnya scatter plot dengan warna menurut label) membantu menilai apakah cluster bermakna \cite{sklearn-eval,kaggle-learn,sklearn-silhouette-example}.
+
+Tabel~\ref{tab:metrik-clustering} merangkum metrik evaluasi clustering intrinsik yang umum dipakai.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|P{2.8cm}|P{2.2cm}|P{3.2cm}|}
+\hline
+\textbf{Metrik} & \textbf{Rentang} & \textbf{Semakin baik} & \textbf{Kapan dipakai} \\
+\hline
+Silhouette & [-1, 1] & Tinggi (mendekati 1) & Pemilihan K; kualitas umum \\
+\hline
+Inertia & [0, $\infty$) & Rendah & Elbow method (K-Means) \\
+\hline
+Davies-Bouldin & [0, $\infty$) & Rendah & Perbandingan konfigurasi \\
+\hline
+Calinski-Harabasz & [0, $\infty$) & Tinggi & Rasio between/within variance \\
+\hline
+\end{tabular}}
+\caption{Metrik evaluasi clustering intrinsik \cite{sklearn-eval,sklearn-silhouette-example}.}
+\label{tab:metrik-clustering}
+\end{table}
+
+Tabel~\ref{tab:interpretasi-siluet} memberikan panduan interpretasi skor siluet berdasarkan rentang nilai.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|P{5.5cm}|}
+\hline
+\textbf{Skor} & \textbf{Interpretasi} \\
+\hline
+$\approx 0{,}7$--$1$ & Pemisahan cluster sangat baik; struktur cluster jelas. \\
+\hline
+$\approx 0{,}5$--$0{,}7$ & Struktur cluster masuk akal; beberapa tumpang tindih. \\
+\hline
+$\approx 0{,}25$--$0{,}5$ & Cluster lemah; struktur tidak kuat. \\
+\hline
+$\approx 0$--$0{,}25$ & Cluster tumpang tindih signifikan. \\
+\hline
+$< 0$ & Sampel mungkin salah cluster; pertimbangkan K lain. \\
+\hline
+\end{tabular}}
+\caption{Interpretasi skor siluet \cite{sklearn-eval,sklearn-silhouette-example}.}
+\label{tab:interpretasi-siluet}
+\end{table}
+
+Contoh numerik pada Iris: untuk K=2 skor siluet sekitar 0,68; untuk K=3 sekitar 0,55; untuk K=4 sekitar 0,50. Skor K=2 lebih tinggi, tetapi K=3 sering lebih bermakna karena Iris memang memiliki tiga spesies; interpretasi domain tetap kunci keputusan \cite{sklearn-eval}.
+
+Metrik lain yang berguna: \textbf{inertia} (K-Means) adalah within-cluster sum of squares; sering dipakai dalam elbow method \cite{sklearn-unsupervised}. \textbf{Davies-Bouldin index} mengukur rasio dispersi dalam cluster terhadap jarak antar centroid; semakin rendah semakin baik \cite{sklearn-eval}. Terlepas dari metrik, interpretasi domain dan visualisasi tetap penting: cluster yang ``bagus'' secara statistik belum tentu bermakna bagi masalah bisnis \cite{sklearn-eval,kaggle-learn}.
+
+\begin{lstlisting}[caption={Skor siluet untuk evaluasi clustering}, style=pythonstyle]
+from sklearn.metrics import silhouette_score, silhouette_samples
+
+score = silhouette_score(X_scaled, labels)
+print('Silhouette score:', score)
+# Per-sampel untuk plot:
+samples = silhouette_samples(X_scaled, labels)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Plot silhouette per cluster (horizontal bar)}, style=pythonstyle]
+import matplotlib.cm as cm
+
+sample_silhouette_values = silhouette_samples(X_scaled, labels)
+n_clusters = len(np.unique(labels))
+y_lower = 10
+for i in range(n_clusters):
+    ith_values = sample_silhouette_values[labels == i]
+    ith_values.sort()
+    size_i = ith_values.shape[0]
+    y_upper = y_lower + size_i
+    color = cm.nipy_spectral(float(i) / n_clusters)
+    plt.fill_betweenx(np.arange(y_lower, y_upper), 0, ith_values,
+                      facecolor=color, edgecolor=color, alpha=0.7)
+    y_lower = y_upper + 10
+plt.axvline(silhouette_score(X_scaled, labels), color='red', linestyle='--')
+plt.xlabel('Koefisien siluet'); plt.ylabel('Cluster')
+\end{lstlisting}
+
+\begin{contoh}
+Interpretasi: skor siluet 0{,}7 berarti pemisahan cluster baik; 0{,}3 berarti cluster tumpang tindih. Plot \texttt{silhouette\_samples} sebagai horizontal bar per cluster membantu melihat ukuran cluster dan sampel yang ``salah tempat'' (skor negatif atau rendah) \cite{sklearn-eval,sklearn-silhouette-example}.
+\end{contoh}
+
+\begin{catatan}
+Skor siluet berguna untuk memilih K: coba K=2, 3, 4, ...; pilih K dengan skor tertinggi. Ingat: skor tinggi tidak menjamin cluster bermakna secara domain; selalu kombinasikan dengan visualisasi dan pengetahuan domain \cite{sklearn-eval,kaggle-learn,sklearn-silhouette-example}.
+\end{catatan}

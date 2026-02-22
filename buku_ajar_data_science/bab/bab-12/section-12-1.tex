@@ -1,5 +1,129 @@
 \section{K-Means dan Clustering Hierarkis}
 
-\textbf{K-Means}: Mengelompokkan data ke K cluster dengan meminimalkan jarak dalam cluster. Algoritma iteratif: inisialisasi centroid, assign titik ke centroid terdekat, update centroid. Scikit-learn: \texttt{KMeans(n\_clusters=k)}; \texttt{fit(X)}; \texttt{labels\_}, \texttt{cluster\_centers\_}. Perlu scaling fitur; pemilihan K dapat dibantu dengan elbow method atau siluet.
+Unsupervised learning berbeda dari supervised learning: tidak ada label target yang tersedia untuk memandu pembelajaran \cite{sklearn-unsupervised,vanderplas-pydsh}. Clustering adalah salah satu tugas unsupervised yang bertujuan mengelompokkan sampel ke dalam cluster berdasarkan kemiripan, tanpa mengetahui kelas sebenarnya \cite{sklearn-unsupervised}. Dua pendekatan clustering yang sangat populer dan tersedia di scikit-learn adalah K-Means dan clustering hierarkis; keduanya berguna untuk eksplorasi data, segmentasi pelanggan, atau reduksi kompleksitas \cite{vanderplas-pydsh,dataquest-segmentation}.
 
-\textbf{Clustering hierarkis}: Membangun hierarki cluster (agglomerative: gabung bertahap; divisive: pisah bertahap). \texttt{AgglomerativeClustering(n\_clusters=k)}; dendrogram untuk visualisasi. Berguna ketika jumlah cluster tidak ditentukan sebelumnya. Sumber: \cite{sklearn-unsupervised}.
+Gambar~\ref{fig:alur-kmeans} mengilustrasikan alur iteratif algoritma K-Means: dari inisialisasi centroid hingga konvergen \cite{sklearn-unsupervised}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.6cm, font=\small]
+\node[draw, rounded corners, fill=blue!15, minimum width=2.4cm] (a) {Inisialisasi K centroid};
+\node[draw, rounded corners, fill=yellow!20, minimum width=2.4cm, below=of a] (b) {Assign titik ke centroid terdekat};
+\node[draw, rounded corners, fill=orange!20, minimum width=2.4cm, below=of b] (c) {Update centroid = mean cluster};
+\node[draw, rounded corners, fill=green!15, minimum width=2.4cm, below=of c] (d) {Konvergen?};
+\node[draw, rounded corners, fill=purple!15, minimum width=2.4cm, below=0.8cm of d] (e) {Selesai};
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\draw[->] (c) -- (d);
+\draw[->] (d) -- node[right, font=\tiny] {Ya} (e);
+\draw[->] (d) -- ++(2.2, 0) node[above, font=\tiny] {Tidak} |- (b);
+\end{tikzpicture}
+\caption{Alur iteratif algoritma K-Means \cite{sklearn-unsupervised}.}
+\label{fig:alur-kmeans}
+\end{figure}
+
+\textbf{K-Means} mempartisi data ke dalam K cluster dengan meminimalkan jumlah jarak kuadrat dari setiap titik ke centroid clusternya (within-cluster sum of squares) \cite{sklearn-doc,sklearn-unsupervised}. Algoritmanya iteratif: (1) inisialisasi K centroid (acak atau k-means++); (2) assign setiap titik ke centroid terdekat; (3) update centroid sebagai mean titik dalam cluster; ulangi langkah 2--3 hingga konvergen \cite{sklearn-unsupervised}. Di scikit-learn, \texttt{KMeans(n\_clusters=k)} membuat model; setelah \texttt{fit(X)}, kita memperoleh \texttt{labels\_} (label cluster tiap sampel) dan \texttt{cluster\_centers\_} (koordinat centroid) \cite{sklearn-doc}. Gambar~\ref{fig:kmeans-iris} menampilkan hasil K-Means K=3 pada dataset Iris dengan dua fitur (petal length dan petal width); centroid ditandai dengan simbol X hitam.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-12/kmeans-iris-clusters}
+\caption{K-Means (K=3) pada Iris: scatter plot dua fitur dengan pewarnaan cluster dan centroid \cite{sklearn-doc}.}
+\label{fig:kmeans-iris}
+\end{figure}
+
+Karena K-Means bergantung pada jarak, scaling fitur (misalnya \texttt{StandardScaler}) sangat disarankan agar fitur berskala besar tidak mendominasi \cite{sklearn-unsupervised,kaggle-learn}. Pemilihan K sering dilakukan dengan \textbf{elbow method}: plot inertia (within-cluster sum of squares) vs K, lalu pilih nilai K di ``siku'' kurva yang menandakan penurunan inertia mulai melambat \cite{sklearn-unsupervised}. Gambar~\ref{fig:elbow-method} menunjukkan contoh elbow method pada Iris; kurva menurun tajam dari K=2 hingga sekitar K=3--4, lalu lebih landai---titik ``siku'' menjadi panduan untuk memilih K.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{images/bab-12/elbow-method}
+\caption{Elbow method: inertia vs K; pilih K di sekitar ``siku'' kurva \cite{sklearn-unsupervised}.}
+\label{fig:elbow-method}
+\end{figure}
+
+Contoh numerik: pada Iris, inertia untuk K=2 mungkin sekitar 150, K=3 sekitar 78, K=4 sekitar 57; penurunan dari K=3 ke K=4 lebih kecil dibanding K=2 ke K=3, sehingga K=3 sering dipilih. Skor siluet juga dapat dipakai untuk memilih K; tidak ada K ``benar'' yang unik---interpretasi domain dan tujuan analisis penting \cite{sklearn-unsupervised}. Kelebihan K-Means antara lain cepat dan skalabel; keterbatasannya mencakup asumsi cluster berbentuk bola dan sensitif terhadap inisialisasi centroid \cite{kaggle-learn}.
+
+{\sloppy
+\textbf{Clustering hierarkis} membangun hierarki cluster: agglomerative (bottom-up, mulai dari satu titik per cluster lalu gabung bertahap) atau divisive (top-down, mulai dari satu cluster lalu pisah bertahap) \cite{sklearn-unsupervised,vanderplas-pydsh}. Scikit-learn menyediakan \texttt{AgglomerativeClustering(n\_clusters=k)} untuk agglomerative; dendrogram (dapat diplot dengan \texttt{scipy.cluster.hierarchy}) memvisualisasi proses penggabungan dan membantu memilih K dengan memotong dendrogram pada ketinggian tertentu \cite{sklearn-unsupervised,scipy-cluster-hierarchy,sklearn-agglomerative-dendrogram}. Gambar~\ref{fig:dendrogram-iris} menampilkan dendrogram Iris: tinggi garis menggambarkan jarak penggabungan; memotong pada tinggi tertentu menghasilkan jumlah cluster yang sesuai.
+}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-12/dendrogram-iris}
+\caption{Dendrogram clustering hierarkis pada Iris; tinggi garis = jarak penggabungan cluster \cite{scipy-cluster-hierarchy,sklearn-agglomerative-dendrogram}.}
+\label{fig:dendrogram-iris}
+\end{figure}
+
+Tabel~\ref{tab:kmeans-vs-hierarchical} membandingkan K-Means dan clustering hierarkis berdasarkan beberapa aspek utama.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|P{3.5cm}|P{4.2cm}|}
+\hline
+\textbf{Aspek} & \textbf{K-Means} & \textbf{Clustering Hierarkis} \\
+\hline
+Kecepatan & Cepat, O(n) per iterasi & Lebih lambat, O($n^2$--$n^3$) \\
+\hline
+Kebutuhan K & Harus ditentukan dulu & Dapat diinfer dari dendrogram \\
+\hline
+Bentuk cluster & Cenderung bola (spherical) & Lebih fleksibel (bergantung linkage) \\
+\hline
+Struktur output & K cluster datar & Hierarki (dendrogram) \\
+\hline
+Skalabilitas & Baik untuk data besar & Terbatas untuk ribuan sampel \\
+\hline
+\end{tabular}}
+\caption{Perbandingan K-Means dan Clustering Hierarkis \cite{sklearn-unsupervised,vanderplas-pydsh}.}
+\label{tab:kmeans-vs-hierarchical}
+\end{table}
+
+Metode hierarkis berguna ketika jumlah cluster tidak ditentukan sebelumnya atau ketika struktur hierarkis bermakna (misalnya taksonomi) \cite{vanderplas-pydsh}. Gambar~\ref{fig:kmeans-vs-hier} membandingkan secara visual hasil K-Means dan Agglomerative pada Iris; kedua metode dapat menghasilkan cluster serupa meskipun boundary-nya bisa berbeda.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-12/kmeans-vs-hierarchical}
+\caption{Perbandingan visual K-Means vs Agglomerative Clustering pada Iris (K=3) \cite{sklearn-unsupervised}.}
+\label{fig:kmeans-vs-hier}
+\end{figure}
+
+\begin{konsep}
+\textbf{K-Means}: partisi ke K cluster; \texttt{KMeans(n\_clusters=k)}, \texttt{fit(X)}, \texttt{labels\_}, \texttt{cluster\_centers\_}; scaling wajib \cite{sklearn-unsupervised}. \textbf{Clustering hierarkis}: agglomerative/divisive; \texttt{AgglomerativeClustering}; dendrogram untuk visualisasi dan pemilihan K \cite{sklearn-unsupervised,vanderplas-pydsh,scipy-cluster-hierarchy}.
+\end{konsep}
+
+\begin{lstlisting}[caption={K-Means dengan scikit-learn}, style=pythonstyle]
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+kmeans = KMeans(n_clusters=3, random_state=42)
+kmeans.fit(X_scaled)
+labels = kmeans.labels_
+centers = kmeans.cluster_centers_
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Elbow method: plot inertia vs K}, style=pythonstyle]
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+inertias = []
+for k in range(2, 11):
+    kmeans = KMeans(n_clusters=k, random_state=42)
+    kmeans.fit(X_scaled)
+    inertias.append(kmeans.inertia_)
+plt.plot(range(2, 11), inertias, 'bo-')
+plt.xlabel('K'); plt.ylabel('Inertia'); plt.title('Elbow Method')
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Dendrogram dengan scipy.cluster.hierarchy}, style=pythonstyle]
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+linkage_matrix = linkage(X_scaled, method='ward')
+dendrogram(linkage_matrix, truncate_mode='lastp', p=30, leaf_rotation=90.)
+plt.xlabel('Sampel'); plt.ylabel('Jarak'); plt.title('Dendrogram')
+\end{lstlisting}
+
+\begin{catatan}
+Selalu skala fitur sebelum K-Means. Untuk pemilihan K: coba beberapa nilai (misalnya 2 sampai 10), hitung skor siluet atau inertia, pilih K yang masuk akal secara domain. Dendrogram membantu memilih K dengan memotong pada ketinggian yang memisahkan cluster secara jelas \cite{sklearn-unsupervised,kaggle-learn,scipy-cluster-hierarchy}.
+\end{catatan}

@@ -10,32 +10,36 @@
 
 \input{bab-11/section-11-1}
 \input{bab-11/section-11-2}
+\input{bab-11/section-11-3}
 
 \begin{aktivitas}
-  \item Latih LinearRegression pada dataset regresi (misalnya harga rumah, penjualan).
+  \item Latih LinearRegression pada dataset regresi (misalnya California Housing, diabetes, harga rumah, penjualan).
   \item Hitung MSE, RMSE, dan R² pada data uji; interpretasikan.
   \item Visualisasi: scatter data aktual vs prediksi; residual plot.
+  \item Latih regresi pada California Housing dan bandingkan dengan dataset lain (misalnya \texttt{load\_diabetes}).
 \end{aktivitas}
 
 \begin{latihan}
   \item Apa perbedaan MSE dan RMSE? Mengapa R² berguna?
   \item Apa yang ditunjukkan oleh residual plot yang acak vs yang berpola?
+  \item Bagaimana menginterpretasikan koefisien regresi setelah StandardScaler?
   \item \textbf{Refleksi}: Kapan regresi linier tidak tepat?
 \end{latihan}
 
 \begin{asesmen}
-Coding: Latih regresi linier, evaluasi dengan MSE/RMSE/R², visualisasi prediksi vs aktual. Essay: Interpretasi R² dan keterbatasan regresi linier.
+Coding: Latih regresi linier (misalnya pada California Housing), evaluasi dengan MSE/RMSE/R², visualisasi prediksi vs aktual dan residual plot. Essay: Interpretasi R², residual plot, dan keterbatasan regresi linier.
 \end{asesmen}
 
 \begin{checklist}
   \item Saya dapat melatih model regresi linier dengan scikit-learn
   \item Saya dapat menghitung dan menginterpretasikan MSE, RMSE, R²
-  \item Saya dapat memvisualisasi hasil regresi
+  \item Saya dapat memvisualisasi hasil regresi (aktual vs prediksi, residual plot)
+  \item Saya dapat menginterpretasikan residual plot dan koefisien regresi
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas regresi linier dan evaluasi (MSE, RMSE, R²) dengan scikit-learn. Sumber: \cite{sklearn-doc,sklearn-eval}.
-\textbf{Kata Kunci}: \ds{Regresi}, \py{LinearRegression}, MSE, RMSE, R²
+Bab ini membahas regresi linier dan evaluasi (MSE, RMSE, R²) dengan scikit-learn. Studi kasus California Housing mendemonstrasikan pipeline end-to-end: load data, split, scaling, fit, predict, evaluasi, dan visualisasi. Sumber: \cite{sklearn-doc,sklearn-eval,scipy-ca-housing}.
+\textbf{Kata Kunci}: \ds{Regresi}, \py{LinearRegression}, MSE, RMSE, R², residual plot
 \end{rangkuman}
 
 \end{document}

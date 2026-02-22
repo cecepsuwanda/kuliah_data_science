@@ -1,5 +1,108 @@
 \section{KNN dan Evaluasi Klasifikasi}
 
-\textbf{K-Nearest Neighbors (KNN)}: Mengklasifikasikan sampel berdasarkan kelas mayoritas dari K tetangga terdekat. Memerlukan scaling fitur; parameter K (banyak tetangga). \texttt{KNeighborsClassifier(n\_neighbors=5)}.
+K-Nearest Neighbors (KNN) adalah algoritma klasifikasi berbasis instance: untuk setiap sampel uji, kelas yang diprediksi adalah kelas mayoritas di antara K tetangga terdekat dalam ruang fitur \cite{sklearn-doc,sklearn-preprocessing}. Tidak ada fase ``pelatihan'' dalam arti memperkirakan parameter model; seluruh data latih disimpan dan digunakan saat prediksi untuk menghitung jarak (biasanya Euclidean) \cite{sklearn-supervised}. Karena bergantung pada jarak, KNN sangat sensitif terhadap skala fitur: fitur dengan magnitudo besar dapat mendominasi perhitungan; oleh karena itu feature scaling (misalnya \texttt{StandardScaler}) sangat disarankan sebelum memakai KNN \cite{sklearn-preprocessing}.
 
-\textbf{Evaluasi}: \textbf{Akurasi} = proporsi prediksi benar. \textbf{Confusion matrix}: Tabel TP, TN, FP, FN. Dari situ dapat dihitung precision, recall, F1. Scikit-learn: \texttt{accuracy\_score}, \texttt{confusion\_matrix}, \texttt{classification\_report}. Sumber: \cite{sklearn-eval}.
+Parameter K (\texttt{n\_neighbors}) mengontrol jumlah tetangga yang ikut dalam pemungutan suara \cite{sklearn-supervised,kaggle-learn}. Nilai K kecil (misalnya 1 atau 3) membuat decision boundary lebih fleksibel dan rentan terhadap noise; nilai K besar membuat prediksi lebih halus tetapi dapat mengaburkan batas antar kelas \cite{kaggle-learn}. Nilai default di scikit-learn adalah 5; dalam praktik K sering dipilih melalui validasi (misalnya cross-validation) \cite{sklearn-doc}. \texttt{KNeighborsClassifier(n\_neighbors=5)} membuat classifier KNN; setelah \texttt{fit(X\_train, y\_train)}, \texttt{predict(X\_test)} mengembalikan kelas prediksi \cite{sklearn-supervised}. Gambar~\ref{fig:knn-boundary} menampilkan decision boundary KNN pada dua fitur Iris (petal length, petal width)---daerah warna menunjukkan kelas yang diprediksi berdasarkan K tetangga terdekat \cite{sklearn-doc,kaggle-learn}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-10/knn-boundary}
+\caption{Decision boundary KNN (K=5) pada dataset Iris (2 fitur: petal length, petal width); daerah berwarna menunjukkan prediksi kelas berdasarkan tetangga terdekat \cite{sklearn-doc,kaggle-learn}.}
+\label{fig:knn-boundary}
+\end{figure}
+
+Evaluasi model klasifikasi membutuhkan metrik yang tepat di samping akurasi \cite{sklearn-eval,openintro}. \textbf{Akurasi} adalah proporsi prediksi yang benar (benar positif + benar negatif dibagi total); metrik ini dapat menyesatkan jika kelas tidak seimbang \cite{openintro}. \textbf{Confusion matrix} menyajikan empat bilangan: True Positive (TP), True Negative (TN), False Positive (FP), dan False Negative (FN) \cite{sklearn-eval}. Untuk klasifikasi biner, baris = kelas aktual, kolom = prediksi; diagonal adalah prediksi benar (TP, TN), off-diagonal adalah kesalahan (FP, FN). Untuk multikelas, prinsip sama: baris $i$ kolom $j$ = banyak sampel kelas $i$ yang diprediksi sebagai kelas $j$ \cite{sklearn-eval}. Dari matriks ini dapat dihitung \textbf{precision} (TP/(TP+FP)), \textbf{recall} (TP/(TP+FN)), dan \textbf{F1-score} (rata-rata harmonik precision dan recall) untuk tiap kelas \cite{sklearn-eval,openintro}. Tabel~\ref{tab:metrik-eval} merangkum metrik evaluasi dan kapan masing-masing penting.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{2.8cm}|P{4.2cm}|}
+\hline
+\textbf{Metrik} & \textbf{Rumus singkat} & \textbf{Kapan penting} \\
+\hline
+Akurasi & (TP+TN) / Total & Kelas seimbang; ringkasan umum \\
+\hline
+Precision & TP / (TP+FP) & FP mahal (mis. alarm palsu) \\
+\hline
+Recall & TP / (TP+FN) & FN mahal (mis. diagnosis terlewat) \\
+\hline
+F1-score & 2 $\times$ P $\times$ R / (P+R) & Keseimbangan precision-recall \\
+\hline
+\end{tabular}}
+\caption{Metrik evaluasi klasifikasi \cite{sklearn-eval,openintro}.}
+\label{tab:metrik-eval}
+\end{table}
+
+Gambar~\ref{fig:confusion-matrix-contoh} menampilkan contoh confusion matrix hasil Logistic Regression pada Iris; skala warna menunjukkan jumlah sampel per sel \cite{sklearn-eval}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bab-10/confusion-matrix-contoh}
+\caption{Contoh confusion matrix: Logistic Regression pada dataset Iris; baris = aktual, kolom = prediksi \cite{sklearn-eval,openintro}.}
+\label{fig:confusion-matrix-contoh}
+\end{figure}
+
+{\sloppy
+Scikit-learn menyediakan fungsi siap pakai: \texttt{accuracy\_score(y\_test, y\_pred)}, \texttt{confusion\_matrix(y\_test, y\_pred)}, dan \texttt{classification\_report(y\_test, y\_pred)} yang mencetak precision, recall, F1, dan support per kelas \cite{sklearn-eval}.
+} Membandingkan beberapa model (misalnya logistic regression, decision tree, dan KNN) dengan metrik yang sama membantu memilih model yang sesuai; untuk KNN, selalu bandingkan performa sebelum dan sesudah scaling fitur \cite{sklearn-eval,kaggle-learn}.
+
+\begin{lstlisting}[caption={KNN dan classification\_report}, style=pythonstyle]
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train_s, y_train)
+y_pred = knn.predict(X_test_s)
+print(accuracy_score(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+\end{lstlisting}
+
+\begin{contoh}
+Interpretasi confusion matrix: baris = kelas sebenarnya, kolom = prediksi. Diagonal (TP dan TN) adalah prediksi benar; off-diagonal adalah FP dan FN. Untuk kelas tidak seimbang, perhatikan precision dan recall kelas minoritas dari \texttt{classification\_report} \cite{sklearn-eval}. Contoh output \texttt{classification\_report}: untuk kelas ``versicolor'', precision 0.94 artinya 94\% prediksi versicolor memang benar; recall 0.88 artinya 88\% sampel versicolor berhasil terdeteksi; F1-score 0.91 menggabungkan keduanya; support adalah jumlah sampel aktual kelas tersebut. Baca kolom per kelas untuk menilai performa tiap kelas \cite{sklearn-eval,openintro}.
+\end{contoh}
+
+Berikut contoh pipeline lengkap: memuat data, split, scaling, melatih ketiga model (Logistic Regression, Decision Tree, KNN), dan membandingkan akurasi---sesuai Gambar~\ref{fig:model-comparison}.
+
+\begin{lstlisting}[caption={Pipeline lengkap: tiga model dan perbandingan akurasi}, style=pythonstyle]
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+models = {
+    'Logistic Regression': LogisticRegression(max_iter=1000),
+    'Decision Tree': DecisionTreeClassifier(max_depth=3),
+    'KNN': KNeighborsClassifier(n_neighbors=5)
+}
+for name, model in models.items():
+    model.fit(X_train_s, y_train)
+    acc = accuracy_score(y_test, model.predict(X_test_s))
+    print(f'{name}: Akurasi = {acc:.3f}')
+print(classification_report(y_test, models['Logistic Regression'].predict(X_test_s),
+      target_names=iris.target_names))
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/bab-10/model-comparison-bar}
+\caption{Perbandingan akurasi tiga model klasifikasi pada dataset Iris \cite{sklearn-doc,kaggle-learn}.}
+\label{fig:model-comparison}
+\end{figure}
+
+\begin{catatan}
+KNN membutuhkan data latih yang sudah di-scale (misalnya \texttt{StandardScaler}); tanpa scaling, fitur dengan skala besar akan mendominasi jarak. Gunakan \texttt{random\_state} saat split dan (jika perlu) pilih K dengan cross-validation agar hasil dapat direproduksi dan K optimal \cite{sklearn-preprocessing,kaggle-learn}.
+\end{catatan}

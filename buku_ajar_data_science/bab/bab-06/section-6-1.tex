@@ -1,17 +1,123 @@
 \section{Missing Value dan Duplikat}
 
-\textbf{Missing value}: Data yang tidak tercatat (NaN, None). Deteksi dengan \texttt{df.isna()} atau \texttt{df.isnull()}; ringkasan dengan \texttt{df.isna().sum()}. Strategi: hapus baris/kolom (\texttt{dropna()}) atau imputasi (\texttt{fillna(value)} dengan mean/median/modus).
+Gambar~\ref{fig:alur-pembersihan} mengilustrasikan alur umum pembersihan data dari data mentah hingga output bersih; deteksi dan penanganan missing value serta duplikat merupakan langkah inti dalam alur tersebut \cite{pandas-missing,vanderplas-pydsh}.
 
-\textbf{Duplikat}: Baris yang sama persis. Deteksi: \texttt{df.duplicated()}; hapus: \texttt{df.drop\_duplicates()}. Gunakan parameter \texttt{subset} untuk menentukan kolom yang dipertimbangkan.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.6cm, font=\small]
+\node[draw, rounded corners, fill=blue!15, minimum width=3.2cm] (a) {Data mentah};
+\node[draw, rounded corners, fill=yellow!20, minimum width=3.2cm, below=of a] (b) {Deteksi missing (\texttt{isna().sum()})};
+\node[draw, rounded corners, fill=orange!20, minimum width=3.2cm, below=of b] (c) {Hapus / Imputasi};
+\node[draw, rounded corners, fill=yellow!20, minimum width=3.2cm, below=of c] (d) {Deteksi duplikat (\texttt{duplicated()})};
+\node[draw, rounded corners, fill=green!20, minimum width=3.2cm, below=of d] (e) {Output data bersih};
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\draw[->] (c) -- (d);
+\draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{Alur pembersihan data: dari data mentah, deteksi missing, hapus atau imputasi, deteksi duplikat, hingga data bersih \cite{pandas-missing,pandas-doc}.}
+\label{fig:alur-pembersihan}
+\end{figure}
+
+Missing value dan duplikat sering muncul dalam data mentah dan dapat mengganggu analisis serta pemodelan jika tidak ditangani dengan sengaja \cite{pandas-missing,vanderplas-pydsh}. Banyak algoritma pembelajaran mesin dan fungsi statistik tidak menerima nilai hilang (NaN), sehingga pipeline akan gagal atau menghasilkan hasil yang bias. Duplikat dapat menggelembungkan ukuran sampel secara artifisial dan memengaruhi estimasi; oleh karena itu deteksi dan penanganan keduanya merupakan langkah penting dalam pembersihan data \cite{vanderplas-pydsh}.
+
+\textbf{Missing value} adalah nilai yang tidak tercatat dalam dataset; dalam Pandas direpresentasikan sebagai \texttt{NaN} (Not a Number) atau \texttt{None} \cite{pandas-missing}. Untuk mendeteksi missing value, gunakan \texttt{df.isna()} atau \texttt{df.isnull()} (keduanya ekuivalen); hasilnya berupa DataFrame boolean dengan \texttt{True} di lokasi yang missing. Ringkasan jumlah missing per kolom diperoleh dengan \texttt{df.isna().sum()}; dari sini kita dapat memutuskan kolom mana yang perlu ditangani terlebih dahulu \cite{pandas-missing}.
+
+Strategi penanganan missing value pada dasarnya terbagi dua: menghapus baris atau kolom yang mengandung missing, dan mengisi (imputasi) nilai yang hilang \cite{pandas-missing,kaggle-learn}. Menghapus dilakukan dengan \texttt{df.dropna()}; kita dapat membatasi pada kolom tertentu dengan \texttt{subset=['kolom\_penting']} agar hanya baris yang missing di kolom kunci yang dihapus. Imputasi dilakukan dengan \texttt{df.fillna(value)}; nilai pengisi dapat berupa konstanta, mean, median, atau modus per kolom. Pemilihan strategi bergantung pada proporsi missing dan mekanisme kemunculannya (MCAR, MAR, MNAR); jika proporsi kecil, penghapusan sering dipilih; jika cukup besar, imputasi dengan median atau mean (untuk numerik) atau modus (untuk kategorik) lebih lazim \cite{pandas-missing,kaggle-learn}. Tabel~\ref{tab:strategi-missing} merangkum strategi dan kapan masing-masing dipakai.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|l|P{5.6cm}|}
+\hline
+\textbf{Strategi} & \textbf{Kapan dipakai} & \textbf{Contoh kode} \\
+\hline
+Hapus baris & Proporsi missing kecil; kolom kritis & \texttt{df.dropna(}\newline\texttt{subset=['kolom\_penting'])} \\
+\hline
+Hapus kolom & Kolom tidak kritis, banyak missing & \texttt{df.dropna(axis=1, thresh=n)} \\
+\hline
+Imputasi mean & Numerik, distribusi simetris & \texttt{df.fillna(df.mean())} \\
+\hline
+Imputasi median & Numerik, skew/outlier & \texttt{df.fillna(df.median())} \\
+\hline
+Imputasi modus & Kategorik & \texttt{fillna(df.mode().iloc[0])} \\
+\hline
+\end{tabular}}
+\caption{Ringkasan strategi penanganan missing value \cite{pandas-missing,kaggle-learn}.}
+\label{tab:strategi-missing}
+\end{table}
+
+\textbf{Duplikat} adalah baris yang sama persis (semua nilai kolom identik) atau sama hanya pada subset kolom yang kita tentukan \cite{pandas-doc}. Deteksi duplikat dilakukan dengan \texttt{df.duplicated()}, yang mengembalikan deret boolean; baris yang muncul lebih dari sekali (kecuali kemunculan pertama, tergantung parameter \texttt{keep}) bernilai \texttt{True}. Penghapusan duplikat dengan \texttt{df.drop\_duplicates()}; parameter \texttt{subset} menentukan kolom mana yang digunakan untuk membandingkan, dan \texttt{keep} mengontrol baris mana yang dipertahankan (\texttt{'first'}, \texttt{'last'}, atau \texttt{False} untuk menghapus semua duplikat) \cite{pandas-doc}.
+
+Praktik yang baik adalah mendokumentasikan strategi yang dipilih (hapus vs imputasi, kolom yang dipakai untuk duplikat) dan memeriksa ringkasan data sebelum dan sesudah pembersihan \cite{pandas-tutorial}. Dengan demikian hasil analisis dapat direplikasi dan diaudit; langkah ini selaras dengan siklus proyek data yang telah dibahas di Bab 2 \cite{pandas-tutorial}.
+
+\begin{konsep}
+Untuk missing value: \textbf{hapus} baris/kolom jika proporsi missing kecil atau kolom tidak kritis; \textbf{imputasi} (mean/median/modus) jika proporsi cukup besar dan kolom penting. Untuk duplikat: tentukan kolom kunci dengan \texttt{subset}, lalu \texttt{drop\_duplicates()} dengan \texttt{keep} yang sesuai \cite{pandas-missing,pandas-doc}.
+\end{konsep}
+
+Tabel~\ref{tab:param-missing-duplikat} merangkum parameter penting untuk \texttt{dropna}, \texttt{fillna}, dan \texttt{drop\_duplicates}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|P{4.5cm}|}
+\hline
+\textbf{Fungsi} & \textbf{Parameter} & \textbf{Deskripsi} \\
+\hline
+\texttt{dropna} & \texttt{subset} & Kolom yang diperiksa; baris missing di kolom ini dihapus \\
+\cline{2-3}
+ & \texttt{how} & \texttt{'any'} (hapus jika ada missing), \texttt{'all'} (hapus jika semua missing) \\
+\cline{2-3}
+ & \texttt{axis} & \texttt{0} baris, \texttt{1} kolom \\
+\hline
+\texttt{fillna} & \texttt{value} & Nilai pengisi: skalar, dict, atau Series (per kolom) \\
+\cline{2-3}
+ & \texttt{method} & \texttt{'ffill'} (forward fill), \texttt{'bfill'} (backward fill) \\
+\hline
+\texttt{drop\_duplicates} & \texttt{subset} & Kolom untuk membandingkan duplikat \\
+\cline{2-3}
+ & \texttt{keep} & \texttt{'first'}, \texttt{'last'}, atau \texttt{False} \\
+\hline
+\end{tabular}
+\caption{Parameter utama untuk penanganan missing value dan duplikat \cite{pandas-doc}.}
+\label{tab:param-missing-duplikat}
+\end{table}
 
 \begin{lstlisting}[caption={Missing value dan duplikat}, style=pythonstyle]
 import pandas as pd
 
 df = pd.read_csv('data.csv')
+# Deteksi: jumlah missing per kolom
 print(df.isna().sum())
+
+# Hapus baris yang missing di kolom penting
 df_clean = df.dropna(subset=['kolom_penting'])
+
+# Imputasi: isi missing numerik dengan median
 df_clean = df_clean.fillna(df_clean.median(numeric_only=True))
-df_clean = df_clean.drop_duplicates()
+
+# Hapus duplikat, pertahankan kemunculan pertama
+df_clean = df_clean.drop_duplicates(subset=['id'], keep='first')
 \end{lstlisting}
 
-Pandas User Guide Missing data: \cite{pandas-missing}.
+\begin{contoh}
+{\sloppy\raggedright
+\textbf{Studi Kasus---Dataset Penjualan Toko:}
+
+Dataset penjualan memiliki kolom \texttt{order\_id}, \texttt{date}, \texttt{product}, \texttt{quantity}, \texttt{price}. Beberapa baris missing di \texttt{date} dan \texttt{product}; ada duplikat \texttt{order\_id} karena kesalahan impor. Langkah pembersihan:
+
+\begin{enumerate}
+  \item \texttt{df.isna().sum()} untuk melihat kolom mana yang bermasalah.
+  \item \texttt{df.dropna(subset=['date'])} karena tanggal wajib; atau \texttt{df.dropna(subset=['date','product'])} jika keduanya kritis.
+  \item Untuk \texttt{quantity} dan \texttt{price} yang missing, gunakan \texttt{df.fillna(df.median(numeric\_only=True))} bila proporsi kecil.
+  \item \texttt{df.drop\_duplicates(subset=['order\_id'], keep='first')} untuk mempertahankan satu baris per order.
+\end{enumerate}
+
+Contoh \texttt{dropna(subset=['kolom\_penting'])}: hanya baris yang missing di \texttt{kolom\_penting} yang dihapus; baris yang missing di kolom lain tetap ada. Untuk imputasi numerik: \texttt{df.fillna(df.median(numeric\_only=True))} mengisi missing di kolom numerik dengan median per kolom \cite{pandas-missing,kaggle-learn}.
+}
+\end{contoh}
+
+\begin{catatan}
+Untuk kolom numerik dengan skew tinggi atau outlier, median sering lebih robust daripada mean untuk imputasi. Untuk kolom kategorik, imputasi dengan modus atau kategori khusus (misalnya ``tidak diketahui'') umum digunakan \cite{pandas-missing,kaggle-learn}.
+\end{catatan}

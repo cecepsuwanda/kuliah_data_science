@@ -1,16 +1,104 @@
 \section{Outlier dan Normalisasi}
 
-\textbf{Outlier}: Nilai ekstrem yang jauh dari sebagian besar data. Deteksi: aturan IQR (Q1 - 1.5*IQR, Q3 + 1.5*IQR), atau z-score (nilai dengan |z| > 3). Penanganan: hapus, cap (clip), atau biarkan jika bermakna.
+Outlier adalah nilai yang secara ekstrem jauh dari sebagian besar data dan dapat memengaruhi statistik ringkasan (mean, varians) serta performa model \cite{openintro,towards-ds}. Dalam konteks domain tertentu, outlier kadang bermakna (misalnya transaksi sangat besar yang valid); dalam konteks lain outlier dapat menandakan kesalahan pencatatan atau pengukuran. Oleh karena itu identifikasi outlier dan keputusan untuk menghapus, membatasi (cap), atau mempertahankannya harus mempertimbangkan tujuan analisis dan pengetahuan domain \cite{towards-ds}.
 
-\textbf{Normalisasi}: Mengubah skala variabel (misalnya ke rentang 0--1 atau standar (mean=0, std=1)) agar fitur dengan skala besar tidak mendominasi model. Akan dibahas lagi di Bab Preprocessing dengan \texttt{StandardScaler}, \texttt{MinMaxScaler} dari scikit-learn.
+Deteksi outlier dapat dilakukan dengan beberapa metode. Aturan IQR (Interquartile Range) mendefinisikan batas bawah dan batas atas: batas bawah $= Q_1 - 1{,}5 \times \mathrm{IQR}$ dan batas atas $= Q_3 + 1{,}5 \times \mathrm{IQR}$, dengan $\mathrm{IQR} = Q_3 - Q_1$ \cite{openintro,pandas-doc}. Nilai di luar rentang [bawah, atas] dianggap outlier. Metode lain adalah z-score: nilai dengan $|z| > 2$ atau $|z| > 3$ (standar deviasi dari mean) sering dianggap ekstrem \cite{openintro}. IQR lebih robust terhadap distribusi tidak normal karena berbasis kuantil; z-score mengasumsikan pendekatan normal. Untuk data yang sangat miring atau berekor berat, IQR umumnya lebih aman \cite{pandas-doc}. Tabel~\ref{tab:iqr-vs-zscore} membandingkan kedua metode. Gambar~\ref{fig:boxplot-outlier} mengilustrasikan box plot dengan nilai outlier di luar whisker.
 
-\begin{lstlisting}[caption={Deteksi outlier dengan IQR}, style=pythonstyle]
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{4cm}|P{4.5cm}|}
+\hline
+\textbf{Aspek} & \textbf{IQR} & \textbf{Z-score} \\
+\hline
+Asumsi & Tidak ada (kuantil) & Mendekati normal \\
+\hline
+Rumus batas & $Q_1 - 1{,}5\times\mathrm{IQR}$, $Q_3 + 1{,}5\times\mathrm{IQR}$ & $|z| = |x - \mu|/\sigma > 2$ atau $3$ \\
+\hline
+Kapan dipakai & Data miring, berekor berat & Data simetris, mendekati normal \\
+\hline
+\end{tabular}
+\caption{Perbandingan IQR dan z-score untuk deteksi outlier \cite{openintro,pandas-doc}.}
+\label{tab:iqr-vs-zscore}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bab-06/boxplot-outlier}
+\caption{Box plot: titik di luar whisker (batas bawah/atas) dianggap outlier \cite{openintro}.}
+\label{fig:boxplot-outlier}
+\end{figure}
+
+Penanganan outlier meliputi: (1) menghapus baris yang mengandung outlier, (2) membatasi nilai (cap/clip) ke batas bawah atau atas yang ditentukan, atau (3) mempertahankan jika outlier dianggap bermakna \cite{vanderplas-pydsh,kaggle-learn}. Pemilihan strategi bergantung pada ukuran dataset, proporsi outlier, dan dampak yang diinginkan terhadap model. Cap dengan \texttt{df.clip(lower=bawah, upper=atas)} atau filter boolean mempertahankan struktur dataset sambil membatasi pengaruh nilai ekstrem \cite{vanderplas-pydsh,kaggle-learn}. Tabel~\ref{tab:strategi-outlier} merangkum opsi penanganan.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{5cm}|}
+\hline
+\textbf{Strategi} & \textbf{Dampak} \\
+\hline
+Hapus baris & Mengurangi ukuran data; kehilangan informasi \\
+\hline
+Cap (clip) & Mempertahankan struktur; membatasi pengaruh nilai ekstrem \\
+\hline
+Pertahankan & Jika outlier bermakna domain (misalnya transaksi besar valid) \\
+\hline
+\end{tabular}
+\caption{Strategi penanganan outlier \cite{vanderplas-pydsh,kaggle-learn}.}
+\label{tab:strategi-outlier}
+\end{table}
+
+Normalisasi (atau penskalaan) mengubah skala variabel agar fitur dengan magnitudo besar tidak mendominasi perhitungan jarak atau koefisien dalam model \cite{sklearn-preprocessing,pandas-doc}. Dua skema umum adalah: skala ke rentang 0--1 (MinMax) dan skala standar (mean = 0, standar deviasi = 1). Pandas dapat digunakan untuk perhitungan manual (misalnya \texttt{(x - x.min()) / (x.max() - x.min())}); dalam pipeline machine learning, scikit-learn menyediakan \texttt{StandardScaler} dan \texttt{MinMaxScaler} yang akan dibahas di bab Preprocessing \cite{sklearn-preprocessing}. Gambar~\ref{fig:histogram-normalisasi} membandingkan distribusi sebelum dan sesudah normalisasi.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-06/histogram-normalisasi}
+\caption{Histogram sebelum normalisasi, setelah MinMax (0--1), dan setelah StandardScaler (mean=0, std=1) \cite{sklearn-preprocessing}.}
+\label{fig:histogram-normalisasi}
+\end{figure}
+
+Normalisasi biasanya dilakukan setelah pembersihan missing dan outlier, dan sebelum pemodelan yang sensitif terhadap skala (misalnya regresi, k-NN, SVM) \cite{sklearn-preprocessing}. Untuk model berbasis pohon (decision tree, random forest) penskalaan tidak mengubah hasil, tetapi dokumentasi dan praktik konsisten tetap disarankan \cite{sklearn-preprocessing}.
+
+\begin{lstlisting}[caption={Deteksi dan penanganan outlier; normalisasi}, style=pythonstyle]
 import pandas as pd
 
+# Deteksi IQR
 Q1 = df['kolom'].quantile(0.25)
 Q3 = df['kolom'].quantile(0.75)
 IQR = Q3 - Q1
 bawah = Q1 - 1.5 * IQR
 atas = Q3 + 1.5 * IQR
 df_clean = df[(df['kolom'] >= bawah) & (df['kolom'] <= atas)]
+
+# Alternatif: deteksi z-score
+z = (df['kolom'] - df['kolom'].mean()) / df['kolom'].std()
+df_clean = df[z.abs() <= 3]
+
+# Cap nilai (tanpa hapus baris)
+df['kolom'] = df['kolom'].clip(lower=bawah, upper=atas)
+
+# Normalisasi manual (MinMax 0--1)
+df['kolom_norm'] = (df['kolom'] - df['kolom'].min()) / (df['kolom'].max() - df['kolom'].min())
 \end{lstlisting}
+
+\begin{contoh}
+{\sloppy\raggedright
+\textbf{Studi Kasus---Data Harga Rumah:}
+
+Dataset harga rumah memiliki kolom \texttt{harga}, \texttt{luas}, \texttt{lokasi}. Beberapa harga sangat ekstrem (kesalahan input). Langkah:
+
+\begin{enumerate}
+  \item Hitung Q1, Q3, IQR untuk \texttt{harga}; tentukan batas bawah dan atas.
+  \item \texttt{df['harga'] = df['harga'].clip(lower=bawah, upper=atas)} untuk cap nilai ekstrem tanpa menghapus baris.
+  \item Untuk model regresi/k-NN: normalisasi \texttt{luas} dan \texttt{harga} dengan MinMax atau StandardScaler sebelum pemodelan.
+\end{enumerate}
+
+Deteksi z-score: \texttt{z = (df['kolom'] - df['kolom'].mean()) /}\\
+\texttt{df['kolom'].std()}; filter \texttt{df[abs(z) <= 3]} mempertahankan nilai dengan $|z| \leq 3$. Cap nilai: \texttt{df['kolom'].clip(lower=bawah, upper=atas)} membatasi nilai ke rentang [bawah, atas] tanpa menghapus baris \cite{pandas-doc,vanderplas-pydsh}.
+}
+\end{contoh}
+
+\begin{catatan}
+Untuk distribusi yang tidak mendekati normal, aturan IQR biasanya lebih andal daripada z-score karena tidak bergantung pada asumsi normalitas. Jika data sangat miring, pertimbangkan transformasi (misalnya log) sebelum menerapkan batas IQR \cite{openintro}.
+\end{catatan}

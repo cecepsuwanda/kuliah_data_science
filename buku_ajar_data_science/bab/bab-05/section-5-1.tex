@@ -1,6 +1,73 @@
 \section{Series dan DataFrame}
 
-\textbf{Series} adalah array 1D dengan indeks berlabel. \textbf{DataFrame} adalah tabel 2D dengan baris dan kolom berlabel; setiap kolom dapat tipe berbeda. Dibuat dari dictionary, list of dict, atau dari file.
+Pandas adalah pustaka Python untuk manipulasi dan analisis data tabular, serta menjadi fondasi praktik data science setelah data dimuat dari file atau API \cite{pandas-doc,vanderplas-pydsh}. Dengan struktur \texttt{Series} dan \texttt{DataFrame}, Pandas menyediakan I/O untuk berbagai format (CSV, Excel, JSON), integrasi erat dengan NumPy, dan metode untuk eksplorasi serta pembersihan data. Penguasaan Pandas penting untuk tahap pengambilan data, pembersihan, dan EDA dalam siklus proyek data \cite{vanderplas-pydsh}.
+
+\textbf{Series} adalah struktur data satu dimensi dengan indeks berlabel: setiap elemen memiliki indeks yang dapat berupa integer atau label (string, tanggal, dll.) \cite{pandas-tutorial,pandas-doc}. Berbeda dengan list atau array NumPy, Series memungkinkan akses elemen berdasarkan label dan mendukung operasi yang selaras berdasarkan indeks. Series cocok untuk merepresentasikan satu variabel (satu kolom data) atau deret waktu \cite{pandas-doc}. Gambar~\ref{fig:series-dataframe} mengilustrasikan perbedaan struktur Series dan DataFrame.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/bab-05/series-dataframe-struktur}
+\caption{Struktur Series (atas): satu dimensi dengan indeks berlabel dan nilai. DataFrame (bawah): tabel dua dimensi dengan baris dan kolom berlabel \cite{pandas-doc}.}
+\label{fig:series-dataframe}
+\end{figure}
+
+\textbf{DataFrame} adalah tabel dua dimensi dengan baris dan kolom berlabel; setiap kolom dapat memiliki tipe data berbeda (numerik, teks, tanggal) \cite{pandas-doc}. DataFrame dapat dibuat dari dictionary (kunci menjadi nama kolom), list of dictionary (setiap dict satu baris), array NumPy, atau dari file (CSV, Excel, JSON). Struktur ini sangat cocok untuk dataset yang biasa kita temui dalam analisis: baris = observasi, kolom = variabel \cite{pandas-doc}. Tabel~\ref{tab:series-vs-df} merangkum perbandingan Series dan DataFrame.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{3.2cm}|P{4.5cm}|}
+\hline
+\textbf{Aspek} & \textbf{Series} & \textbf{DataFrame} \\
+\hline
+Dimensi & 1D (satu kolom) & 2D (banyak kolom) \\
+\hline
+Indeks & Berlabel (baris) & Baris dan kolom berlabel \\
+\hline
+Tipe data & Satu tipe per Series & Tiap kolom dapat tipe berbeda \\
+\hline
+Use case & Satu variabel, deret waktu & Data tabular, dataset analisis \\
+\hline
+\end{tabular}
+\caption{Perbandingan Series dan DataFrame \cite{pandas-doc}.}
+\label{tab:series-vs-df}
+\end{table}
+
+Setelah membuat atau memuat DataFrame, atribut penting untuk inspeksi adalah \texttt{df.shape} (dimensi), \texttt{df.columns} (nama kolom), \texttt{df.dtypes} (tipe setiap kolom), dan \texttt{df.index} (indeks baris) \cite{pandas-tutorial}. Metode \texttt{head()} dan \texttt{tail()} menampilkan beberapa baris pertama atau terakhir; \texttt{info()} memberikan ringkasan kolom, tipe, dan jumlah non-null; \texttt{describe()} menghitung statistik deskriptif untuk kolom numerik \cite{pandas-tutorial}. Tabel~\ref{tab:atribut-metode} merangkum atribut dan metode utama.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{5cm}|}
+\hline
+\textbf{Atribut/Metode} & \textbf{Deskripsi} \\
+\hline
+\texttt{shape} & Tuple (baris, kolom) \\
+\hline
+\texttt{columns} & Nama kolom \\
+\hline
+\texttt{dtypes} & Tipe data tiap kolom \\
+\hline
+\texttt{index} & Indeks baris \\
+\hline
+\texttt{head(n)} & n baris pertama (default 5) \\
+\hline
+\texttt{tail(n)} & n baris terakhir (default 5) \\
+\hline
+\texttt{info()} & Ringkasan kolom, tipe, non-null \\
+\hline
+\texttt{describe()} & Statistik deskriptif kolom numerik \\
+\hline
+\end{tabular}
+\caption{Atribut dan metode utama DataFrame untuk inspeksi \cite{pandas-tutorial}.}
+\label{tab:atribut-metode}
+\end{table}
+
+Pemilihan kolom dilakukan dengan \texttt{df['nama\_kolom']} (satu kolom, hasilnya Series) atau \texttt{df[['kolom1','kolom2']]} (beberapa kolom, hasilnya DataFrame) \cite{pandas-doc}. Pada kolom yang dipilih dapat diterapkan operasi agregasi seperti \texttt{mean()}, \texttt{sum()}, \texttt{min()}, \texttt{max()}, atau metode Pandas lainnya. Pemahaman pemilihan kolom dan agregasi merupakan dasar untuk EDA dan persiapan fitur sebelum pemodelan \cite{pandas-doc}.
+
+\begin{konsep}
+\textbf{Series} = satu kolom (1D) dengan indeks berlabel. \textbf{DataFrame} = banyak kolom (2D) dengan baris dan kolom berlabel; setiap kolom dapat tipe berbeda. DataFrame dibangun dari kumpulan Series.
+\end{konsep}
 
 \begin{lstlisting}[caption={Membuat Series dan DataFrame}, style=pythonstyle]
 import pandas as pd
@@ -13,4 +80,21 @@ df = pd.DataFrame({
 print(df['nilai'].mean())
 \end{lstlisting}
 
-Atribut penting: \texttt{df.shape}, \texttt{df.columns}, \texttt{df.dtypes}. Metode: \texttt{head()}, \texttt{tail()}, \texttt{info()}, \texttt{describe()}. Referensi: \cite{pandas-tutorial}.
+\begin{lstlisting}[caption={Series dari dictionary dan agregasi kolom}, style=pythonstyle]
+import pandas as pd
+
+# Series dari dictionary (kunci = indeks)
+pop = pd.Series({'Jakarta': 10.5, 'Surabaya': 2.9, 'Bandung': 2.5})
+print(pop['Bandung'])  # akses berdasarkan label
+
+# Agregasi pada kolom
+df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})
+print(df['A'].agg(['mean', 'std', 'min', 'max']))
+
+# Beberapa kolom + describe
+print(df[['A', 'B']].describe())
+\end{lstlisting}
+
+\begin{catatan}
+Periksa \texttt{df.dtypes} setelah memuat data: kolom yang seharusnya numerik tetapi bertipe \texttt{object} sering menandakan karakter non-angka atau missing value. Gunakan \texttt{df.info()} untuk melihat jumlah non-null per kolom dan mendeteksi missing value \cite{pandas-tutorial}.
+\end{catatan}

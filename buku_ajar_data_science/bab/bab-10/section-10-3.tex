@@ -1,0 +1,49 @@
+\section{Studi Kasus: Klasifikasi Dataset Iris}
+
+Studi kasus ini mendemonstrasikan pipeline lengkap klasifikasi dari pemuatan data hingga evaluasi model, menggunakan dataset Iris yang tersedia di scikit-learn \cite{sklearn-doc} dan banyak dipakai di literatur \cite{vanderplas-pydsh,kaggle-learn}. Tujuannya adalah mengklasifikasi spesies bunga Iris (Setosa, Versicolor, Virginica) berdasarkan empat fitur numerik: sepal length, sepal width, petal length, dan petal width.
+
+\textbf{Langkah-langkah:} (1) Memuat data dan melakukan EDA singkat; (2) Memisahkan data latih-uji dengan \texttt{train\_test\_split}; (3) Scaling fitur dengan \texttt{StandardScaler}; (4) Melatih tiga model---Logistic Regression, Decision Tree, dan KNN; (5) Evaluasi dengan akurasi, confusion matrix, dan classification report. Gambar~\ref{fig:iris-separabilitas} (Section 10.1) menunjukkan separabilitas kelas pada fitur petal; Gambar~\ref{fig:confusion-matrix-contoh} dan Gambar~\ref{fig:model-comparison} (Section 10.2) menampilkan contoh hasil evaluasi.
+
+\begin{lstlisting}[caption={Pipeline end-to-end: Iris classification}, style=pythonstyle]
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# 1. Muat data
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# 2. Split (70% latih, 30% uji)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+
+# 3. Scaling
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+# 4. Latih model
+models = {
+    'LogReg': LogisticRegression(max_iter=1000),
+    'Tree': DecisionTreeClassifier(max_depth=3),
+    'KNN': KNeighborsClassifier(n_neighbors=5)
+}
+for name, m in models.items():
+    m.fit(X_train_s, y_train)
+
+# 5. Evaluasi
+for name, m in models.items():
+    y_pred = m.predict(X_test_s)
+    print(f'{name}: Akurasi = {accuracy_score(y_test, y_pred):.3f}')
+print('\nConfusion matrix (LogReg):\n',
+      confusion_matrix(y_test, models['LogReg'].predict(X_test_s)))
+print(classification_report(y_test, models['LogReg'].predict(X_test_s),
+      target_names=iris.target_names))
+\end{lstlisting}
+
+\textbf{Interpretasi singkat:} Pada dataset Iris, ketiga model umumnya mencapai akurasi tinggi ($>$90\%) karena kelas Setosa terpisah jelas dari dua kelas lain (lihat Gambar~\ref{fig:iris-separabilitas}). Versicolor dan Virginica bertumpuk sebagian, sehingga beberapa sampel mungkin salah diklasifikasi. Confusion matrix (Gambar~\ref{fig:confusion-matrix-contoh}) menunjukkan di mana kesalahan terjadi; classification report memberikan precision, recall, dan F1 per kelas \cite{sklearn-eval}. Untuk dataset lain (mis. dari UCI \cite{uci-ml} atau Kaggle \cite{kaggle-datasets}), alur yang sama dapat diterapkan: muat data, preprocessing, split, scaling (untuk KNN dan Logistic Regression), latih model, dan evaluasi.

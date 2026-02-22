@@ -1,15 +1,89 @@
 \section{Siklus Hidup Proyek Data}
 
-Siklus hidup proyek data (data science lifecycle) menggambarkan tahapan dari pemahaman masalah hingga penyampaian hasil. Tahapan umum yang digunakan dalam literatur dan praktik (sumber: dokumentasi dan kursus terbuka seperti Kaggle Learn, DataCamp) adalah:
+Siklus hidup proyek data (data science lifecycle) menggambarkan tahapan sistematis dari pemahaman masalah hingga penyampaian hasil kepada pemangku kepentingan \cite{kaggle-learn}. Salah satu standar yang banyak diadopsi di industri adalah CRISP-DM (Cross-Industry Standard Process for Data Mining), yang memecah pekerjaan data mining menjadi fase-fase terstruktur: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, dan Deployment \cite{crisp-dm}. Kerangka semacam ini membantu memastikan bahwa pekerjaan teknis selaras dengan kebutuhan bisnis dan tidak melewatkan langkah penting. Gambar~\ref{fig:siklus-proyek} mengilustrasikan alur tujuh tahap yang umum digunakan.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{images/bab-02/siklus-proyek-data}
+\caption{Siklus proyek data: tujuh tahap dari problem definition hingga communication \cite{kaggle-learn,crisp-dm}.}
+\label{fig:siklus-proyek}
+\end{figure}
+
+Penting dipahami bahwa tahapan dalam siklus proyek data tidak selalu linier. Dalam praktik, sering kali diperlukan iterasi: misalnya, setelah EDA kita mungkin menemukan data yang kurang lengkap dan kembali ke tahap pengumpulan atau pembersihan; atau setelah evaluasi model, kita mungkin perlu menyesuaikan preprocessing atau memilih algoritma lain \cite{vanderplas-pydsh}. Fleksibilitas ini menjadikan siklus proyek data bersifat siklik, dengan pelajaran dari satu iterasi mendorong perbaikan di iterasi berikutnya.
+
+Tabel~\ref{tab:tahapan-siklus} merangkum setiap tahap beserta output utama dan tools Python yang relevan \cite{pandas-doc,sklearn-doc}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{3.2cm}|P{2.5cm}|}
+\hline
+\textbf{Tahap} & \textbf{Output Utama} & \textbf{Tools Python} \\
+\hline
+1. Problem definition & Kriteria sukses, lingkup proyek & --- \\
+\hline
+2. Data collection & Dataset mentah (CSV, DB) & \texttt{pandas}, \texttt{requests} \\
+\hline
+3. Data cleaning & Data bersih, siap analisis & \texttt{pandas} \\
+\hline
+4. EDA & Insight, hipotesis, visualisasi & \texttt{pandas}, \texttt{matplotlib}, \texttt{seaborn} \\
+\hline
+5. Modeling & Model terlatih & \texttt{sklearn} \\
+\hline
+6. Evaluation & Metrik performa, perbandingan model & \texttt{sklearn} \\
+\hline
+7. Communication & Laporan, dashboard, presentasi & \texttt{matplotlib}, \texttt{jupyter} \\
+\hline
+\end{tabular}
+\caption{Tahapan siklus proyek data dengan output dan tools \cite{kaggle-learn}.}
+\label{tab:tahapan-siklus}
+\end{table}
+
+Dalam perkuliahan ini, tahapan tersebut akan dipraktikkan dengan Python: Pandas untuk pembacaan, pembersihan, dan eksplorasi data; Matplotlib dan Seaborn untuk visualisasi; scikit-learn untuk preprocessing, pemodelan, dan evaluasi \cite{pandas-doc,sklearn-doc}. Berikut tahapan umum yang digunakan dalam literatur dan praktik:
 
 \begin{enumerate}
-  \item \textbf{Problem definition}: Mendefinisikan pertanyaan bisnis atau masalah yang akan dijawab dengan data.
-  \item \textbf{Data collection}: Mengumpulkan data dari sumber yang relevan (database, API, file, web).
-  \item \textbf{Data cleaning \& preparation}: Menangani missing value, outlier, duplikat, dan format data agar siap dianalisis.
-  \item \textbf{Exploratory Data Analysis (EDA)}: Menjelajahi data dengan statistik deskriptif dan visualisasi untuk memahami pola dan hubungan.
-  \item \textbf{Modeling}: Membangun model (misalnya klasifikasi, regresi, clustering) dengan algoritma yang sesuai.
-  \item \textbf{Evaluation}: Mengevaluasi performa model dengan metrik yang relevan (akurasi, RMSE, siluet, dll.).
-  \item \textbf{Communication}: Menyajikan hasil dan rekomendasi kepada pemangku kepentingan (laporan, dashboard, presentasi).
+  \item \textbf{Problem definition}: Mendefinisikan pertanyaan bisnis atau masalah yang akan dijawab dengan data. Menetapkan kriteria sukses dan lingkup proyek.
+  \item \textbf{Data collection}: Mengumpulkan data dari sumber yang relevan (database, API, file CSV/Excel, web scraping). Memastikan data representatif untuk menjawab pertanyaan.
+  \item \textbf{Data cleaning \& preparation}: Menangani missing value, outlier, duplikat, inkonsistensi format, dan normalisasi. Data yang bersih menentukan kualitas analisis dan model.
+  \item \textbf{Exploratory Data Analysis (EDA)}: Menjelajahi data dengan statistik deskriptif dan visualisasi untuk memahami distribusi, pola, hubungan antar variabel, serta hipotesis awal.
+  \item \textbf{Modeling}: Membangun model (klasifikasi, regresi, clustering) dengan algoritma yang sesuai. Memilih fitur dan melakukan train-test split.
+  \item \textbf{Evaluation}: Mengevaluasi performa model dengan metrik yang relevan (akurasi, precision, recall, RMSE, R², siluet, dll.). Membandingkan beberapa model dan memilih yang terbaik.
+  \item \textbf{Communication}: Menyajikan hasil, insight, dan rekomendasi kepada pemangku kepentingan melalui laporan, dashboard, atau presentasi. Storytelling data yang jelas memastikan tindak lanjut yang tepat.
 \end{enumerate}
 
-Dalam perkuliahan ini, kita akan mempraktikkan tahapan tersebut dengan Python (Pandas untuk data wrangling, Matplotlib/Seaborn untuk visualisasi, scikit-learn untuk modeling).
+Struktur folder proyek data science yang umum digunakan memisahkan data mentah, notebook eksplorasi, kode sumber, dan output. Berikut contoh skrip untuk membuat struktur dasar \cite{kaggle-learn}:
+
+\begin{lstlisting}[caption={Struktur folder proyek data science.},label=lst:struktur-proyek]
+# Struktur folder yang disarankan:
+# proyek/
+#   data/         # data mentah dan bersih
+#   notebooks/    # Jupyter notebook untuk EDA dan eksperimen
+#   src/          # script Python untuk preprocessing, modeling
+#   output/       # model, gambar, laporan
+#   README.md     # dokumentasi proyek
+
+import os
+for d in ['data', 'notebooks', 'src', 'output']:
+    os.makedirs(d, exist_ok=True)
+    print(f"Created: {d}/")
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Studi Kasus---Prediksi Penjualan End-to-End:}
+
+Toko retail ingin memprediksi penjualan mingguan untuk optimasi stok.
+
+\textbf{1. Problem definition:} Prediksi penjualan (regresi) per produk per minggu; kriteria sukses RMSE $<$ threshold.
+
+\textbf{2. Data collection:} Mengunduh data transaksi dari database; menyimpan ke \texttt{data/raw/sales.csv}.
+
+\textbf{3. Data cleaning:} Menangani missing value, konversi tipe tanggal, agregasi ke level mingguan.
+
+\textbf{4. EDA:} Tren penjualan per produk, korelasi dengan promo/hari libur; hipotesis: promo meningkatkan penjualan.
+
+\textbf{5. Modeling:} Regresi linier atau model time series; fitur: lag penjualan, promo, hari libur.
+
+\textbf{6. Evaluation:} RMSE pada data uji; bandingkan dengan baseline (rata-rata historis).
+
+\textbf{7. Communication:} Laporan singkat dan dashboard prediksi untuk tim operasional \cite{vanderplas-pydsh,kaggle-learn}.
+\end{contoh}

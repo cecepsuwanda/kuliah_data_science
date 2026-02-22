@@ -1,12 +1,80 @@
 \section{Tipe Data}
 
-Dalam analisis data, kita sering mengklasifikasikan variabel ke dalam tipe data berikut:
+Klasifikasi tipe data merupakan langkah fundamental dalam analisis data karena menentukan metode statistik, visualisasi, dan preprocessing yang tepat \cite{openintro,pandas-doc}. Memilih teknik yang salah untuk tipe data tertentu dapat menghasilkan interpretasi yang menyesatkan atau model yang tidak akurat. Pustaka Python seperti Pandas menyediakan dukungan eksplisit untuk berbagai tipe data melalui atribut \texttt{dtype} pada Series dan DataFrame, sehingga pemahaman tipe data memudahkan pekerjaan data wrangling \cite{pandas-doc}.
+
+Variabel \textbf{numerik} dibedakan menjadi diskrit dan kontinu. Numerik diskrit mengambil nilai bilangan bulat yang dapat dihitung (misalnya jumlah barang terjual, jumlah pelanggan), sedangkan numerik kontinu dapat mengambil nilai riil dalam interval (misalnya berat badan, suhu, pendapatan) \cite{vanderplas-pydsh}. Operasi statistik deskriptif seperti mean, median, standar deviasi, serta metode regresi, paling sering diterapkan pada variabel numerik. Pemahaman perbedaan diskrit-kontinu membantu memilih visualisasi yang tepat (misalnya histogram untuk kontinu, bar chart untuk diskrit dengan kategori terbatas).
+
+Variabel \textbf{kategorik} merepresentasikan kategori atau label, dan dibedakan menjadi nominal (tanpa urutan alamiah, misalnya warna, kota) dan ordinal (memiliki urutan, misalnya tingkat pendidikan, skala kepuasan) \cite{openintro}. Algoritma machine learning umumnya membutuhkan input numerik, sehingga variabel kategorik perlu di-encode sebelum pemodelan \cite{sklearn-preprocessing}. Label encoding cocok untuk variabel ordinal, sedangkan one-hot encoding lebih tepat untuk variabel nominal untuk menghindari asumsi urutan yang tidak ada.
+
+Variabel \textbf{temporal} menyimpan informasi waktu atau tanggal (misalnya tanggal transaksi, waktu login) dan sangat berguna untuk analisis tren, time series, serta pengelompokan berdasarkan periode \cite{pandas-doc}. Pandas menyediakan tipe \texttt{datetime64} untuk menangani data temporal dengan operasi seperti ekstraksi bulan, tahun, atau selang waktu. Tabel~\ref{tab:tipe-data} merangkum tipe data, contoh nilai, dtype Pandas, dan visualisasi yang cocok.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|l|l|P{4cm}|}
+\hline
+\textbf{Tipe} & \textbf{Contoh Nilai} & \textbf{dtype Pandas} & \textbf{Visualisasi\slash Operasi} \\
+\hline
+Numerik diskrit & 5, 100, 0 & \texttt{int64} & Bar chart, count, sum \\
+\hline
+Numerik kontinu & 3.14, 67.5 & \texttt{float64} & Histogram, mean, std, regresi \\
+\hline
+Kategorik nominal & Merah, Jakarta & \texttt{object}/\texttt{category} & Bar chart, one-hot encoding \\
+\hline
+Kategorik ordinal & Rendah, Tinggi & \texttt{object}/\texttt{category} & Bar chart, label encoding \\
+\hline
+Temporal & 2024-01-15 & \texttt{datetime64} & Line plot, ekstraksi bulan/tahun \\
+\hline
+\end{tabular}
+\caption{Ringkasan tipe data, dtype Pandas, dan penggunaan \cite{pandas-doc,openintro}.}
+\label{tab:tipe-data}
+\end{table}
+
+Gambar~\ref{fig:tipe-data-contoh} memperlihatkan contoh visualisasi yang sesuai untuk masing-masing tipe data: histogram untuk numerik kontinu, bar chart untuk kategorik, dan line plot untuk temporal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/bab-02/tipe-data-contoh}
+\caption{Contoh visualisasi per tipe data: histogram (numerik kontinu), bar chart (kategorik), line plot (temporal).}
+\label{fig:tipe-data-contoh}
+\end{figure}
+
+Berikut contoh kode untuk memeriksa dan mengonversi tipe data dengan Pandas \cite{pandas-doc}:
+
+\begin{lstlisting}[caption={Memeriksa dan mengonversi tipe data dengan Pandas.},label=lst:tipe-data-pandas]
+import pandas as pd
+
+# DataFrame sampel
+df = pd.DataFrame({
+    'jumlah': [10, 20, 15],           # numerik diskrit
+    'harga': [1.5, 2.3, 1.8],         # numerik kontinu
+    'kategori': ['A', 'B', 'A'],      # kategorik
+    'tanggal': pd.to_datetime(['2024-01-01', '2024-01-02', '2024-01-03'])
+})
+
+print(df.dtypes)   # tipe per kolom
+df.info()          # ringkasan tipe dan missing value
+
+# Konversi kolom ke tipe tertentu
+df['kategori'] = df['kategori'].astype('category')
+\end{lstlisting}
+
+\begin{contoh}
+\textbf{Studi Kasus---Klasifikasi Kolom Dataset Penjualan:}
+
+Dataset penjualan toko online memuat kolom: \texttt{order\_id}, \texttt{customer\_id}, \texttt{order\_date}, \texttt{product\_name}, \texttt{quantity}, \texttt{unit\_price}, \texttt{category}. Klasifikasi tipe data:
 
 \begin{itemize}
-  \item \textbf{Numerik (diskrit)}: Nilai berupa bilangan bulat yang dapat dihitung (misalnya jumlah barang, jumlah pelanggan). Operasi aritmetika bermakna, tetapi tidak selalu perlu kontinu.
-  \item \textbf{Numerik (kontinu)}: Nilai berupa bilangan riil yang dapat mengambil nilai di suatu interval (misalnya berat, suhu, pendapatan). Cocok untuk statistik deskriptif (mean, median, std) dan regresi.
-  \item \textbf{Kategorik}: Nilai berupa kategori atau label (misalnya jenis kelamin, kota, status). Dapat nominal (tanpa urutan) atau ordinal (ada urutan). Dalam pemodelan sering di-encode (misalnya one-hot atau label encoding).
-  \item \textbf{Temporal}: Nilai berupa waktu atau tanggal (misalnya tanggal transaksi, waktu login). Dapat digunakan untuk analisis tren dan time series.
+  \item \texttt{order\_id}, \texttt{customer\_id}: numerik diskrit (atau kategorik jika ID tidak untuk operasi aritmetika)
+  \item \texttt{order\_date}: temporal
+  \item \texttt{product\_name}, \texttt{category}: kategorik nominal
+  \item \texttt{quantity}: numerik diskrit
+  \item \texttt{unit\_price}: numerik kontinu
 \end{itemize}
 
-Pengenalan tipe data penting untuk memilih visualisasi yang tepat, metode statistik, dan langkah preprocessing (misalnya scaling untuk numerik, encoding untuk kategorik). Pustaka Python seperti Pandas mendukung tipe \texttt{int}, \texttt{float}, \texttt{object}/\texttt{category}, dan \texttt{datetime64}.
+Dengan klasifikasi ini, kita memilih \texttt{histogram} untuk \texttt{unit\_price}, \texttt{bar} untuk \texttt{category}, dan \texttt{line} untuk tren penjualan per \texttt{order\_date} \cite{kaggle-learn}.
+\end{contoh}
+
+\begin{catatan}
+Pemetaan tipe data ke dtype Pandas: numerik diskrit/kontinu $\to$ \texttt{int64}/\texttt{float64}; kategorik $\to$ \texttt{object} atau \texttt{category}; temporal $\to$ \texttt{datetime64}. Gunakan \texttt{df.dtypes} dan \texttt{df.astype()} untuk memeriksa dan mengonversi tipe \cite{pandas-doc}.
+\end{catatan}

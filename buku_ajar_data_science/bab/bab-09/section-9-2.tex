@@ -1,13 +1,91 @@
 \section{Train-Test Split dan Pipeline}
 
-\textbf{train\_test\_split}: Memisahkan data menjadi subset latih dan uji (misalnya 80\%--20\%) agar evaluasi tidak bias (model tidak pernah melihat data uji saat latih). Parameter \texttt{random\_state} untuk reprodusibilitas. Untuk data kecil atau tidak seimbang, pertimbangkan cross-validation.
+Memisahkan data menjadi subset latih (training) dan uji (test) diperlukan agar evaluasi model tidak bias: model hanya dilatih dengan data latih dan dievaluasi pada data uji yang belum pernah ``dilihat'' saat pelatihan \cite{sklearn-eval,sklearn-doc}. Tanpa pemisahan ini, metrik yang dilaporkan (misalnya akurasi) bisa optimis karena model secara tidak langsung mengingat atau overfit ke data yang sama \cite{sklearn-doc}. Gambar~\ref{fig:train-test-split} mengilustrasikan alur pemisahan data. Fungsi \texttt{train\_test\_split} dari \texttt{sklearn.model\_selection} melakukan pemisahan secara acak dengan proporsi yang dapat ditentukan \cite{sklearn-preprocessing,sklearn-eval}.
 
-\textbf{Pipeline} (opsional): Menggabungkan langkah preprocessing dan model dalam satu objek sehingga tidak lupa meng-transform data uji dengan scaler yang sama.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/bab-09/train-test-split-diagram}
+\caption{Alur train-test split: data dipisah menjadi subset latih (80\%) dan uji (20\%) \cite{sklearn-eval}.}
+\label{fig:train-test-split}
+\end{figure}
 
-\begin{lstlisting}[style=pythonstyle]
-Pipeline([('scaler', StandardScaler()), ('clf', LogisticRegression())])
+Parameter penting \texttt{train\_test\_split} dijelaskan dalam Tabel~\ref{tab:param-train-test-split}. \texttt{test\_size} mengatur proporsi data uji (misalnya 0.2 untuk 20\%); \texttt{random\_state} memastikan reprodusibilitas sehingga pemisahan yang sama dapat diulang \cite{sklearn-preprocessing,sklearn-eval}. Jika kelas target tidak seimbang, gunakan \texttt{stratify=y} agar proporsi kelas di subset latih dan uji tetap mirip dengan data asli \cite{sklearn-eval}. Hal ini terutama berguna untuk klasifikasi dengan kelas minoritas \cite{kaggle-learn}.
+
+\begin{table}[htbp]
+\centering
+\small
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|P{2.5cm}|P{4.5cm}|}
+\hline
+\textbf{Parameter} & \textbf{Contoh nilai} & \textbf{Deskripsi} \\
+\hline
+\texttt{test\_size} & 0.2, 0.25 & Proporsi data uji; 0.2 = 20\% uji, 80\% latih \\
+\hline
+\texttt{random\_state} & 42, 123 & Seed untuk reproduksi; hasil split sama tiap run \\
+\hline
+\texttt{stratify} & \texttt{y} & Proporsi kelas di train dan test mengikuti \texttt{y} \\
+\hline
+\texttt{shuffle} & \texttt{True} (default) & Acak urutan sebelum split \\
+\hline
+\end{tabular}}
+\caption{Parameter utama \texttt{train\_test\_split} \cite{sklearn-preprocessing,sklearn-eval}.}
+\label{tab:param-train-test-split}
+\end{table}
+
+Untuk dataset yang kecil atau ketika kita ingin estimasi performa yang lebih stabil, cross-validation (misalnya K-fold) dapat dipakai sebagai pengganti atau pelengkap satu kali train-test split \cite{sklearn-eval,kaggle-learn}. Dokumentasi scikit-learn Model evaluation menjelaskan \texttt{cross\_val\_score}, \texttt{KFold}, dan strategi validasi lainnya \cite{sklearn-eval}. Dalam bab ini fokus pada satu kali split; cross-validation akan berguna saat memilih model atau hiperparameter \cite{kaggle-learn}.
+
+\textbf{Pipeline} scikit-learn menggabungkan beberapa langkah (misalnya scaler dan model) dalam satu objek \cite{sklearn-preprocessing,sklearn-doc}. Keuntungannya: saat \texttt{pipe.fit(X\_train, y\_train)} dipanggil, scaler di-fit pada data latih dan model dilatih pada data yang sudah di-transform; saat \texttt{pipe.predict(X\_test)} dipanggil, data uji otomatis di-transform dengan scaler yang sama tanpa kita perlu memanggil \texttt{transform} secara manual \cite{sklearn-doc}. Gambar~\ref{fig:pipeline-flow} menggambarkan alur Pipeline. Dengan demikian risiko lupa meng-transform data uji atau memakai scaler yang salah (misalnya di-fit pada data uji) berkurang \cite{sklearn-preprocessing}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{images/bab-09/pipeline-flow}
+\caption{Alur Pipeline: Raw Data $\to$ StandardScaler $\to$ Model $\to$ Predict \cite{sklearn-preprocessing,sklearn-doc}.}
+\label{fig:pipeline-flow}
+\end{figure}
+
+{\sloppy
+Ringkasan urutan yang disarankan: (1) pisahkan fitur \texttt{X} dan target \texttt{y}; (2) \texttt{train\_test\_split(X, y, ...)}; (3) fit scaler pada \texttt{X\_train} saja, transform \texttt{X\_train} dan \texttt{X\_test}; (4) latih model pada \texttt{X\_train\_scaled} dan \texttt{y\_train}; (5) evaluasi pada \texttt{X\_test\_scaled} dan \texttt{y\_test} \cite{sklearn-preprocessing}. Dengan Pipeline, langkah 3--4 digabung dalam satu \texttt{pipe.fit} \cite{sklearn-preprocessing}.
+}
+
+\begin{lstlisting}[caption={Pipeline: scaler dan model}, style=pythonstyle]
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipe = Pipeline([('scaler', StandardScaler()), ('clf', LogisticRegression())])
 pipe.fit(X_train, y_train)
-pipe.predict(X_test)
+y_pred = pipe.predict(X_test)
 \end{lstlisting}
 
-Dokumentasi: \cite{sklearn-preprocessing}.
+\begin{lstlisting}[caption={Studi kasus lengkap: Iris dengan Pipeline dan evaluasi}, style=pythonstyle]
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+pipe = Pipeline([('scaler', StandardScaler()),
+                 ('clf', LogisticRegression(max_iter=200))])
+pipe.fit(X_train, y_train)
+y_pred = pipe.predict(X_test)
+print(f'Akurasi: {accuracy_score(y_test, y_pred):.2f}')
+\end{lstlisting}
+
+\begin{contoh}
+{\sloppy\raggedright
+Split dengan stratifikasi:
+\texttt{X\_train, X\_test, y\_train, y\_test = train\_test\_split(X, y,}\\
+\texttt{test\_size=0.2, random\_state=42, stratify=y)}.
+Dengan \texttt{stratify=y}, proporsi kelas di subset latih dan uji mengikuti \texttt{y}; penting untuk dataset seperti Iris yang memiliki 50 sampel per kelas \cite{sklearn-eval}.
+}
+\end{contoh}
+
+\begin{catatan}
+Gunakan \texttt{random\_state} yang tetap (misalnya 42) agar hasil split dapat direproduksi; berguna untuk debugging dan pelaporan \cite{sklearn-preprocessing,kaggle-learn}.
+\end{catatan}
