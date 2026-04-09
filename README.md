@@ -1,6 +1,6 @@
 # Mata Kuliah Data Science
 
-Repositori mata kuliah **Data Science** untuk Program Studi Teknik Informatika, Fakultas Teknologi Informasi, Universitas Bale Bandung.
+Repositori perkuliahan **Data Science** untuk Program Studi Teknik Informatika, Fakultas Teknologi Informasi, Universitas Bale Bandung. Isi utama: **RPS (OBE)**, **buku ajar LaTeX** yang dipetakan ke **Sub-CPMK 1–14**, panduan struktur OBE, dan katalog sumber terbuka.
 
 ---
 
@@ -8,137 +8,135 @@ Repositori mata kuliah **Data Science** untuk Program Studi Teknik Informatika, 
 
 | Item | Keterangan |
 |------|------------|
-| **Program Studi** | Teknik Informatika |
-| **Mata Kuliah** | Data Science |
-| **Kode** | TIF-xxx |
-| **Semester** | 5 (Lima) |
-| **SKS** | 3 SKS (60% teori, 40% praktek) |
-| **Pertemuan** | 16 pertemuan |
+| Program Studi | Teknik Informatika |
+| Mata Kuliah | Data Science |
+| Kode | TIF-xxx |
+| Semester | 5 (lima) |
+| SKS | 3 SKS (60% teori, 40% praktik) |
+| Pertemuan | 16 (termasuk UTS dan UAS) |
 
 ---
 
-## Capaian Pembelajaran
+## Capaian Pembelajaran (sesuai RPS)
 
-### Capaian Pembelajaran Lulusan (CPL)
+### CPL Prodi yang dibebankan
 
-- **CPL-1 (Pengetahuan):** Menguasai konsep teoretis data science meliputi statistik deskriptif dan inferensial dasar, eksplorasi data, machine learning dasar, dan siklus hidup proyek data (pipeline).
-- **CPL-2 (Keterampilan Umum):** Mampu menerapkan pemikiran logis, kritis, dan sistematis dalam analisis data serta pengambilan keputusan berbasis data dengan memperhatikan nilai humaniora dan etika.
-- **CPL-3 (Keterampilan Khusus):** Mampu merancang dan mengimplementasikan solusi analisis data serta model machine learning dasar dengan Python dan pustaka standar (NumPy, Pandas, Matplotlib/Seaborn, scikit-learn).
-- **CPL-4 (Sikap):** Menunjukkan sikap bertanggung jawab dan berintegritas dalam penggunaan serta pengelolaan data, serta mampu bekerja sama dalam tim.
+- **CPL01** — Menganalisis persoalan *computing* yang kompleks serta menerapkan prinsip *computing* dan disiplin relevan (wawasan transdisiplin) untuk mengidentifikasi solusi.
+- **CPL03** — Merancang dan menganalisis algoritma untuk permasalahan organisasi, memilih dan menerapkannya pada bahasa pemrograman tertentu.
 
-### Capaian Pembelajaran Mata Kuliah (CPMK)
+### CPMK mata kuliah
 
-- **CPMK-1:** Memahami konsep data science, tipe data, siklus hidup proyek data, dan peran Python dalam ekosistem data science
-- **CPMK-2:** Menganalisis, membersihkan, dan melakukan eksplorasi data dengan statistik deskriptif menggunakan Python (NumPy, Pandas)
-- **CPMK-3:** Membuat visualisasi data dan menyajikan insight secara efektif dengan Python (Matplotlib, Seaborn)
-- **CPMK-4:** Menerapkan model machine learning dasar (supervised dan unsupervised) serta mengevaluasi performa model dengan scikit-learn
-- **CPMK-5:** Memahami etika data, privasi, serta mengomunikasikan hasil analisis secara lisan dan tertulis
+- **CPMK1** — Menganalisis persoalan komputasi/bisnis transdisiplin dan merumuskan pendekatan *data-driven* (terkait CPL01).
+- **CPMK2** — Pengumpulan data, prapemrosesan, dan EDA dengan Python/R (CPL01, CPL03).
+- **CPMK3** — Merancang, memilih, dan menerapkan algoritma ML/statistik (regresi, klasifikasi, klastering) (CPL03).
+- **CPMK4** — Mengevaluasi model dan mengkomunikasikan *insight* bisnis (CPL01, CPL03).
+
+### Sub-CPMK
+
+Terdapat **14 Sub-CPMK**; urutan materi perkuliahan dan pemetaannya ke bab buku ajar mengikuti `silabus_data_science.tex` (bagian 4–5).
 
 ---
 
-## Struktur Repositori
+## Struktur repositori
 
 ```
 kuliah_data_science/
-├── silabus_data_science.tex    # RPS berbasis OBE
-├── buku_ajar_data_science/     # Buku ajar Data Science (LaTeX)
-│   ├── main.tex                # File utama buku
-│   ├── preamble.tex            # Preamble dan custom environments
-│   ├── frontmatter.tex         # Sampul, kata pengantar, daftar isi
-│   ├── backmatter.tex          # Daftar pustaka
-│   ├── lampiran.tex            # Rubrik, template, glosarium, referensi
-│   ├── references.bib          # Bibliografi
-│   └── bab/                    # Bab-bab buku ajar
-│       ├── bab-01/             # Pendahuluan dan Orientasi Buku
-│       ├── bab-02/             # Landasan Teori dan Konsep Dasar
-│       ├── bab-03/             # Lingkungan Python dan Jupyter
-│       ├── bab-04/             # NumPy Dasar
-│       ├── bab-05/             # Pandas: Series dan DataFrame
-│       ├── bab-06/             # Pengambilan dan Pembersihan Data
-│       ├── bab-07/             # Statistik Deskriptif dan EDA
-│       ├── bab-08/             # Visualisasi dengan Matplotlib dan Seaborn
-│       ├── bab-09/             # Preprocessing Data
-│       ├── bab-10/             # Klasifikasi dengan Machine Learning
-│       ├── bab-11/             # Regresi
-│       ├── bab-12/             # Clustering dan Unsupervised Learning
-│       ├── bab-13/             # Evaluasi Model dan Etika Data
-│       └── bab-14/             # Evaluasi, Refleksi, dan Integrasi Kompetensi
-├── compile_main.bat            # Skrip kompilasi buku utama
-├── compile_bab.bat             # Skrip kompilasi per bab
-├── clean_all.bat               # Skrip pembersihan file bantu
+├── silabus_data_science.tex      # RPS Data Science (OBE) — dokumen utama kurikulum MK ini
+├── silabus_data_science_org.tex  # Salinan/varian RPS (referensi)
+├── silabus.tex                   # Template RPS generik (institusi placeholder)
+├── struktur_silabus_OBE.text     # Catatan struktur silabus OBE
+├── struktur_bab_buku_ajar_OBE.text  # Panduan struktur bab buku ajar OBE
+├── sumber_materi.md              # Tautan sumber terbuka (selaras RPS & Sub-CPMK)
+├── book.md                       # Outline panjang materi (dokumen kerja)
+├── prompt.txt                    # Catatan/prompt pengembangan materi
+├── compile_main.bat              # Kompilasi buku ajar → folder output/
+├── compile_silabus_data_science.bat
+├── compile_bab.bat               # Kompilasi per bab (opsional)
+├── clean_all.bat                 # Pembersihan artefak LaTeX
+├── buku_ajar_data_science/       # Buku ajar Data Science (17 bab, selaras RPS)
+│   ├── main.tex
+│   ├── preamble.tex
+│   ├── frontmatter.tex
+│   ├── backmatter.tex
+│   ├── lampiran.tex
+│   ├── references.bib
+│   ├── bab/                      # bab-01 … bab-17 + section-*.tex per folder
+│   ├── images/                   # Aset gambar (per modul lama / path section)
+│   └── scripts/                  # Skrip Python untuk menghasilkan beberapa gambar
+├── buku_ajar/                    # Contoh/template buku ajar lain (jalur LaTeX terpisah)
 └── README.md
 ```
 
----
-
-## Buku Ajar: Data Science (OBE)
-
-Buku ajar disusun dengan pendekatan **Outcome-Based Education (OBE)** dan mencakup 14 bab berikut:
-
-| Bab | Judul | Sub-CPMK / Topik |
-|-----|-------|------------------|
-| 1 | Pendahuluan dan Orientasi Buku | Tujuan buku, keterkaitan RPS, konteks OBE |
-| 2 | Landasan Teori dan Konsep Dasar Data Science | Definisi data science, tipe data, siklus proyek data |
-| 3 | Lingkungan Python dan Jupyter | Instalasi, Jupyter/IDE, pustaka utama (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn) |
-| 4 | NumPy Dasar | Array, operasi, indexing, broadcasting |
-| 5 | Pandas: Series dan DataFrame | I/O data CSV/Excel, operasi dasar |
-| 6 | Pengambilan dan Pembersihan Data | Missing value, outlier, duplikat |
-| 7 | Statistik Deskriptif dan EDA | Mean, median, std, korelasi, eksplorasi data |
-| 8 | Visualisasi dengan Matplotlib dan Seaborn | Histogram, bar, line, scatter, pemilihan visualisasi |
-| 9 | Preprocessing Data | Feature scaling, encoding, train-test split |
-| 10 | Klasifikasi dengan Machine Learning | Logistic Regression, Decision Tree, KNN |
-| 11 | Regresi | Linear Regression, MSE, RMSE, R² |
-| 12 | Clustering dan Unsupervised Learning | K-Means, clustering hierarkis, skor siluet |
-| 13 | Evaluasi Model dan Etika Data | Metrik evaluasi, etika data, privasi, komunikasi hasil |
-| 14 | Evaluasi, Refleksi, dan Integrasi Kompetensi | Asesmen komprehensif seluruh CPMK |
-
-### Komponen Setiap Bab
-
-- **Sub-CPMK** — Indikator kompetensi yang dicapai
-- **Materi Pokok** — Teori dan contoh kode Python
-- **Aktivitas Pembelajaran** — Tugas praktik dan eksplorasi
-- **Latihan dan Refleksi** — Penguatan pemahaman
-- **Asesmen** — Evaluasi kinerja untuk Sub-CPMK
-- **Checklist Kompetensi** — Self-assessment
-
-### Lampiran Buku
-
-- **Lampiran A:** Rubrik penilaian tugas praktik
-- **Lampiran B:** Template laporan tugas/proyek
-- **Lampiran C:** Glosarium istilah data science
-- **Lampiran D:** Referensi tambahan (sumber terbuka)
+**Catatan:** hasil PDF dan artefak kompilasi umumnya masuk folder `output/` (diabaikan Git; lihat `.gitignore`).
 
 ---
 
-## Alat dan Teknologi
+## Buku ajar Data Science (OBE)
 
-- **Bahasa:** Python 3
-- **Lingkungan:** Jupyter Notebook / IDE (VS Code, PyCharm)
-- **Pustaka Utama:** NumPy, Pandas, Matplotlib, Seaborn, scikit-learn
-- **Sumber Data:** Kaggle, UCI ML Repository, data.go.id, BPS
+Buku disusun **selaras RPS** `silabus_data_science.tex`: **17 bab** (I–XVII), dengan **Bab III–XVI** memuat **Sub-CPMK 1–14** (teks indikator mengacu silabus).
+
+| Bab | Judul (ringkas) | Sub-CPMK |
+|-----|-----------------|----------|
+| I | Pendahuluan dan orientasi buku | — |
+| II | Landasan teori, peta kompetensi, ringkasan alat Python | Fondasi |
+| III | CRISP-DM dan pemahaman bisnis | 1 |
+| IV | Pengumpulan data dan struktur awal | 2 |
+| V | Pembersihan: missing, outlier, duplikat | 3 |
+| VI | Encoding, penskalaan, rekayasa fitur | 4 |
+| VII | EDA dan visualisasi | 5 |
+| VIII | Pengantar ML; supervised vs unsupervised | 6 |
+| IX | Regresi | 7 |
+| X | Klasifikasi dasar | 8 |
+| XI | Ensemble, SVM, gradient boosting | 9 |
+| XII | Klastering dan siluet | 10 |
+| XIII | Metrik evaluasi | 11 |
+| XIV | Validasi silang dan hiperparameter | 12 |
+| XV | Storytelling, ringkasan eksekutif, etika komunikasi | 13 |
+| XVI | Proyek end-to-end | 14 |
+| XVII | Integrasi kompetensi, rubrik UTS/UAS | — |
+
+### Komponen per bab inti
+
+Sub-CPMK, materi pokok, aktivitas, latihan & refleksi, asesmen, checklist kompetensi, dan rangkuman (lihat `struktur_bab_buku_ajar_OBE.text`).
+
+### Lampiran
+
+Rubrik tugas, template laporan, glosarium, dan rujukan tambahan (`lampiran.tex`).
+
+---
+
+## Alat dan teknologi
+
+- **Bahasa:** Python 3 (materi mengutamakan Python; R disebut di RPS sebagai alternatif).
+- **Lingkungan:** Jupyter / JupyterLab atau IDE.
+- **Pustaka:** NumPy, Pandas, Matplotlib, Seaborn, scikit-learn.
+- **Data:** Dataset terbuka (mis. [data.go.id](https://data.go.id/), Kaggle, UCI); rincian di `sumber_materi.md` dan `references.bib`.
 
 ---
 
 ## Kompilasi LaTeX
 
+Dari akar repositori (Windows):
+
 ```batch
-# Kompilasi buku utama
-compile_main.bat
-
-# Kompilasi per bab (jika diperlukan)
-compile_bab.bat
-
-# Membersihkan file bantu
-clean_all.bat
+compile_main.bat                 % Buku ajar → output\main.pdf
+compile_silabus_data_science.bat % RPS Data Science → output\
+compile_bab.bat                  % Per bab (opsional)
+clean_all.bat                    % Bersihkan artefak
 ```
+
+Alur tipikal buku: `pdflatex` → `bibtex` → `pdflatex` (dua kali). `compile_main.bat` sudah mengorkestrasikan ini ke folder `output/`.
 
 ---
 
-## Referensi Utama
+## Referensi dan sumber terbuka
 
-- Python 3 Documentation, NumPy, Pandas, Matplotlib, Seaborn, scikit-learn
-- Jupyter Documentation, Anaconda/Conda
-- OpenIntro Statistics, Python Data Science Handbook (VanderPlas)
-- Kaggle Learn & Datasets, UCI ML Repository
-- fast.ai Practical Data Ethics, GDPR
-- Sumber lengkap tercantum dalam `silabus_data_science.tex` (Bagian 10) dan `buku_ajar_data_science/references.bib`
+- Daftar resmi RPS: **Bagian 10** pada `silabus_data_science.tex`.
+- Bibliografi buku: `buku_ajar_data_science/references.bib`.
+- Katalog tautan pembelajaran: `sumber_materi.md` (selaras CPL/CPMK/Sub-CPMK).
+
+---
+
+## Lisensi dan penggunaan
+
+Materi disiapkan untuk keperluan akademik program studi. Pastikan kepatuhan lisensi dataset dan sitasi saat memakai ulang konten atau kode.

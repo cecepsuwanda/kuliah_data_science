@@ -7,11 +7,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[indonesian]{babel}
 \usepackage{lmodern}
+\usepackage{microtype}
 
 % --- Layout Halaman ---
 \usepackage{geometry}
-\geometry{a4paper, margin=2.5cm, headheight=15pt}
-\setlength{\emergencystretch}{3em}
+% fancyhdr butuh headheight cukup untuk \leftmark/\rightmark (hindari warning ~27pt)
+\geometry{a4paper, margin=2.5cm, headheight=30pt, headsep=18pt}
+\setlength{\emergencystretch}{4em}
 
 % --- Grafik dan Tabel ---
 \usepackage{graphicx}

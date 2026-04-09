@@ -12,7 +12,7 @@ SVM mencari hyperplane atau margin optimal yang memisahkan kelas (dengan kernel 
 
 \subsection{Gradient Boosting}
 
-\textit{Gradient boosting} (mis.\ implementasi \texttt{HistGradientBoostingClassifier} atau \texttt{GradientBoostingClassifier}) menambahkan model lemah secara berurutan untuk mengoreksi sisa error \cite{sklearn-supervised}. Sering memberi akurasi tinggi pada data terstruktur dengan tuning hiperparameter yang tepat.
+\textit{Gradient boosting} memakai implementasi seperti \texttt{HistGradient\-Boosting\-Classifier} atau \texttt{Gradient\-Boosting\-Classifier}: model lemah ditambahkan berurutan untuk mengoreksi sisa error \cite{sklearn-supervised}. Sering memberi akurasi tinggi pada data terstruktur bila hiperparameter dituning dengan tepat.
 
 \begin{lstlisting}[caption={Perbandingan tiga estimator pada data tabular}, style=pythonstyle]
 from sklearn.datasets import load_breast_cancer
