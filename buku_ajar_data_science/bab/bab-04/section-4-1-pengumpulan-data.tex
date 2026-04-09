@@ -1,0 +1,40 @@
+\section{Pengumpulan Data: API, Web, dan Basis Data}
+
+Sub-CPMK 2 mencakup pengambilan data dari berbagai sumber dan pemahaman struktur awal \cite{pandas-io,vanderplas-pydsh}. Tiga pola umum:
+
+\subsection{API dengan HTTP (\texttt{requests})}
+
+Pustaka \textbf{Requests} menyederhanakan permintaan HTTP (GET/POST) untuk mengambil JSON atau file dari layanan web \cite{requests-doc}. Respons sering di-parse ke \texttt{dict}/list lalu ke \texttt{DataFrame} dengan \texttt{pd.json\_normalize} atau \texttt{pd.DataFrame} \cite{pandas-io}.
+
+\begin{lstlisting}[caption={Contoh GET API dan konversi ke DataFrame}, style=pythonstyle]
+import requests
+import pandas as pd
+
+url = "https://jsonplaceholder.typicode.com/users"  # contoh publik
+r = requests.get(url, timeout=10)
+r.raise_for_status()
+df = pd.json_normalize(r.json())
+print(df.head())
+\end{lstlisting}
+
+\subsection{Web scraping statis (\texttt{BeautifulSoup})}
+
+Untuk halaman HTML, \textbf{Beautiful Soup} membantu menavigasi pohon tag dan mengekstrak teks/tabel \cite{beautifulsoup-doc}. Untuk situs yang memuat konten lewat JavaScript berat, sering diperlukan alat tambahan (mis.\ Selenium) di luar cakupan dasar mata kuliah.
+
+\begin{lstlisting}[caption={Contoh parse HTML sederhana}, style=pythonstyle]
+import requests
+from bs4 import BeautifulSoup
+
+html = requests.get("https://example.com", timeout=10).text
+soup = BeautifulSoup(html, "html.parser")
+title = soup.title.string if soup.title else None
+print(title)
+\end{lstlisting}
+
+\subsection{File tabular dan basis data}
+
+Pandas mendukung \texttt{read\_csv}, \texttt{read\_excel}, \texttt{read\_sql} (dengan konektor DB) untuk membawa data ke analisis \cite{pandas-io}. Pastikan hak akses, kebijakan privasi, dan syarat penggunaan API/\textit{scraping} dipatuhi.
+
+\begin{konsep}
+Dokumentasi resmi Requests, Beautiful Soup, dan panduan I/O Pandas adalah rujukan utama untuk Sub-CPMK 2 \cite{requests-doc,beautifulsoup-doc,pandas-io}.
+\end{konsep}

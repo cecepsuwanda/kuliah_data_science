@@ -1,0 +1,44 @@
+\section{Ensemble dan Model Margin: Random Forest, SVM, Gradient Boosting}
+
+Sub-CPMK 9 mencakup algoritma klasifikasi lanjut untuk meningkatkan keandalan dan akurasi \cite{sklearn-supervised}. Tiga keluarga yang sering dipakai:
+
+\subsection{Random Forest}
+
+\textit{Random Forest} menggabungkan banyak pohon keputusan yang dilatih pada subset data dan fitur acak; prediksi akhir diambil dengan suara mayoritas (klasifikasi) \cite{sklearn-supervised}. Cenderung kuat pada data tabular dan mengurangi varians dibanding satu pohon dalam.
+
+\subsection{Support Vector Machine (SVM)}
+
+SVM mencari hyperplane atau margin optimal yang memisahkan kelas (dengan kernel untuk data non-linear) \cite{sklearn-supervised}. Sensitif terhadap penskalaan fitur; gunakan pipeline dengan \texttt{StandardScaler}.
+
+\subsection{Gradient Boosting}
+
+\textit{Gradient boosting} (mis.\ implementasi \texttt{HistGradientBoostingClassifier} atau \texttt{GradientBoostingClassifier}) menambahkan model lemah secara berurutan untuk mengoreksi sisa error \cite{sklearn-supervised}. Sering memberi akurasi tinggi pada data terstruktur dengan tuning hiperparameter yang tepat.
+
+\begin{lstlisting}[caption={Perbandingan tiga estimator pada data tabular}, style=pythonstyle]
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
+
+models = {
+    "RF": RandomForestClassifier(n_estimators=200, random_state=42),
+    "SVM": make_pipeline(StandardScaler(), SVC(kernel="rbf", C=1.0, gamma="scale")),
+    "GB": GradientBoostingClassifier(random_state=42),
+}
+for name, clf in models.items():
+    clf.fit(X_train, y_train)
+    acc = accuracy_score(y_test, clf.predict(X_test))
+    print(f"{name}: akurasi uji = {acc:.3f}")
+\end{lstlisting}
+
+\begin{catatan}
+Bandingskan juga dengan baseline logistic regression dari Bab X; evaluasi dengan metrik selain akurasi jika kelas tidak seimbang (Bab XIII) \cite{sklearn-eval}.
+\end{catatan}

@@ -2,40 +2,42 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{8}}{}
 \begin{document}
 
-\chapter{Preprocessing Data}
+\chapter{Regresi Linier dan Prediksi Kuantitatif}
 
 \begin{subcpmk}
-  \item Sub-CPMK 4.1 (bagian): Menerapkan preprocessing (feature scaling, encoding) dan train-test split dengan scikit-learn
+  \item Sub-CPMK 7: Mahasiswa mampu merancang dan mengimplementasikan algoritma regresi untuk menyelesaikan permasalahan prediksi kuantitatif pada organisasi.
 \end{subcpmk}
 
-\input{bab-09/section-9-1}
-\input{bab-09/section-9-2}
+\input{bab-11/section-11-1}
+\input{bab-11/section-11-2}
+\input{bab-11/section-11-3}
 
 \begin{aktivitas}
-  \item Gunakan \texttt{StandardScaler} dan \texttt{MinMaxScaler} pada fitur numerik; bandingkan sebelum/sesudah.
-  \item Encode variabel kategorik dengan \texttt{LabelEncoder} atau \texttt{OneHotEncoder}; pisahkan fitur dan target, lalu \texttt{train\_test\_split}.
-  \item Bangun pipeline sederhana: scaling $\to$ model; latih dan evaluasi.
+  \item Latih \texttt{LinearRegression} pada dataset regresi (California housing atau \texttt{load\_diabetes}).
+  \item Hitung MSE, RMSE, dan R² pada data uji; buat plot aktual vs prediksi.
+  \item Diskusikan asumsi linearitas dan residual plot \cite{statlearning,sklearn-supervised}.
 \end{aktivitas}
 
 \begin{latihan}
-  \item Mengapa feature scaling penting untuk beberapa algoritma (misalnya KNN)?
-  \item Kapan menggunakan Label Encoding vs One-Hot Encoding?
-  \item \textbf{Refleksi}: Mengapa kita memisahkan data latih dan uji?
+  \item Apa perbedaan regresi sederhana dan berganda?
+  \item Bagaimana menginterpretasikan R² dalam konteks bisnis?
+  \item \textbf{Refleksi}: Kapan regresi linier tidak disarankan?
 \end{latihan}
 
 \begin{asesmen}
-Coding: Preprocessing (scaling + encoding), \texttt{train\_test\_split}, latih model sederhana; laporkan metrik pada data uji. Essay: Peran preprocessing dalam pipeline ML.
+Coding: pipeline regresi + metrik RMSE/R² + satu visualisasi residual. Essay: keterbatasan model linear.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat menerapkan StandardScaler dan MinMaxScaler
-  \item Saya dapat melakukan encoding untuk variabel kategorik
-  \item Saya dapat memisahkan data latih dan uji dengan \texttt{train\_test\_split}
+  \item Saya dapat melatih regresi linier dengan scikit-learn
+  \item Saya dapat menghitung dan menginterpretasikan RMSE dan R²
+  \item Saya dapat membaca residual plot secara kasar
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas preprocessing: feature scaling, encoding, dan train-test split menggunakan scikit-learn. Sumber: \cite{sklearn-preprocessing}.
-\textbf{Kata Kunci}: \py{StandardScaler}, \py{MinMaxScaler}, encoding, \texttt{train\_test\_split()}
+Sub-CPMK 7: regresi untuk target kontinu \cite{sklearn-supervised,statlearning,vanderplas-pydsh}.
+
+\textbf{Kata Kunci}: \texttt{LinearRegression}, RMSE, R², residual
 \end{rangkuman}
 
 \end{document}

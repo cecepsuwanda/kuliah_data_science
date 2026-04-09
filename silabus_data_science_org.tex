@@ -1,0 +1,318 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\geometry{margin=2.5cm}
+
+\begin{document}
+
+\begin{center}
+\textbf{\Large RENCANA PEMBELAJARAN SEMESTER (RPS)}\\
+\textbf{Berbasis Outcome-Based Education (OBE)}\\[0.5cm]
+\textbf{PROGRAM STUDI TEKNIK INFORMATIKA}\\
+\textbf{FAKULTAS TEKNOLOGI INFORMASI}\\
+\textbf{UNIVERSITAS BALE BANDUNG}\\
+\end{center}
+
+\vspace{1cm}
+
+% ============================================================
+% 1. IDENTITAS MATA KULIAH
+% ============================================================
+\section*{1. Identitas Mata Kuliah}
+\begin{tabular}{ll}
+Nama Program Studi & : Teknik Informatika \\
+Nama Mata Kuliah & : Data Science \\
+Kode Mata Kuliah & : TIF-xxx \\
+Semester & : 5 (Lima) \\
+SKS / Bobot Kredit & : 3 SKS (komposisi 60\% teori, 40\% praktek) \\
+Jumlah Pertemuan & : 16 (enam belas) pertemuan \\
+Dosen Pengampu & : [Nama Dosen, M.Kom.] \\
+Tanggal Penyusunan & : [Tanggal] \\
+\end{tabular}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 2. CAPAIAN PEMBELAJARAN LULUSAN (CPL)
+% ============================================================
+\section*{2. Capaian Pembelajaran Lulusan (CPL)}
+
+CPL yang dibebankan pada mata kuliah ini mencakup kompetensi lulusan dalam aspek pengetahuan, keterampilan, dan sikap:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{CPL-1 (Pengetahuan):} Menguasai konsep teoretis data science secara umum meliputi statistik deskriptif dan inferensial dasar, eksplorasi data, machine learning dasar, dan siklus hidup proyek data (pipeline), serta mampu memformulasikan penyelesaian masalah berbasis data.
+  
+  \item \textbf{CPL-2 (Keterampilan Umum):} Mampu menerapkan pemikiran logis, kritis, dan sistematis dalam konteks analisis data serta pengambilan keputusan berbasis data yang memperhatikan nilai humaniora dan etika.
+  
+  \item \textbf{CPL-3 (Keterampilan Khusus):} Mampu merancang dan mengimplementasikan solusi analisis data serta model machine learning dasar menggunakan bahasa pemrograman Python dan pustaka standar (NumPy, Pandas, Matplotlib/Seaborn, scikit-learn).
+  
+  \item \textbf{CPL-4 (Sikap):} Menunjukkan sikap bertanggung jawab dan berintegritas dalam penggunaan serta pengelolaan data, serta mampu bekerja sama dalam tim untuk menyelesaikan proyek analisis data.
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 3. CAPAIAN PEMBELAJARAN MATA KULIAH (CPMK)
+% ============================================================
+\section*{3. Capaian Pembelajaran Mata Kuliah (CPMK)}
+
+Kemampuan atau kompetensi spesifik yang diharapkan mahasiswa kuasai setelah menyelesaikan mata kuliah:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{CPMK-1:} Mahasiswa mampu memahami dan menjelaskan konsep data science, tipe data, siklus hidup proyek data, serta peran Python dalam ekosistem data science.
+  
+  \item \textbf{CPMK-2:} Mahasiswa mampu menganalisis, membersihkan, dan melakukan eksplorasi data dengan statistik deskriptif menggunakan Python (NumPy, Pandas).
+  
+  \item \textbf{CPMK-3:} Mahasiswa mampu membuat visualisasi data dan menyajikan insight secara efektif menggunakan Python (Matplotlib, Seaborn).
+  
+  \item \textbf{CPMK-4:} Mahasiswa mampu menerapkan model machine learning dasar (supervised dan unsupervised) serta mengevaluasi performa model menggunakan Python (scikit-learn).
+  
+  \item \textbf{CPMK-5:} Mahasiswa mampu memahami etika data, privasi, serta mengomunikasikan hasil analisis secara lisan dan tertulis.
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 4. SUB-CPMK / INDIKATOR PENCAPAIAN
+% ============================================================
+\section*{4. Sub-CPMK / Indikator Pencapaian}
+
+Penjabaran CPMK menjadi indikator yang lebih terukur dan dapat diuji:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Sub-CPMK 1.1:} Menjelaskan definisi data science, tipe data (numerik, kategorik, temporal), dan tahapan siklus proyek data
+  \item \textbf{Sub-CPMK 1.2:} Menggunakan lingkungan Python (Jupyter/IDE) dan mengidentifikasi pustaka utama untuk data science
+  \item \textbf{Sub-CPMK 2.1:} Membaca dan menulis data dari CSV, Excel, atau sumber terbuka menggunakan Pandas
+  \item \textbf{Sub-CPMK 2.2:} Melakukan pembersihan data (missing value, outlier, duplikat) dengan Python
+  \item \textbf{Sub-CPMK 2.3:} Menghitung dan menginterpretasikan statistik deskriptif (mean, median, std, korelasi) dengan Python
+  \item \textbf{Sub-CPMK 3.1:} Membuat plot dasar (bar, line, scatter, histogram) dengan Matplotlib/Seaborn
+  \item \textbf{Sub-CPMK 3.2:} Memilih visualisasi yang tepat untuk jenis data dan menyajikan insight
+  \item \textbf{Sub-CPMK 4.1:} Menerapkan preprocessing (scaling, encoding) dan model klasifikasi/regresi dasar dengan scikit-learn
+  \item \textbf{Sub-CPMK 4.2:} Menerapkan metode clustering sederhana dan mengevaluasi model (akurasi, RMSE, siluet)
+  \item \textbf{Sub-CPMK 5.1:} Menjelaskan prinsip etika data dan privasi; mempresentasikan hasil analisis secara terstruktur
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 5. MATERI PEMBELAJARAN (BAHAN KAJIAN)
+% ============================================================
+\section*{5. Materi Pembelajaran (Bahan Kajian)}
+
+Daftar topik materi yang relevan dengan Sub-CPMK dan CPMK (selaras dengan 16 pertemuan):
+
+\begin{enumerate}[leftmargin=*]
+  \item Pengenalan Data Science: definisi, aplikasi, dan siklus hidup proyek data
+  \item Lingkungan Python untuk Data Science: instalasi, Jupyter Notebook/IDE, pip, virtual environment
+  \item NumPy dasar: array, operasi, indexing, broadcasting
+  \item Pandas: Series dan DataFrame, operasi dasar
+  \item Pengambilan dan loading data: CSV, Excel, API, dataset terbuka
+  \item Pembersihan data: missing value, outlier, duplikat, normalisasi
+  \item Statistik deskriptif dengan Python: ukuran pemusatan, sebaran, korelasi
+  \item Eksplorasi data (EDA): ringkasan, pola, dan hipotesis awal
+  \item Visualisasi data dengan Matplotlib: plot dasar dan kustomisasi
+  \item Visualisasi data dengan Seaborn: plot statistik dan tema
+  \item Preprocessing data: feature scaling, encoding, train-test split
+  \item Machine learning dasar: klasifikasi (logistic regression, decision tree, KNN)
+  \item Regresi: linear regression, evaluasi (MSE, RMSE, R²)
+  \item Unsupervised learning: clustering (K-Means, hierarkis)
+  \item Evaluasi model: metrik klasifikasi dan regresi, interpretasi hasil
+  \item Etika data, privasi, dan komunikasi hasil analisis (storytelling data)
+\end{enumerate}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 6. METODE PEMBELAJARAN
+% ============================================================
+\section*{6. Metode Pembelajaran}
+
+Strategi atau pendekatan pembelajaran yang dipilih sesuai OBE yang menekankan aktivitas mahasiswa (komposisi 60\% teori, 40\% praktek):
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Ceramah Interaktif:} Penjelasan konsep data science, statistik, dan machine learning dengan diskusi tanya jawab
+  \item \textbf{Problem-Based Learning (PBL):} Mahasiswa menyelesaikan permasalahan analisis data nyata menggunakan Python (NumPy, Pandas, scikit-learn)
+  \item \textbf{Project-Based Learning:} Proyek kelompok analisis data end-to-end (data, preprocessing, model, interpretasi) dengan Python
+  \item \textbf{Praktikum Terbimbing:} Latihan coding dengan Python (Jupyter/IDE) dengan bimbingan asisten; fokus pada Pandas, Matplotlib/Seaborn, scikit-learn
+  \item \textbf{Flipped Classroom:} Mahasiswa mempelajari materi dan tutorial Python sebelum kelas, diskusi mendalam dan praktik di kelas
+  \item \textbf{Studi Kasus:} Analisis dataset terbuka (UCI, Kaggle, data.go.id, BPS) dengan Python
+  \item \textbf{Peer Review:} Mahasiswa melakukan review notebook/kode Python rekan dan memberikan feedback konstruktif
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 7. PENGALAMAN BELAJAR MAHASISWA
+% ============================================================
+\section*{7. Pengalaman Belajar Mahasiswa}
+
+Deskripsi tugas, aktivitas, atau pengalaman belajar yang mendukung pencapaian Sub-CPMK:
+
+\begin{itemize}[leftmargin=*]
+  \item Melakukan instalasi lingkungan Python (Anaconda/Jupyter atau IDE) dan menjalankan script dasar
+  \item Membaca dan memuat dataset dari CSV/Excel menggunakan Pandas
+  \item Melakukan pembersihan data (missing, outlier) dan statistik deskriptif dengan Python
+  \item Membuat visualisasi (plot) untuk eksplorasi data menggunakan Matplotlib/Seaborn
+  \item Menerapkan model klasifikasi atau regresi pada dataset terbuka dengan scikit-learn
+  \item Mengevaluasi performa model dan menginterpretasikan metrik (akurasi, RMSE, confusion matrix)
+  \item Berkolaborasi dalam tim untuk proyek analisis data lengkap (dari data hingga presentasi)
+  \item Mempresentasikan hasil analisis dan insight di depan kelas
+  \item Melakukan peer review terhadap notebook/kode Python rekan
+  \item Merefleksikan etika data dan privasi dalam penggunaan dataset
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 8. KRITERIA, INDIKATOR, DAN BOBOT PENILAIAN
+% ============================================================
+\section*{8. Kriteria, Indikator, dan Bobot Penilaian}
+
+Teknik/alat asesmen dipetakan ke Sub-CPMK/CPMK dengan bobot yang jelas. Komposisi: \textbf{60\% teori}, \textbf{40\% praktek}.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{5.5cm}|c|}
+\hline
+\textbf{Komponen} & \textbf{Teknik Asesmen} & \textbf{Indikator/CPMK} & \textbf{Bobot (\%)} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Komponen} & \textbf{Teknik Asesmen} & \textbf{Indikator/CPMK} & \textbf{Bobot (\%)} \\
+\hline
+\endhead
+\hline
+\endfoot
+
+Kuis & Tertulis (teori) & Sub-CPMK 1.1, 1.2, 2.3, 4.2, 5.1 & 10 \\
+\hline
+UTS & Ujian tertulis (teori \& pemahaman konsep) & CPMK-1, CPMK-2, CPMK-3 & 25 \\
+\hline
+UAS & Ujian tertulis komprehensif (teori) & CPMK-1 s.d. CPMK-5 & 25 \\
+\hline
+Tugas/Praktikum & Tugas coding \& laporan (Python) & Sub-CPMK 2.1, 2.2, 3.1, 3.2, 4.1 & 15 \\
+\hline
+Proyek Kelompok & Analisis data \& presentasi (Python) & CPMK-2, CPMK-3, CPMK-4, CPMK-5 & 25 \\
+\hline
+\textbf{Total} & & & \textbf{100} \\
+\hline
+\end{longtable}
+
+\textbf{Rincian komposisi:} Teori (Kuis + UTS + UAS) = 60\%; Praktek (Tugas/Praktikum + Proyek Kelompok) = 40\%.
+
+\textbf{Kriteria Penilaian:}
+\begin{itemize}[leftmargin=*]
+  \item A (85--100): Menguasai semua CPMK dengan sangat baik, mampu menerapkan dalam kasus kompleks
+  \item B (70--84): Menguasai sebagian besar CPMK dengan baik
+  \item C (60--69): Menguasai CPMK dasar dengan cukup
+  \item D (50--59): Menguasai sebagian kecil CPMK
+  \item E (<50): Belum menguasai CPMK yang ditetapkan
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 9. EVALUASI DAN REFLEKSI PEMBELAJARAN (OPSIONAL)
+% ============================================================
+\section*{9. Evaluasi dan Refleksi Pembelajaran}
+
+Penilaian sumatif/formatif untuk memantau ketercapaian outcome secara menyeluruh:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Evaluasi Formatif:} Kuis mingguan, latihan coding Python, peer review untuk memberikan feedback berkelanjutan
+  \item \textbf{Evaluasi Sumatif:} UTS dan UAS untuk mengukur pencapaian CPMK secara komprehensif
+  \item \textbf{Refleksi Mahasiswa:} Jurnal belajar atau refleksi mingguan terhadap pemahaman materi data science dan Python
+  \item \textbf{Evaluasi Dosen:} Survey kepuasan mahasiswa di tengah dan akhir semester
+  \item \textbf{Continuous Improvement:} Analisis hasil penilaian untuk perbaikan RPS di semester berikutnya
+\end{itemize}
+
+\vspace{0.5cm}
+
+% ============================================================
+% 10. DAFTAR REFERENSI (sumber terbuka dari internet)
+% ============================================================
+\section*{10. Daftar Referensi}
+
+Sumber belajar terbuka (open source/open access) dari internet yang digunakan dalam penyusunan materi dan asesmen. Alat utama: Python.
+
+\begin{enumerate}[leftmargin=*]
+  \item Python Software Foundation. \textit{Python 3 Documentation}. \url{https://docs.python.org/3/}.
+  \item Python Software Foundation. \textit{Python Tutorial}. \url{https://docs.python.org/3/tutorial/}.
+  \item Python Software Foundation. \textit{PEP 8 -- Style Guide for Python Code}. \url{https://peps.python.org/pep-0008/}.
+  \item Python Software Foundation. \textit{PEP 20 -- The Zen of Python}. \url{https://peps.python.org/pep-0020/}.
+  \item Python Software Foundation. \textit{csv -- CSV File Reading and Writing}. \url{https://docs.python.org/3/library/csv.html}.
+  \item Python Software Foundation. \textit{statistics -- Mathematical statistics functions}. \url{https://docs.python.org/3/library/statistics.html}.
+  \item NumPy Developers. \textit{NumPy Documentation}. \url{https://numpy.org/doc/stable/}.
+  \item NumPy Developers. \textit{NumPy Absolute Beginner's Guide}. \url{https://numpy.org/doc/stable/user/absolute_beginners.html}.
+  \item Pandas Development Team. \textit{pandas documentation}. \url{https://pandas.pydata.org/docs/}.
+  \item Pandas Development Team. \textit{Getting started tutorials}. \url{https://pandas.pydata.org/docs/getting_started/tutorials.html}.
+  \item Pandas Development Team. \textit{User Guide: IO tools}. \url{https://pandas.pydata.org/docs/user_guide/io.html}.
+  \item Pandas Development Team. \textit{User Guide: Missing data}. \url{https://pandas.pydata.org/docs/user_guide/missing_data.html}.
+  \item Matplotlib Development Team. \textit{Matplotlib Documentation}. \url{https://matplotlib.org/stable/contents.html}.
+  \item Matplotlib Development Team. \textit{Matplotlib Tutorials}. \url{https://matplotlib.org/stable/tutorials/index.html}.
+  \item Seaborn developers. \textit{Seaborn documentation}. \url{https://seaborn.pydata.org/}.
+  \item Seaborn developers. \textit{Seaborn tutorial}. \url{https://seaborn.pydata.org/tutorial.html}.
+  \item scikit-learn developers. \textit{scikit-learn: machine learning in Python}. \url{https://scikit-learn.org/stable/}.
+  \item scikit-learn developers. \textit{User Guide}. \url{https://scikit-learn.org/stable/user_guide.html}.
+  \item scikit-learn developers. \textit{Supervised learning}. \url{https://scikit-learn.org/stable/supervised_learning.html}.
+  \item scikit-learn developers. \textit{Unsupervised learning}. \url{https://scikit-learn.org/stable/unsupervised_learning.html}.
+  \item scikit-learn developers. \textit{Preprocessing data}. \url{https://scikit-learn.org/stable/modules/preprocessing.html}.
+  \item scikit-learn developers. \textit{Model evaluation}. \url{https://scikit-learn.org/stable/model_evaluation.html}.
+  \item scikit-learn developers. \textit{Tutorials}. \url{https://scikit-learn.org/stable/tutorial/index.html}.
+  \item Jupyter Project. \textit{Jupyter Documentation}. \url{https://jupyter.org/documentation}.
+  \item Anaconda. \textit{Anaconda Documentation}. \url{https://docs.anaconda.com/}.
+  \item SciPy. \textit{SciPy Documentation}. \url{https://docs.scipy.org/doc/scipy/}.
+  \item statsmodels. \textit{statsmodels Documentation}. \url{https://www.statsmodels.org/stable/index.html}.
+  \item OpenIntro. \textit{OpenIntro Statistics} (open book). \url{https://www.openintro.org/book/os/}.
+  \item VanderPlas, J. \textit{Python Data Science Handbook} (open). \url{https://jakevdp.github.io/PythonDataScienceHandbook/}.
+  \item Kaggle. \textit{Kaggle Learn}. \url{https://www.kaggle.com/learn}.
+  \item Kaggle. \textit{Kaggle Datasets}. \url{https://www.kaggle.com/datasets}.
+  \item Kaggle. \textit{Kaggle Code}. \url{https://www.kaggle.com/code}.
+  \item Real Python. \textit{Real Python Tutorials}. \url{https://realpython.com/}.
+  \item UCI Machine Learning Repository. \textit{UCI ML Repository}. \url{https://archive.ics.uci.edu/ml}.
+  \item Government of Indonesia. \textit{Data Terbuka Indonesia (data.go.id)}. \url{https://data.go.id/}.
+  \item BPS. \textit{Badan Pusat Statistik}. \url{https://www.bps.go.id/}.
+  \item WHO. \textit{WHO Data}. \url{https://www.who.int/data}.
+  \item US Government. \textit{Data.gov}. \url{https://data.gov/}.
+  \item Our World in Data. \textit{Our World in Data}. \url{https://ourworldindata.org/}.
+  \item Towards Data Science. \textit{Towards Data Science} (Medium). \url{https://towardsdatascience.com/}.
+  \item KDnuggets. \textit{KDnuggets}. \url{https://www.kdnuggets.com/}.
+  \item Plotly. \textit{Plotly Python Documentation}. \url{https://plotly.com/python/}.
+  \item Altair. \textit{Altair Visualization}. \url{https://altair-viz.github.io/}.
+  \item PyData. \textit{PyData}. \url{https://pydata.org/}.
+  \item UC Berkeley. \textit{Data 8: Foundations of Data Science}. \url{https://www.inferentialthinking.com/}.
+  \item Géron, A. \textit{Hands-On Machine Learning} (GitHub). \url{https://github.com/ageron/handson-ml3}.
+  \item Dataquest. \textit{Dataquest Blog}. \url{https://www.dataquest.io/blog/}.
+  \item Machine Learning Mastery. \textit{Machine Learning Mastery}. \url{https://machinelearningmastery.com/}.
+  \item Google Developers. \textit{Google Machine Learning Education}. \url{https://developers.google.com/machine-learning}.
+  \item fast.ai. \textit{Practical Data Ethics}. \url{https://ethics.fast.ai/}.
+  \item GDPR.eu. \textit{General Data Protection Regulation}. \url{https://gdpr.eu/}.
+  \item Coursera. \textit{Coursera Data Science Courses}. \url{https://www.coursera.org/}.
+  \item edX. \textit{edX Data Science Courses}. \url{https://www.edx.org/}.
+  \item GitHub. \textit{GitHub}. \url{https://github.com/}.
+  \item Nature. \textit{Reproducibility in science}. \url{https://www.nature.com/articles/s41562-021-01239-w}.
+  \item Python Packaging. \textit{PyPI -- Python Package Index}. \url{https://pypi.org/}.
+  \item Conda. \textit{Conda documentation}. \url{https://docs.conda.io/}.
+  \item JupyterLab. \textit{JupyterLab Documentation}. \url{https://jupyterlab.readthedocs.io/}.
+  \item Stack Overflow. \textit{Stack Overflow}. \url{https://stackoverflow.com/questions/tagged/python}.
+  \item W3Schools. \textit{Python Tutorial}. \url{https://www.w3schools.com/python/}.
+  \item GeeksforGeeks. \textit{Python Programming Language}. \url{https://www.geeksforgeeks.org/python-programming-language/}.
+  \item DataCamp. \textit{DataCamp Community Tutorials}. \url{https://www.datacamp.com/community/tutorials}.
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{flushright}
+\begin{tabular}{c}
+Disusun oleh,\\[2cm]
+\textbf{[Nama Dosen, M.Kom.]}\\
+NIP. [NIP]
+\end{tabular}
+\end{flushright}
+
+\end{document}

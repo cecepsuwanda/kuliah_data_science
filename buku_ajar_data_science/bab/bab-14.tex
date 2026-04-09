@@ -2,29 +2,41 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{13}}{}
 \begin{document}
 
-\chapter{Evaluasi, Refleksi, dan Integrasi Kompetensi}
+\chapter{Validasi Silang dan Penyetelan Hiperparameter}
 
-Bab ini berisi asesmen komprehensif untuk mengukur pencapaian seluruh CPMK yang telah dipelajari sepanjang mata kuliah Data Science.
+\begin{subcpmk}
+  \item Sub-CPMK 12: Mahasiswa mampu mengoptimalkan kinerja algoritma melalui teknik validasi dan penyesuaian parameter (\textit{hyperparameter tuning}).
+\end{subcpmk}
 
-\input{bab-14/bab-14-section-1}
-\input{bab-14/bab-14-section-2}
-\input{bab-14/bab-14-section-3}
-\input{bab-14/bab-14-section-4}
+\input{bab-14/section-14-1-cross-validation}
+\input{bab-14/section-14-2-hyperparameter-tuning}
+
+\begin{aktivitas}
+  \item Terapkan \texttt{cross\_val\_score} pada model yang sama dengan $K$ berbeda (mis.\ 5 vs 10); bandingkan mean dan varians skor.
+  \item Lakukan \texttt{GridSearchCV} pada dataset kecil (Iris atau Wine) dengan grid minimal 6 kombinasi.
+  \item Bandingkan waktu komputasi \texttt{GridSearchCV} vs \texttt{RandomizedSearchCV} pada grid besar (n\_iter kecil).
+\end{aktivitas}
+
+\begin{latihan}
+  \item Apa beda hiperparameter dan parameter model?
+  \item Mengapa validasi silang mengurangi risiko ``keberuntungan'' dari satu \texttt{train\_test\_split}?
+  \item \textbf{Refleksi}: Kapan Anda memilih \textit{random search} daripada \textit{grid search}?
+\end{latihan}
+
+\begin{asesmen}
+Coding: pipeline (scaling + klasifikasi) + \texttt{GridSearchCV}; laporkan \texttt{best\_params\_} dan skor CV. Essay: risiko \textit{data leakage} tanpa pipeline.
+\end{asesmen}
+
+\begin{checklist}
+  \item Saya dapat menjelaskan ide $K$-fold cross-validation
+  \item Saya dapat menjalankan \texttt{GridSearchCV}/\texttt{RandomizedSearchCV}
+  \item Saya memahami peran pipeline dengan CV
+\end{checklist}
 
 \begin{rangkuman}
-Selamat! Anda telah menyelesaikan pembelajaran Data Science dengan Python. Dari konsep dasar hingga machine learning dan etika data, fondasi analisis data yang terstruktur dan bertanggung jawab telah Anda bangun.
+Bab ini membahas Sub-CPMK 12 menggunakan dokumentasi scikit-learn \cite{sklearn-cv,sklearn-grid-search}.
 
-\textbf{Apa yang Telah Anda Pelajari}:
-\begin{itemize}
-  \item Konsep data science, tipe data, dan siklus proyek data
-  \item Lingkungan Python, Jupyter, dan pustaka NumPy, Pandas, Matplotlib, Seaborn, scikit-learn
-  \item Pengambilan dan pembersihan data, statistik deskriptif, EDA
-  \item Visualisasi data dan penyajian insight
-  \item Preprocessing, klasifikasi, regresi, clustering, dan evaluasi model
-  \item Etika data, privasi, dan komunikasi hasil analisis
-\end{itemize}
-
-\textbf{Langkah Selanjutnya}: Terus praktik dengan dataset terbuka, ikuti kompetisi atau proyek nyata, dan perdalam topik yang Anda minati (misalnya deep learning, NLP, atau deployment model). Manfaatkan referensi terbuka di Lampiran dan sumber daring untuk belajar sepanjang hayat.
+\textbf{Kata Kunci}: cross-validation, GridSearchCV, RandomizedSearchCV, hiperparameter
 \end{rangkuman}
 
 \end{document}

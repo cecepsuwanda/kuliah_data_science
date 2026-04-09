@@ -70,7 +70,7 @@ Untuk \textbf{regresi}, MSE (Mean Squared Error) dan RMSE mengukur besaran error
 \label{fig:metrik-regresi}
 \end{figure}
 
-Residual plot membantu mendeteksi pola yang tidak tertangkap: distribusi acak mendukung asumsi; pola lengkung menandakan hubungan nonlinier; corong mengindikasikan heteroskedastisitas \cite{openintro,kaggle-learn}. Tabel~\ref{tab:metrik-regresi} merangkum metrik regresi.
+Residual plot membantu mendeteksi pola yang tidak tertangkap: distribusi acak mendukung asumsi; pola lengkung menandakan hubungan nonlinier; corong mengindikasikan heteroskedastisitas \cite{openintro,kaggle-learn}. Tabel~\ref{tab:metrik-regresi-deskriptif} merangkum metrik regresi.
 
 \begin{table}[htbp]
 \centering
@@ -87,7 +87,7 @@ R² & $1 - \frac{SS_{res}}{SS_{tot}}$ & Proporsi variansi yang dijelaskan; 0--1 
 \hline
 \end{tabular}
 \caption{Ringkasan metrik regresi \cite{sklearn-eval,openintro}.}
-\label{tab:metrik-regresi}
+\label{tab:metrik-regresi-deskriptif}
 \end{table}
 
 \begin{lstlisting}[caption={Evaluasi model regresi}, style=pythonstyle]

@@ -1,0 +1,20 @@
+\section{Validasi Silang (Cross-Validation)}
+
+Sub-CPMK 12 mencakup optimasi kinerja melalui validasi; \textbf{cross-validation} mengestimasi performa model pada data yang tidak dipakai saat latih dengan membagi data menjadi lipatan (\textit{folds}) \cite{sklearn-cv}. Pada $K$-fold, setiap lipatan sekali berperan sebagai validasi dan $K-1$ lipatan sebagai latih; skor dirata-rata untuk estimasi yang lebih stabil daripada satu pemisahan acak \cite{sklearn-cv,vanderplas-pydsh}.
+
+\begin{lstlisting}[caption={K-fold dan cross\_val\_score}, style=pythonstyle]
+from sklearn.model_selection import cross_val_score, KFold
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import load_iris
+
+X, y = load_iris(return_X_y=True)
+model = LogisticRegression(max_iter=200)
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X, y, cv=kf, scoring="accuracy")
+print("Akurasi per fold:", scores)
+print("Mean:", scores.mean(), "Std:", scores.std())
+\end{lstlisting}
+
+\begin{catatan}
+Gunakan \texttt{StratifiedKFold} untuk klasifikasi agar proporsi kelas stabil di tiap fold \cite{sklearn-cv}.
+\end{catatan}

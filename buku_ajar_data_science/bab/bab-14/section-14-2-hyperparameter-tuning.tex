@@ -1,0 +1,21 @@
+\section{Penyetelan Hiperparameter (\textit{Grid Search} dan \textit{Random Search})}
+
+Hiperparameter (mis.\ \texttt{C} pada SVM, \texttt{max\_depth} pada pohon) tidak dipelajari oleh algoritma saat \texttt{fit}; kita mencari kombinasi yang baik melalui pencarian terbimbing validasi silang \cite{sklearn-grid-search}. \textbf{GridSearchCV} mencoba semua kombinasi dari grid yang diberikan; \textbf{RandomizedSearchCV} mengambil sampel acak kombinasi ketika ruang pencarian besar \cite{sklearn-grid-search}.
+
+\begin{lstlisting}[caption={GridSearchCV sederhana}, style=pythonstyle]
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.svm import SVC
+from sklearn.datasets import load_iris
+
+X, y = load_iris(return_X_y=True)
+param_grid = {"C": [0.1, 1, 10], "kernel": ["linear", "rbf"], "gamma": ["scale", 0.01, 0.1]}
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+gs = GridSearchCV(SVC(), param_grid, cv=cv, scoring="accuracy")
+gs.fit(X, y)
+print("Best params:", gs.best_params_)
+print("Best CV score:", gs.best_score_)
+\end{lstlisting}
+
+\begin{konsep}
+Gunakan pipeline (\texttt{Pipeline}) agar prapemrosesan tidak ``bocor'' ke fold validasi \cite{sklearn-preprocessing,sklearn-grid-search}.
+\end{konsep}

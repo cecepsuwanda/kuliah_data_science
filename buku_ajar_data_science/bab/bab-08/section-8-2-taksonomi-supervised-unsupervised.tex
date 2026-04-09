@@ -1,0 +1,43 @@
+\section{Taksonomi: Supervised, Unsupervised, dan Pemilihan Masalah}
+
+Sub-CPMK 6 menuntut perumusan hipotesis dan pemilihan algoritma sesuai jenis masalah \cite{sklearn-supervised,sklearn-unsupervised,statlearning}.
+
+\subsection{Supervised learning}
+
+Ada label pada data latih. Dua keluarga besar:
+\begin{itemize}
+  \item \textbf{Regresi}: target kontinu (mis.\ harga, jumlah).
+  \item \textbf{Klasifikasi}: target diskrit/kategorik (mis.\ churn ya/tidak, kelas penyakit).
+\end{itemize}
+
+\subsection{Unsupervised learning}
+
+Tanpa label; mencari struktur (mis.\ klaster, reduksi dimensi). Contoh: segmentasi pelanggan, deteksi pola \cite{sklearn-unsupervised}.
+
+\subsection{Memilih pendekatan}
+
+Tabel~\ref{tab:pilih-masalah} merangkum kriteria sederhana; dokumentasi \textit{Supervised learning} dan \textit{Unsupervised learning} scikit-learn memberi daftar model per tugas \cite{sklearn-supervised,sklearn-unsupervised}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|P{6cm}|}
+\hline
+\textbf{Pertanyaan} & \textbf{Arah} \\
+\hline
+Apakah ada label? & Tidak $\to$ unsupervised; Ya $\to$ supervised \\
+\hline
+Target numerik kontinu? & Regresi \\
+\hline
+Target kelas? & Klasifikasi \\
+\hline
+Tujuan segmentasi tanpa label? & Clustering \\
+\hline
+\end{tabular}
+\caption{Ringkas pemilihan jenis tugas ML}
+\label{tab:pilih-masalah}
+\end{table}
+
+\begin{konsep}
+Buku \textit{An Introduction to Statistical Learning} (edisi R/Python) memberi landasan statistik yang selaras dengan taksonomi di atas \cite{statlearning}.
+\end{konsep}

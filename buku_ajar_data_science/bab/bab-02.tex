@@ -5,31 +5,31 @@
 \chapter{Landasan Teori dan Konsep Dasar Data Science}
 
 \begin{subcpmk}
-  \item Sub-CPMK 1.1: Menjelaskan definisi data science, tipe data (numerik, kategorik, temporal), dan tahapan siklus proyek data
+  \item \textbf{Fokus Bab II (landasan):} fondasi konsep dan alat komputasi yang mendukung pencapaian CPMK1--CPMK4. Detail Sub-CPMK 1--14 dibahas pada Bab III--XVI mengikuti urutan RPS mata kuliah Data Science.
 \end{subcpmk}
 
 \input{bab-02/section-2-1}
 \input{bab-02/section-2-2}
-\input{bab-02/section-2-3}
 \input{bab-02/section-2-4}
+\input{bab-02/section-2-5-ringkasan-alat}
 
 \begin{aktivitas}
-  \item \textbf{Diskusi}: Cari satu contoh aplikasi data science di industri (e-commerce, kesehatan, transportasi). Identifikasi jenis data yang digunakan dan tahapan yang mungkin dilalui.
-  \item \textbf{Observasi}: Unduh satu dataset terbuka dari Kaggle atau data.go.id. Klasifikasikan setiap kolom ke dalam tipe data (numerik, kategorik, temporal).
-  \item \textbf{Mind Map}: Buat peta konsep yang menghubungkan: data science, statistik, pemrograman, domain knowledge, dan siklus proyek data.
+  \item \textbf{Diskusi}: Satu contoh aplikasi data science lintas domain (transdisiplin); sebutkan data dan tahapan CRISP-DM yang relevan.
+  \item \textbf{Observasi}: Unduh dataset dari \cite{data-go-id} atau \cite{kaggle-datasets}; klasifikasikan tipe kolom (numerik, kategorik, temporal).
+  \item \textbf{Mind map}: hubungkan CPL01, CPL03, CPMK1--4, dan Sub-CPMK 1--14 seperti pada RPS.
+  \item \textbf{Lingkungan kerja}: instal Python/Jupyter atau IDE; impor \texttt{numpy}, \texttt{pandas}, \texttt{sklearn}; catat versi (\cite{jupyter-doc,anaconda-doc,vanderplas-pydsh}).
 \end{aktivitas}
 
 \begin{latihan}
-  \item Jelaskan dengan kata-kata Anda sendiri apa yang dimaksud dengan data science dan mengapa bidang ini penting!
-  \item Sebutkan dan berikan contoh untuk tipe data: numerik diskrit, numerik kontinu, kategorik, dan temporal.
-  \item Urutkan tahapan siklus hidup proyek data dan jelaskan singkat masing-masing tahap.
-  \item \textbf{Refleksi}: Bagaimana pemahaman Anda tentang peran Python dalam ekosistem data science setelah mempelajari bab ini?
+  \item Jelaskan data science dan tiga pilar utamanya (statistik, pemrograman, domain knowledge).
+  \item Beri contoh tipe data numerik diskrit, kontinu, kategorik, dan temporal.
+  \item Sebutkan enam fase CRISP-DM dan output utama tiap fase (\cite{ibm-crispdm-pdf,crisp-dm}).
+  \item \textbf{Refleksi}: Bagaimana alat Python mendukung keseluruhan pipeline dari Bab III--XVI?
 \end{latihan}
 
 \begin{asesmen}
-\textbf{Instrumen untuk Sub-CPMK 1.1}
-
-\textbf{A. Pilihan Ganda}
+\textbf{Instrumen (landasan):} (1) Pilihan ganda: tipe data, CRISP-DM, CPMK; (2) Essay singkat: transdisiplin dan pendekatan data-driven; (3) Demonstrasi: environment Python dan impor pustaka utama.
+\textbf{A. Pilihan Ganda (contoh)}
 \begin{enumerate}
   \item Yang BUKAN termasuk tipe data umum dalam analisis data adalah:
   \begin{enumerate}
@@ -38,10 +38,10 @@
     \item Temporal
     \item Abstrak
   \end{enumerate}
-  \item Tahap dalam siklus proyek data yang berfokus pada memahami pola dan distribusi data disebut:
+  \item Fase CRISP-DM yang pertama adalah:
   \begin{enumerate}
-    \item Data collection
-    \item Exploratory Data Analysis
+    \item Data Preparation
+    \item Business Understanding
     \item Modeling
     \item Deployment
   \end{enumerate}
@@ -52,21 +52,22 @@ Jelaskan definisi data science dan hubungannya dengan statistik, pemrograman, da
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat menjelaskan definisi data science
+  \item Saya dapat menjelaskan definisi data science dan kaitannya dengan CPL/CPMK pada RPS
   \item Saya dapat mengidentifikasi tipe data (numerik, kategorik, temporal)
-  \item Saya dapat menjelaskan tahapan siklus hidup proyek data
-  \item Saya memahami peta konsep materi data science
+  \item Saya dapat menjelaskan fase CRISP-DM dan iterasinya dalam proyek
+  \item Saya memahami peta Bab III--XVI menuju Sub-CPMK 1--14
+  \item Saya dapat menyiapkan lingkungan Python dasar untuk praktikum
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas landasan teori Data Science: definisi, tipe data, siklus hidup proyek data, dan peta konsep.
+Bab ini membahas landasan: definisi, tipe data, peta kompetensi OBE (CPL/CPMK/Sub-CPMK), ringkasan alat Python, dan prasyarat untuk Bab III--XVI. Siklus CRISP-DM diperdalam pada Bab III (Sub-CPMK 1).
 
 \textbf{Poin Kunci:}
 \begin{itemize}
-  \item Data science menggabungkan statistik, pemrograman, dan domain knowledge untuk mengambil insight dari data.
-  \item Tipe data utama: numerik (diskrit/kontinu), kategorik, temporal.
-  \item Siklus proyek data meliputi: pemahaman masalah, pengumpulan dan pembersihan data, EDA, pemodelan, evaluasi, dan komunikasi hasil.
-  \item Python dan ekosistem pustakanya (NumPy, Pandas, scikit-learn) menjadi alat utama dalam praktik data science.
+  \item Data science bersifat transdisiplin; selaras dengan CPL01 (analisis masalah komputasi) dan CPL03 (algoritma dan implementasi).
+  \item Tipe data: numerik (diskrit/kontinu), kategorik, temporal \cite{openintro,pandas-doc}.
+  \item Urutan buku mengikuti RPS: pengumpulan $\to$ preprocessing $\to$ EDA $\to$ ML $\to$ evaluasi/optimasi $\to$ insight $\to$ proyek akhir.
+  \item NumPy, Pandas, Matplotlib, Seaborn, scikit-learn, Jupyter: rujukan \cite{numpy-doc,pandas-doc,matplotlib-tutorial,seaborn-tutorial,sklearn-doc,jupyter-doc,vanderplas-pydsh}.
 \end{itemize}
 
 \textbf{Kata Kunci}: \ds{Data Science}, \ds{Tipe Data}, \ds{EDA}, \ds{Pipeline}, \ds{Siklus Proyek}

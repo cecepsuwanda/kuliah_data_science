@@ -2,41 +2,41 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{7}}{}
 \begin{document}
 
-\chapter{Visualisasi dengan Matplotlib dan Seaborn}
+\chapter{Pengantar Machine Learning dan Taksonomi Algoritma}
 
 \begin{subcpmk}
-  \item Sub-CPMK 3.1: Membuat plot dasar (bar, line, scatter, histogram) dengan Matplotlib/Seaborn
-  \item Sub-CPMK 3.2: Memilih visualisasi yang tepat untuk jenis data dan menyajikan insight
+  \item Sub-CPMK 6: Mahasiswa mampu merumuskan hipotesis dan memilih algoritma yang relevan berdasarkan jenis masalah (\textit{Supervised} vs \textit{Unsupervised Learning}).
 \end{subcpmk}
 
-\input{bab-08/section-8-1}
-\input{bab-08/section-8-2}
+\input{bab-08/section-8-1-ml-pengantar}
+\input{bab-08/section-8-2-taksonomi-supervised-unsupervised}
 
 \begin{aktivitas}
-  \item Buat histogram untuk satu variabel numerik; bar chart untuk variabel kategorik.
-  \item Buat scatter plot dua variabel numerik; tambahkan judul dan label sumbu.
-  \item Gunakan Seaborn untuk box plot atau heatmap korelasi; bandingkan tampilan dengan Matplotlib.
+  \item Untuk tiga skenario bisnis (regresi, klasifikasi, klastering), tulis satu kalimat masalah dan jenis ML.
+  \item Buka \cite{sklearn-supervised} dan \cite{sklearn-unsupervised}; pilih dua estimator dan baca cuplikan ``When to use''.
+  \item Rangkum satu subbab dari \cite{statlearning} tentang supervised vs unsupervised.
 \end{aktivitas}
 
 \begin{latihan}
-  \item Kapan menggunakan histogram vs bar chart?
-  \item Kapan scatter plot lebih tepat daripada line plot?
-  \item \textbf{Refleksi}: Bagaimana Anda memilih jenis plot untuk menyampaikan insight?
+  \item Apa perbedaan utama supervised dan unsupervised?
+  \item Mengapa masalah churn termasuk klasifikasi?
+  \item \textbf{Refleksi}: Algoritma apa yang ingin Anda dalami setelah bab ini?
 \end{latihan}
 
 \begin{asesmen}
-Coding: Buat minimal 3 jenis plot (histogram, bar, scatter) dari satu dataset; beri judul dan interpretasi singkat. Essay: Prinsip memilih visualisasi yang tepat.
+Essay: pilih satu dataset hipotetis, jelaskan target/ non-target, dan usulkan jenis model dengan alasan. Kuis singkat: regresi vs klasifikasi vs clustering.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat membuat histogram, bar, line, scatter dengan Matplotlib/Seaborn
-  \item Saya dapat mengustomisasi judul, label, dan legenda
-  \item Saya dapat memilih visualisasi yang sesuai jenis data dan tujuan
+  \item Saya dapat menjelaskan supervised dan unsupervised
+  \item Saya dapat mencocokkan masalah organisasi dengan jenis tugas ML
+  \item Saya tahu di mana mencari daftar model di scikit-learn
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas visualisasi data dengan Matplotlib dan Seaborn: plot dasar, kustomisasi, dan pemilihan visualisasi yang tepat. Sumber: \cite{matplotlib-doc,seaborn-doc}.
-\textbf{Kata Kunci}: \py{Matplotlib}, \py{Seaborn}, histogram, scatter, bar chart
+Sub-CPMK 6: pengantar ML dan pemetaan masalah \cite{statlearning,sklearn-supervised,sklearn-unsupervised,sklearn-userguide}.
+
+\textbf{Kata Kunci}: supervised, unsupervised, regresi, klasifikasi, klastering
 \end{rangkuman}
 
 \end{document}

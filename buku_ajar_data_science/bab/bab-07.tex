@@ -2,41 +2,43 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{6}}{}
 \begin{document}
 
-\chapter{Statistik Deskriptif dan EDA}
+\chapter{Analisis Data Eksploratif dan Visualisasi}
 
 \begin{subcpmk}
-  \item Sub-CPMK 2.3: Menghitung dan menginterpretasikan statistik deskriptif (mean, median, std, korelasi) dengan Python
+  \item Sub-CPMK 5: Mahasiswa mampu merancang dan mengeksekusi Analisis Data Eksploratif (EDA) serta memvisualisasikannya untuk menemukan pola tersembunyi.
 \end{subcpmk}
 
 \input{bab-07/section-7-1}
 \input{bab-07/section-7-2}
+\input{bab-08/section-8-1}
+\input{bab-08/section-8-2}
 
 \begin{aktivitas}
-  \item Hitung mean, median, std, min, max untuk kolom numerik dengan \texttt{df.describe()} dan \texttt{df[\ldots].agg([...])}.
-  \item Hitung matriks korelasi dengan \texttt{df.corr()} dan interpretasikan nilai korelasi kuat/lemah.
-  \item Lakukan EDA singkat: distribusi, missing, hubungan antar variabel.
+  \item \texttt{describe}, korelasi, dan distribusi univariat untuk dataset pilihan.
+  \item Histogram, box plot, scatter, dan heatmap korelasi dengan Matplotlib/Seaborn \cite{matplotlib-tutorial,seaborn-tutorial}.
+  \item Tulis 3--5 bullet insight yang dapat diuji pada tahap pemodelan.
 \end{aktivitas}
 
 \begin{latihan}
-  \item Kapan mean lebih informatif daripada median? Kapan sebaliknya?
-  \item Apa arti korelasi 0.8 dan -0.3?
-  \item \textbf{Refleksi}: Apa insight awal yang Anda dapat dari EDA pada satu dataset?
+  \item Apa peran EDA sebelum memilih algoritma ML?
+  \item Kapan pair plot atau heatmap lebih informatif daripada histogram tunggal?
+  \item \textbf{Refleksi}: Insight apa yang mengejutkan dari EDA Anda?
 \end{latihan}
 
 \begin{asesmen}
-Coding: Hitung statistik deskriptif dan korelasi; tulis 2--3 kalimat interpretasi. Essay: Peran EDA dalam siklus proyek data.
+Coding: notebook EDA dengan minimal empat jenis plot dan narasi singkat. Essay: hubungan EDA dengan fase CRISP-DM \textit{Data Understanding}.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat menghitung dan menginterpretasikan mean, median, std
-  \item Saya dapat menghitung dan menginterpretasikan korelasi
-  \item Saya dapat melakukan EDA dasar dan menyimpulkan pola
+  \item Saya dapat menghitung statistik deskriptif dan korelasi
+  \item Saya dapat membuat visualisasi yang sesuai jenis data
+  \item Saya dapat merumuskan hipotesis/pola dari EDA
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas statistik deskriptif (pemusatan, sebaran, korelasi) dan EDA dengan Pandas. Sumber: \cite{openintro,pandas-doc}.
+Sub-CPMK 5 menggabungkan statistik deskriptif, EDA dengan Pandas, dan visualisasi \cite{pandas-doc,matplotlib-tutorial,seaborn-tutorial,vanderplas-pydsh}.
 
-\textbf{Kata Kunci}: \ds{EDA}, mean, median, std, korelasi, \pyfn{df.describe}, \pyfn{df.corr}
+\textbf{Kata Kunci}: EDA, visualisasi, korelasi, distribusi
 \end{rangkuman}
 
 \end{document}

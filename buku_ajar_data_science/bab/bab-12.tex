@@ -2,10 +2,10 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{11}}{}
 \begin{document}
 
-\chapter{Clustering dan Unsupervised Learning}
+\chapter{Klastering dan Pembelajaran Tak Terawasi}
 
 \begin{subcpmk}
-  \item Sub-CPMK 4.2: Menerapkan metode clustering (K-Means, hierarkis) dan mengevaluasi (misalnya siluet)
+  \item Sub-CPMK 10: Mahasiswa mampu merancang algoritma klastering untuk mengidentifikasi segmentasi data yang tidak berlabel (misal: segmentasi pelanggan).
 \end{subcpmk}
 
 \input{bab-12/section-12-1}
@@ -13,32 +13,31 @@
 \input{bab-12/section-12-3}
 
 \begin{aktivitas}
-  \item Terapkan KMeans pada dataset Iris (tanpa label); visualisasi hasil clustering (2 fitur) seperti studi kasus Section 12.3.
-  \item Coba beberapa nilai K; hitung skor siluet untuk masing-masing; plot elbow method.
-  \item Bandingkan dengan hierarchical clustering (AgglomerativeClustering) atau visualisasi dendrogram.
+  \item K-Means dengan beberapa nilai $K$; hitung skor siluet \cite{sklearn-silhouette-example}.
+  \item Bandingkan dengan \texttt{AgglomerativeClustering} dan visualisasi dendrogram jika memungkinkan.
+  \item Interpretasikan segmen untuk satu konteks bisnis (pemasaran, layanan publik).
 \end{aktivitas}
 
 \begin{latihan}
-  \item Apa perbedaan supervised dan unsupervised learning?
-  \item Apa arti skor siluet mendekati 1?
-  \item \textbf{Refleksi}: Kapan clustering berguna dalam aplikasi nyata?
+  \item Apa asumsi K-Means terhadap bentuk klaster?
+  \item Bagaimana siluet membantu memilih $K$?
+  \item \textbf{Refleksi}: Apa risiko menafsirkan klaster tanpa validasi domain?
 \end{latihan}
 
 \begin{asesmen}
-Coding: K-Means dengan beberapa K, hitung siluet, pilih K yang masuk akal; visualisasi cluster. Essay: Peran clustering dalam eksplorasi data tanpa label.
+Coding: pipeline scaling + K-Means + siluet; laporan $K$ terpilih. Essay: perbedaan klastering dan klasifikasi.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat menerapkan K-Means dengan scikit-learn
-  \item Saya dapat menggunakan elbow method dan dendrogram untuk memilih K
-  \item Saya dapat menghitung dan menginterpretasikan skor siluet
-  \item Saya memahami perbedaan clustering dengan klasifikasi
-  \item Saya dapat menjalankan pipeline clustering end-to-end (Studi Kasus Section 12.3)
+  \item Saya dapat menjalankan K-Means dan hierarchical clustering
+  \item Saya dapat menghitung dan menginterpretasikan siluet
+  \item Saya dapat menjelaskan use case segmentasi
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas unsupervised learning: K-Means, clustering hierarkis, dan evaluasi (siluet). Studi kasus Iris mendemonstrasikan pipeline clustering end-to-end. Sumber: \cite{sklearn-unsupervised,sklearn-silhouette-example,scipy-cluster-hierarchy,dataquest-segmentation}.
-\textbf{Kata Kunci}: \ds{Clustering}, \py{KMeans}, \ds{Siluet}, dendrogram, unsupervised
+Sub-CPMK 10: klastering dan evaluasi siluet \cite{sklearn-unsupervised,sklearn-silhouette-example,vanderplas-pydsh}.
+
+\textbf{Kata Kunci}: K-Means, hierarchical, siluet, segmentasi
 \end{rangkuman}
 
 \end{document}

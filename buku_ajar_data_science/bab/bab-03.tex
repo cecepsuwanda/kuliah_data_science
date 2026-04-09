@@ -2,40 +2,41 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{2}}{}
 \begin{document}
 
-\chapter{Lingkungan Python dan Jupyter}
+\chapter{Pengantar Data Science, CRISP-DM, dan Pemahaman Bisnis}
 
 \begin{subcpmk}
-  \item Sub-CPMK 1.2: Menggunakan lingkungan Python (Jupyter/IDE) dan mengidentifikasi pustaka utama untuk data science
+  \item Sub-CPMK 1: Mahasiswa mampu mengidentifikasi permasalahan bisnis dari berbagai domain (transdisiplin) dan menjelaskan siklus hidup data science sebagai solusi \textit{data-driven}.
 \end{subcpmk}
 
-\input{bab-03/section-3-1}
-\input{bab-03/section-3-2}
+\input{bab-02/section-2-3}
+\input{bab-03/section-3-1-pemahaman-bisnis}
 
 \begin{aktivitas}
-  \item Instalasi Anaconda atau Miniconda; buat environment baru dan instal \texttt{numpy}, \texttt{pandas}, \texttt{matplotlib}, \texttt{seaborn}, \texttt{scikit-learn}.
-  \item Buka Jupyter Notebook, buat notebook baru, dan jalankan \texttt{import numpy}, \texttt{import pandas}, lalu tampilkan versi masing-masing.
-  \item Buat daftar singkat fungsi utama dari NumPy, Pandas, Matplotlib, dan scikit-learn berdasarkan dokumentasi resmi.
+  \item Tuliskan satu masalah bisnis/organisasi; rumuskan 2--3 pertanyaan analitik dan KPI sukses.
+  \item Peta masalah tersebut ke fase CRISP-DM (di mana pengumpulan data, modeling, evaluasi)?
+  \item Baca ringkasan panduan CRISP-DM resmi \cite{ibm-crispdm-pdf}; catat istilah yang belum dipahami.
 \end{aktivitas}
 
 \begin{latihan}
-  \item Jelaskan kelebihan menggunakan Jupyter Notebook untuk pembelajaran data science!
-  \item Apa perbedaan \texttt{pip} dan \texttt{conda}? Kapan sebaiknya menggunakan masing-masing?
-  \item \textbf{Refleksi}: Apakah Anda sudah dapat menjalankan Python dan mengimpor pustaka data science tanpa error?
+  \item Jelaskan perbedaan \textit{Business Understanding} dan \textit{Data Understanding} pada CRISP-DM.
+  \item Mengapa siklus proyek data sering \textit{iteratif}, bukan sekali jalan?
+  \item \textbf{Refleksi}: Domain apa yang paling Anda minati untuk studi kasus akhir? Mengapa?
 \end{latihan}
 
 \begin{asesmen}
-Instrumen untuk Sub-CPMK 1.2: (1) Demonstrasi menjalankan Jupyter dan mengimpor NumPy, Pandas; (2) Essay singkat tentang peran masing-masing pustaka (NumPy, Pandas, Matplotlib, scikit-learn) dalam pipeline data science.
+Essay singkat: (1) deskripsi masalah transdisiplin; (2) bagaimana data science menjawabnya; (3) urutan fase CRISP-DM yang relevan. Opsional: diagram alir sederhana.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat menginstal Python dan Jupyter (atau IDE)
-  \item Saya dapat mengimpor NumPy, Pandas, Matplotlib, Seaborn, scikit-learn
-  \item Saya dapat mengidentifikasi kegunaan utama masing-masing pustaka
+  \item Saya dapat menjelaskan enam fase CRISP-DM dan tujuannya
+  \item Saya dapat merumuskan pertanyaan analitik dari kebutuhan bisnis
+  \item Saya dapat menjelaskan arti pendekatan \textit{data-driven}
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini memperkenalkan lingkungan Python untuk data science: instalasi, Jupyter Notebook/IDE, dan pustaka utama (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn). Sumber: dokumentasi Python, Jupyter, Anaconda, dan dokumentasi masing-masing pustaka.
-\textbf{Kata Kunci}: \py{NumPy}, \py{Pandas}, \py{Matplotlib}, \py{Seaborn}, \py{scikit-learn}, Jupyter
+Bab ini menekankan Sub-CPMK 1: kerangka CRISP-DM \cite{ibm-crispdm-pdf,ibm-crispdm-web,crisp-dm} dan pemahaman bisnis sebelum teknik data. Siklus detail pada Section~\ref{fig:siklus-proyek} mendukung seluruh RPS.
+
+\textbf{Kata Kunci}: CRISP-DM, \textit{Business Understanding}, \textit{data-driven}, transdisiplin
 \end{rangkuman}
 
 \end{document}

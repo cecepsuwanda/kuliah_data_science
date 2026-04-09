@@ -1,0 +1,25 @@
+\section{Ringkasan Alat Komputasi Python untuk Data Science}
+
+Bab ini menutup landasan dengan ringkasan ekosistem Python yang dipakai sepanjang buku. Detail operasional (I/O, pembersihan, visualisasi, pemodelan) dibahas pada bab inti Sub-CPMK 2--14; di sini fokusnya adalah gambaran besar dan rujukan dokumentasi terbuka.
+
+\textbf{NumPy} menyediakan \texttt{ndarray} untuk komputasi vektor/matriks yang efisien \cite{numpy-doc,numpy-beginners}. \textbf{Pandas} menyediakan \texttt{Series} dan \texttt{DataFrame} untuk data tabular, termasuk pembacaan CSV/Excel dan manipulasi kolom \cite{pandas-doc,pandas-io}. \textbf{Matplotlib} dan \textbf{Seaborn} dipakai untuk visualisasi eksploratif dan penyampaian insight \cite{matplotlib-tutorial,seaborn-tutorial}. \textbf{scikit-learn} menyediakan prapemrosesan, pemodelan terawasi/tak terawasi, metrik, dan utilitas validasi silang \cite{sklearn-doc,sklearn-userguide}. \textbf{Jupyter} (atau JupyterLab) mendukung notebook komputasi interaktif yang menggabungkan kode, narasi, dan output \cite{jupyter-doc,jupyterlab-doc}.
+
+\begin{lstlisting}[caption={Contoh impor pustaka inti dan pengecekan versi}, style=pythonstyle]
+import sys
+import numpy as np
+import pandas as pd
+import matplotlib
+import sklearn
+
+print("Python:", sys.version.split()[0])
+print("NumPy:", np.__version__)
+print("Pandas:", pd.__version__)
+print("Matplotlib:", matplotlib.__version__)
+print("scikit-learn:", sklearn.__version__)
+\end{lstlisting}
+
+\begin{konsep}
+Gunakan satu \textbf{environment} terkelola (conda atau \texttt{venv}) per proyek agar versi pustaka dapat direplikasi; dokumentasikan dependensi (\texttt{conda env export} atau \texttt{pip freeze}) \cite{conda-doc,anaconda-doc}.
+\end{konsep}
+
+Untuk tutorial terintegrasi, mahasiswa dapat merujuk \textit{Python Data Science Handbook} \cite{vanderplas-pydsh} dan dokumentasi resmi masing-masing pustaka di atas.

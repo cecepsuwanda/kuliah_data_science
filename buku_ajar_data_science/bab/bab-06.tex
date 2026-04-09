@@ -2,40 +2,41 @@
 \ifSubfilesClassLoaded{\setcounter{chapter}{5}}{}
 \begin{document}
 
-\chapter{Pengambilan dan Pembersihan Data}
+\chapter{Prapemrosesan Data II: Encoding, Penskalaan, dan Rekayasa Fitur}
 
 \begin{subcpmk}
-  \item Sub-CPMK 2.1, 2.2: Membaca data dari berbagai sumber; melakukan pembersihan data (missing value, outlier, duplikat)
+  \item Sub-CPMK 4: Mahasiswa mampu melakukan transformasi data dan rekayasa fitur (\textit{feature engineering}) agar data optimal untuk proses pemodelan.
 \end{subcpmk}
 
-\input{bab-06/section-6-1}
-\input{bab-06/section-6-2}
+\input{bab-09/section-9-1}
+\input{bab-09/section-9-2}
 
 \begin{aktivitas}
-  \item Muat dataset dengan missing value; gunakan \texttt{isna()}, \texttt{dropna()}, \texttt{fillna()}.
-  \item Deteksi dan tangani duplikat dengan \texttt{duplicated()}, \texttt{drop\_duplicates()}.
-  \item Identifikasi outlier (misalnya dengan IQR atau z-score) dan putuskan strategi (hapus atau cap).
+  \item Terapkan \texttt{OneHotEncoder} atau \texttt{OrdinalEncoder} pada fitur kategorik; gabungkan dengan fitur numerik.
+  \item Bandingkan \texttt{StandardScaler} dan \texttt{MinMaxScaler} pada fitur numerik yang sama.
+  \item Bangun \texttt{Pipeline} prapemrosesan + estimator sederhana \cite{sklearn-preprocessing}.
 \end{aktivitas}
 
 \begin{latihan}
-  \item Jelaskan strategi menangani missing value (hapus vs imputasi)! Kapan masing-masing tepat?
-  \item Apa itu outlier? Sebutkan satu metode untuk mendeteksinya.
-  \item \textbf{Refleksi}: Mengapa pembersihan data penting sebelum modeling?
+  \item Kapan one-hot lebih tepat daripada label encoding?
+  \item Mengapa KNN dan SVM sensitif terhadap penskalaan fitur?
+  \item \textbf{Refleksi}: Satu ide \textit{feature engineering} untuk dataset yang Anda pilih.
 \end{latihan}
 
 \begin{asesmen}
-Coding: Baca data, deteksi missing dan duplikat, terapkan minimal 2 strategi pembersihan, laporkan sebelum/sesudah. Essay: Dampak missing value dan outlier terhadap model.
+Coding: preprocessing lengkap + \texttt{train\_test\_split}; latih satu model baseline. Essay: risiko \textit{data leakage} jika scaler di-\texttt{fit} pada seluruh data.
 \end{asesmen}
 
 \begin{checklist}
-  \item Saya dapat mendeteksi dan menangani missing value
-  \item Saya dapat mendeteksi dan menangani duplikat
-  \item Saya dapat mengidentifikasi outlier dan memilih strategi
+  \item Saya dapat melakukan encoding kategorik dan penskalaan numerik
+  \item Saya dapat memisahkan data latih dan uji dengan benar
+  \item Saya dapat menyusun pipeline prapemrosesan dasar
 \end{checklist}
 
 \begin{rangkuman}
-Bab ini membahas pengambilan data dan pembersihan: missing value, duplikat, outlier. Sumber: \cite{pandas-missing,pandas-doc}.
-\textbf{Kata Kunci}: missing value, \pyfn{fillna}, \texttt{drop\_duplicates()}, outlier
+Sub-CPMK 4: transformasi untuk pemodelan \cite{sklearn-preprocessing,vanderplas-pydsh}.
+
+\textbf{Kata Kunci}: encoding, penskalaan, \textit{feature engineering}, \texttt{Pipeline}
 \end{rangkuman}
 
 \end{document}
