@@ -3,7 +3,7 @@ setlocal enabledelayedexpansion
 
 set "ROOT_DIR=%~dp0"
 set "OUTPUT_DIR=%ROOT_DIR%output"
-set "SOURCE_DIR=%ROOT_DIR%buku_ajar_data_science"
+set "SOURCE_DIR=%ROOT_DIR%buku_ajar\buku_ajar_data_science"
 
 if not exist "%OUTPUT_DIR%" mkdir "%OUTPUT_DIR%"
 
@@ -28,7 +28,7 @@ for %%F in (bab-*.tex) do (
         
         if exist "!FILE_NAME!.pdf" (
             echo Moving !FILE_NAME!.pdf to output...
-            move /y "!FILE_NAME!.pdf" "..\..\output\!FILE_NAME!.pdf"
+            move /y "!FILE_NAME!.pdf" "%OUTPUT_DIR%\!FILE_NAME!.pdf"
         )
     ) else (
         echo ERROR compiling !FILE_NAME!.
